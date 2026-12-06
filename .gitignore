@@ -1,0 +1,8 @@
+data/cache/
+__pycache__/
+*.pyc
+.env
+openai_key*
+report/*.aux
+report/*.log
+report/*.out

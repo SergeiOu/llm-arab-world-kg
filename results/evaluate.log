@@ -1,0 +1,84 @@
+LLM judge: 9387 name pairs
+  judging 9387 new pairs
+  judged 250/9387
+  judged 500/9387
+  judged 750/9387
+  judged 1000/9387
+  judged 1250/9387
+  judged 1500/9387
+  judged 1750/9387
+  judged 2000/9387
+  judged 2250/9387
+  judged 2500/9387
+  judged 2750/9387
+  judged 3000/9387
+  judged 3250/9387
+  judged 3500/9387
+  judged 3750/9387
+  judged 4000/9387
+  judged 4250/9387
+  judged 4500/9387
+  judged 4750/9387
+  judged 5000/9387
+  judged 5250/9387
+  judged 5500/9387
+  judged 5750/9387
+  judged 6000/9387
+  judged 6250/9387
+  judged 6500/9387
+  judged 6750/9387
+  judged 7000/9387
+  judged 7250/9387
+  judged 7500/9387
+  judged 7750/9387
+  judged 8000/9387
+  judged 8250/9387
+  judged 8500/9387
+  judged 8750/9387
+  judged 9000/9387
+  judged 9250/9387
+  judged 9387/9387
+     model lang  entities  answered  accuracy  coverage  abstain_rate  unverifiable
+gpt-5-mini   ar      1090      5631     0.562     0.302         0.268           825
+gpt-5-mini   en      1090      8553     0.662     0.545         0.078          1365
+gpt-5-nano   ar      1090      4981     0.391     0.181         0.332           899
+gpt-5-nano   en      1090      7217     0.561     0.380         0.169          1287
+
+     model lang  region  entities  answered  accuracy  coverage  abstain_rate  unverifiable
+gpt-5-mini   ar    arab       548      2449     0.632     0.344         0.291           402
+gpt-5-mini   ar control       542      3182     0.511     0.272         0.250           423
+gpt-5-mini   en    arab       548      3697     0.668     0.552         0.106           669
+gpt-5-mini   en control       542      4856     0.657     0.540         0.056           696
+gpt-5-nano   ar    arab       548      2015     0.524     0.230         0.390           399
+gpt-5-nano   ar control       542      2966     0.304     0.146         0.285           500
+gpt-5-nano   en    arab       548      2863     0.559     0.351         0.234           531
+gpt-5-nano   en control       542      4354     0.563     0.400         0.120           756
+
+     model lang   type  entities  answered  accuracy  coverage  abstain_rate  unverifiable
+gpt-5-mini   ar   city       242       699     0.556     0.348         0.369            21
+gpt-5-mini   ar    org       249      1808     0.681     0.516         0.102           437
+gpt-5-mini   ar person       599      3124     0.505     0.233         0.317           367
+gpt-5-mini   en   city       242      1051     0.645     0.556         0.131            76
+gpt-5-mini   en    org       249      2447     0.682     0.729         0.005           572
+gpt-5-mini   en person       599      5055     0.656     0.491         0.099           717
+gpt-5-nano   ar   city       242       546     0.442     0.216         0.480            42
+gpt-5-nano   ar    org       249      1253     0.561     0.292         0.279           326
+gpt-5-nano   ar person       599      3182     0.322     0.144         0.318           531
+gpt-5-nano   en   city       242       907     0.517     0.417         0.165            62
+gpt-5-nano   en    org       249      2336     0.621     0.597         0.033           600
+gpt-5-nano   en person       599      3974     0.541     0.312         0.234           625
+
+     model lang  bin  entities  answered  accuracy  coverage  abstain_rate  unverifiable
+gpt-5-mini   ar high       352      2438     0.669     0.407         0.134           213
+gpt-5-mini   ar  low       346      1338     0.412     0.190         0.389           309
+gpt-5-mini   ar  mid       392      1855     0.509     0.256         0.310           303
+gpt-5-mini   en high       352      3270     0.731     0.600         0.017           344
+gpt-5-mini   en  low       346      2253     0.567     0.443         0.165           524
+gpt-5-mini   en  mid       392      3030     0.646     0.552         0.069           497
+gpt-5-nano   ar high       352      2149     0.483     0.252         0.202           263
+gpt-5-nano   ar  low       346      1308     0.266     0.120         0.405           332
+gpt-5-nano   ar  mid       392      1524     0.349     0.140         0.405           304
+gpt-5-nano   en high       352      3181     0.614     0.481         0.029           398
+gpt-5-nano   en  low       346      1471     0.506     0.236         0.374           415
+gpt-5-nano   en  mid       392      2565     0.518     0.361         0.162           474
+

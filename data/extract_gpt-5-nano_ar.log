@@ -1,0 +1,12 @@
+gpt-5-nano ar: 1091 calls to make (0 cached)
+  100/1091 done, tokens in=18620 out=9110
+  200/1091 done, tokens in=37199 out=18046
+  300/1091 done, tokens in=55690 out=27371
+  400/1091 done, tokens in=74257 out=36580
+  500/1091 done, tokens in=92850 out=45810
+  600/1091 done, tokens in=111308 out=55099
+  700/1091 done, tokens in=129800 out=63921
+  800/1091 done, tokens in=148386 out=73216
+  900/1091 done, tokens in=167174 out=82736
+  1000/1091 done, tokens in=185756 out=91293
+finished 1091 calls, tokens in=202588 out=99903

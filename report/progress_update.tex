@@ -1,0 +1,67 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.7cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath}\usepackage{graphicx,booktabs,enumitem,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\large\bfseries Progress Update -- Project 11: What Do LLMs Know About the Arab World?\\ Mapping LLM Knowledge into a Knowledge Graph}\\[2pt]
+CMPS 364, Fall 2026--27 \quad\textbullet\quad Sergay Ounanian, \textcolor{red}{[Teammate 2]}, \textcolor{red}{[Teammate 3]} \quad\textbullet\quad 7 December 2026
+\end{center}
+
+\textbf{1. Goals.} We measure what an LLM knows about entities from the Arab world by turning its answers into knowledge-graph triples and comparing them with Wikidata. We propose to be assessed on:
+\begin{enumerate}[label=G\arabic*.]
+\item A reproducible pipeline that extracts triples about $\sim$1{,}100 people, cities and organizations (Arab world and a US control set), in English and Arabic, from two LLMs, plus one step of graph expansion to the entities mentioned in the answers.
+\item An evaluation against Wikidata reporting \emph{coverage}, \emph{accuracy} and \emph{hallucination}/\emph{abstention} rates, broken down by region, sub-region, entity type, popularity, prompt language and model.
+\item A confidence estimate for each extracted fact (self-consistency) and an analysis of how well it predicts correctness.
+\item Two follow-ups: (a) whether giving the model retrieved Wikidata facts closes the gaps we find, and (b) a list of candidate facts missing from Arabic Wikidata.
+\item A live demo: type an entity, see the LLM's graph next to Wikidata.
+\end{enumerate}
+
+\textbf{2. Data.} \emph{Entities:} 1{,}091 seeds sampled from Wikidata with SPARQL: 549 from 19 Arab League countries in four sub-regions (Levant+Iraq, Gulf+Yemen, Egypt+Sudan, Maghreb) and 542 from the USA. For each region we sample people, cities and organizations, stratified by popularity (number of Wikipedia sitelinks: low 3--9, mid 10--39, high $\geq$40). Every entity has an English and an Arabic label. \emph{Gold facts:} 8{,}743 Wikidata statements for 19 relations (e.g.\ citizenship P27, birth year P569, birthplace P19, occupation P106, education P69, population P1082, coordinates P625, headquarters P159, founder P112), plus English/Arabic labels and aliases of all 3{,}210 values.
+
+\textbf{3. Approach and evaluation plan.} Each entity is given to the model by \emph{name and type only}, so the prompt leaks no facts. The model returns a JSON object with one key per relation (\texttt{null} when it does not know). The same prompt is asked in English and in Arabic (answers in the prompt language), to GPT-5 mini and GPT-5 nano. Answers become triples and are compared with Wikidata. Names are matched against English and Arabic labels and aliases after normalization (Arabic diacritics, alef/taa forms, the article), with lenient matching of a place to its parent unit. Remaining mismatches go to an LLM judge that only decides whether two names refer to the same thing. Years must match exactly, populations within 20\%, coordinates within 25\,km. Each answer is labelled \emph{correct}, \emph{incorrect} (hallucination), \emph{abstain} (Wikidata has a value, model said \texttt{null}) or \emph{unverifiable} (no Wikidata value). We report accuracy $=\frac{\text{correct}}{\text{correct}+\text{incorrect}}$ and coverage $=$ share of Wikidata facts recovered. For confidence we resample each English answer 5 times and use the agreement rate.
+
+\textbf{4. Progress so far.} The whole pipeline runs end to end, and all four runs (2 models $\times$ 2 languages), the self-consistency samples and the evaluation are complete. They cost about \$3 of our \$15 API budget. Main results:
+\begin{center}\small
+\begin{tabular}{llccccc}
+\toprule
+Model & Prompt & Accuracy & Coverage & Abstain & Acc.\ Arab world & Acc.\ USA\\
+\midrule
+GPT-5 mini & English & 0.66 & 0.55 & 0.08 & 0.67 & 0.66\\
+GPT-5 mini & Arabic & 0.56 & 0.30 & 0.27 & 0.63 & 0.51\\
+GPT-5 nano & English & 0.56 & 0.38 & 0.17 & 0.56 & 0.56\\
+GPT-5 nano & Arabic & 0.39 & 0.18 & 0.33 & 0.52 & 0.30\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-2pt}
+\begin{center}\includegraphics[width=0.82\linewidth]{popularity.png}\\[-2pt]
+{\footnotesize\textbf{Figure 1.} GPT-5 mini accuracy and coverage by popularity, region and prompt language.}\end{center}
+\vspace{-6pt}
+\begin{itemize}
+\item \textbf{Popularity dominates}: accuracy rises from $\sim$0.57 (low) to 0.73 (high) in English.
+\item \textbf{At equal popularity, English accuracy is the same for Arab and US entities}, but the model \emph{abstains} about twice as often on Arab entities (22\% vs 11\% for low-popularity ones), so coverage is lower.
+\item \textbf{Arabic prompts hurt}: coverage drops by almost half and abstention triples, much more for US entities. Answers to the same question differ across languages (e.g.\ in Arabic, ``George Clinton'' is taken to be the musician, not the 18th-century politician).
+\item \textbf{Confidence works}: facts repeated in 5/5 resamples are 87\% correct, those in 0/5 only 29\%.
+\end{itemize}
+
+\textbf{5. Problems encountered.}
+\begin{itemize}
+\item \emph{Wikidata rate limits} (HTTP 429) made data collection slow. We added pacing and an on-disk cache, so all later runs are reproducible offline.
+\item \emph{Matching names across languages and spellings} (e.g.\ Sa\"ida vs Sidon, or Arabic vs English spellings) is the main source of evaluation error. We use labels+aliases in both languages and an LLM judge. We will measure the evaluator's error rate on a hand-labelled sample.
+\item \emph{Wikidata is incomplete}: 15--18\% of answers are unverifiable, so some ``hallucinations'' may be gaps in Wikidata and some gaps may be real knowledge.
+\item \emph{Unbalanced cells}: few highly popular Arab organizations (9) and few low-popularity US cities (2), so we compare regions within popularity bins.
+\item \emph{Ambiguous names}: the entity is identified by its name only, so a few errors are about a different person with the same name.
+\end{itemize}
+
+\textbf{6. Plan for the remaining weeks.}
+\begin{itemize}
+\item \textbf{Dec 7--9:} finish the one-hop expansion (link mentioned entities, measure invented entities, score hop-1 facts). Hand-label 100 answers to validate the evaluator. Significance tests (bootstrap CIs) for the region and language gaps.
+\item \textbf{Dec 9--11:} follow-ups G4: retrieval-augmented prompting with Wikidata facts on a subset, and Arabic-Wikidata gap candidates from verified answers.
+\item \textbf{Dec 11--13:} final report (LaTeX, 8 pages) and code repository with README and reproduction instructions.
+\item \textbf{Dec 13--15:} A1 poster and demo (Streamlit app comparing the LLM graph with Wikidata, already working).
+\end{itemize}
+\end{document}

@@ -1,0 +1,40 @@
+  Levant+Iraq  person low=2991 mid=1415 high=77
+  HTTP 429, waiting 53s
+  Levant+Iraq  city   low=46 mid=119 high=82
+  HTTP 429, waiting 10s
+  HTTP 502, waiting 10s
+  Levant+Iraq  org    low=167 mid=38 high=3
+  HTTP 429, waiting 22s
+    only 3/12 for Levant+Iraq org high
+  HTTP 429, waiting 120s
+  Gulf+Yemen   person low=2996 mid=1009 high=46
+  Gulf+Yemen   city   low=41 mid=52 high=47
+  HTTP 429, waiting 5s
+  HTTP 502, waiting 10s
+  Gulf+Yemen   org    low=267 mid=64 high=3
+  HTTP 429, waiting 2s
+    only 3/12 for Gulf+Yemen org high
+  Egypt+Sudan  person low=3000 mid=1091 high=56
+  HTTP 429, waiting 21s
+  Egypt+Sudan  city   low=46 mid=94 high=57
+  Egypt+Sudan  org    low=129 mid=30 high=2
+  HTTP 429, waiting 17s
+    only 2/12 for Egypt+Sudan org high
+  Maghreb      person low=3000 mid=2090 high=86
+  HTTP 429, waiting 46s
+  Maghreb      city   low=28 mid=100 high=75
+  HTTP 429, waiting 16s
+  HTTP 502, waiting 10s
+  Maghreb      org    low=204 mid=35 high=1
+  HTTP 429, waiting 35s
+    only 1/12 for Maghreb org high
+  HTTP 429, waiting 120s
+  USA          person low=3000 mid=3000 high=3000
+  HTTP 429, waiting 48s
+  USA          city   low=8 mid=3116 high=1876
+    only 2/48 for USA city low
+  HTTP 429, waiting 35s
+  USA          org    low=2968 mid=1805 high=227
+  HTTP 429, waiting 45s
+  HTTP 429, waiting 53s
+seeds: 1091

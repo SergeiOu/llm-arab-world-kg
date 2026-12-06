@@ -1,0 +1,12 @@
+gpt-5-mini en: 1091 calls to make (0 cached)
+  100/1091 done, tokens in=14888 out=10814
+  200/1091 done, tokens in=29835 out=21529
+  300/1091 done, tokens in=44988 out=32686
+  400/1091 done, tokens in=60029 out=43195
+  500/1091 done, tokens in=74953 out=53828
+  600/1091 done, tokens in=89773 out=64825
+  700/1091 done, tokens in=104715 out=75513
+  800/1091 done, tokens in=119598 out=86181
+  900/1091 done, tokens in=134510 out=97091
+  1000/1091 done, tokens in=149521 out=107686
+finished 1091 calls, tokens in=163232 out=118458
