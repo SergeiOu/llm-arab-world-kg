@@ -1,5 +1,7 @@
 # What Do LLMs Know About the Arab World?
 
+Code for the CMPS 364 report. Repository: https://github.com/SergeiOu/llm-arab-world-kg. Team briefing: [BRIEFING.md](BRIEFING.md).
+
 CMPS 364 (AUB) course project, Project 11. We extract what a large language model "knows" about people,
 cities and organizations from the Arab world, turn its answers into knowledge-graph triples, and compare them
 with Wikidata. The same is done for a US control set, in English and in Arabic, for two models
