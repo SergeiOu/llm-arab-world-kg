@@ -1,0 +1,9 @@
+setting,lang,region,entities,answered,accuracy,coverage,abstain_rate,unverifiable
+no retrieval,ar,arab,100,371,0.536,0.259,0.383,78
+no retrieval,ar,control,100,536,0.408,0.201,0.304,102
+no retrieval,en,arab,100,615,0.642,0.518,0.148,134
+no retrieval,en,control,100,932,0.612,0.531,0.057,169
+with Wikidata facts,ar,arab,100,596,0.996,0.987,0.002,39
+with Wikidata facts,ar,control,100,803,0.995,0.949,0.0,26
+with Wikidata facts,en,arab,100,649,0.972,0.964,0.009,83
+with Wikidata facts,en,control,100,913,0.978,0.953,0.0,109

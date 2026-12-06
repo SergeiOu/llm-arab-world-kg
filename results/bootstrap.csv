@@ -1,0 +1,21 @@
+comparison,lang,bin,metric,diff,ci_low,ci_high
+Arab - USA,en,low,accuracy,0.014,-0.041,0.068
+Arab - USA,en,low,abstain,0.14,0.069,0.215
+Arab - USA,en,mid,accuracy,0.028,-0.014,0.074
+Arab - USA,en,mid,abstain,0.037,-0.007,0.081
+Arab - USA,en,high,accuracy,-0.005,-0.043,0.032
+Arab - USA,en,high,abstain,0.012,-0.006,0.031
+Arab - USA,en,all,accuracy,0.011,-0.016,0.038
+Arab - USA,en,all,abstain,0.061,0.034,0.088
+Arab - USA,ar,low,accuracy,0.115,0.031,0.197
+Arab - USA,ar,low,abstain,0.049,-0.046,0.149
+Arab - USA,ar,mid,accuracy,0.196,0.126,0.266
+Arab - USA,ar,mid,abstain,0.048,-0.035,0.13
+Arab - USA,ar,high,accuracy,0.089,0.042,0.137
+Arab - USA,ar,high,abstain,0.022,-0.035,0.078
+Arab - USA,ar,all,accuracy,0.121,0.078,0.162
+Arab - USA,ar,all,abstain,0.052,0.004,0.1
+English - Arabic,,arab,accuracy,0.036,0.004,0.072
+English - Arabic,,arab,abstain,-0.203,-0.247,-0.163
+English - Arabic,,control,accuracy,0.146,0.109,0.181
+English - Arabic,,control,abstain,-0.212,-0.249,-0.175

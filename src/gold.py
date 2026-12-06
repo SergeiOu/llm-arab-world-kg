@@ -43,7 +43,7 @@ def values(claims, prop, kind):
     return out
 
 
-def main(inputs):
+def main(inputs, suffix=""):
     ents = []
     for p in inputs:
         ents += [json.loads(l) for l in open(p, encoding="utf-8")]
@@ -77,13 +77,17 @@ def main(inputs):
                      + [a["value"] for a in d.get("aliases", {}).get(lang, [])] for lang in ("en", "ar")}
         labels[q]["parents"] = []
     out = ROOT / "data"
-    with open(out / "gold.jsonl", "w", encoding="utf-8") as f:
+    with open(out / f"gold{suffix}.jsonl", "w", encoding="utf-8") as f:
         for g in gold:
             f.write(json.dumps(g, ensure_ascii=False) + "\n")
-    json.dump(labels, open(out / "labels.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(labels, open(out / f"labels{suffix}.json", "w", encoding="utf-8"), ensure_ascii=False)
     n_facts = sum(len(v) for g in gold for v in g["facts"].values())
     print(f"gold: {len(gold)} entities, {n_facts} facts, {len(labels)} value labels")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or [str(ROOT / "data" / "seeds.jsonl")])
+    # python src/gold.py [entity files...] [--suffix _hop1]
+    args, suffix = sys.argv[1:], ""
+    if "--suffix" in args:
+        i = args.index("--suffix"); suffix = args[i + 1]; args = args[:i] + args[i + 2:]
+    main(args or [str(ROOT / "data" / "seeds.jsonl")], suffix)

@@ -75,8 +75,11 @@ def score(raw_files, entity_files=("seeds.jsonl",)):
     for f in entity_files:
         for e in load(ROOT / "data" / f):
             ents[e["qid"]] = e
-    gold = {g["qid"]: g["facts"] for g in load(ROOT / "data" / "gold.jsonl")}
-    labels = json.loads((ROOT / "data" / "labels.json").read_text(encoding="utf-8"))
+    gold, labels = {}, {}
+    for p in sorted((ROOT / "data").glob("gold*.jsonl")):  # gold.jsonl (seeds) + gold_hop1.jsonl (expansion)
+        gold.update({g["qid"]: g["facts"] for g in load(p)})
+    for p in sorted((ROOT / "data").glob("labels*.json")):
+        labels.update(json.loads(p.read_text(encoding="utf-8")))
     rows, pending = [], {}
     for rf in raw_files:
         for rec in load(rf):

@@ -1,0 +1,382 @@
+% =====================================================================
+%  CMPS 364 - Deep Learning - Final Project Report
+%  Project 11: What Do LLMs Know About the Arab World?
+% =====================================================================
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+% ---------- Layout (do not modify) ----------
+\usepackage[a4paper,top=2.2cm,bottom=2.5cm,left=1.8cm,right=1.8cm,columnsep=0.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.2ex plus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus .3ex}{0.5ex}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CMPS 364 -- Deep Learning -- Final Project Report}
+\fancyhead[R]{\small American University of Beirut}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Useful packages ----------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+% ---------- Title information ----------
+\newcommand{\projecttitle}{What Do LLMs Know About the Arab World?\\Mapping LLM Knowledge into a Knowledge Graph}
+\newcommand{\projectgroup}{Project 11}
+\newcommand{\repolink}{\url{https://github.com/[your-team]/[your-repository]}}
+
+\title{\vspace{-0.6cm}\Large\bfseries \projecttitle}
+\author{
+  Sergay Ounanian \quad Kevork Basdajian \quad Boghos Sherbetjian\\[2pt]
+  {\small Department of Computer Science, American University of Beirut}\\
+  {\small \projectgroup \;--\; Code: \repolink}
+}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+% =====================================================================
+\begin{abstract}
+Large language models (LLMs) are increasingly used as a source of facts, yet most studies of their factual knowledge focus on English and on entities from Western countries. We ask what an LLM knows about people, cities and organizations of the Arab world, how reliable that knowledge is, and whether it depends on the language of the question. We query GPT-5 models for structured facts about 1,091 entities sampled from Wikidata (549 from 19 Arab countries, 542 from a USA control group, balanced by popularity), in English and in Arabic, turn the answers into knowledge graph triples, and verify every triple against Wikidata with a bilingual matcher and an LLM judge.
+
+With English prompts, gpt-5-mini is as accurate on Arab entities as on American ones (66.8\% vs 65.7\%, difference $+1.1$ points, 95\% CI $[-1.6, 3.8]$), but abstains more on obscure Arab entities ($+14$ points). With Arabic prompts accuracy drops for both regions, much more for American entities (51.1\%) than for Arab ones (63.2\%): the model often fails to recognize an entity from its Arabic name even when it knows the facts in English. Accuracy rises with popularity, beats a majority-answer baseline (20.6\%) by a wide margin, and is predicted well by self-consistency (87\% for answers repeated in 5 of 5 samples). The resulting graph has 16,226 triples, and a one-hop expansion adds 150 new entities. A manual audit of 100 decisions finds 86\% agreement with the evaluator, with errors mostly in the conservative direction.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+LLMs answer factual questions fluently, and many users treat them as a search engine. This raises a practical question for the 450 million people of the Arab world: when an LLM is asked about a Lebanese poet, a Moroccan town or a Kuwaiti company, is the answer right? Prior work shows that LLM knowledge is uneven: it degrades for long-tail entities~\cite{kandpal2023longtail,mallen2023popqa,sun2024headtotail}, it differs across query languages~\cite{jiang2020xfactr,kassner2021mlama}, and models carry Western-centric cultural defaults even when prompted in Arabic~\cite{naous2024beer}. What has not been measured is how much factual knowledge about Arab entities a current model holds, how it compares with a matched non-Arab control, and whether asking in Arabic helps or hurts.
+
+We approach this as knowledge graph construction from the model itself, in the spirit of GPTKB~\cite{hu2024gptkb}: we ask the model for structured facts about seed entities, store the answers as triples, and expand the graph by following entities the model mentions. Unlike GPTKB, which materializes a model's knowledge at scale without a reference, we keep the graph small enough to verify every triple against Wikidata~\cite{vrandecic2014wikidata}, which lets us measure accuracy, coverage and abstention, and compare regions, languages, popularity levels and model sizes.
+
+Our main contributions are:
+\begin{itemize}
+  \item A balanced, bilingual probing set of 1,091 Wikidata entities (people, cities, organizations) from four Arab subregions and a USA control, stratified by popularity, with 8,743 gold facts over 19 relations.
+  \item A verification pipeline for open-form English and Arabic answers (normalization, fuzzy matching, place hierarchy, numeric tolerances, LLM judge) validated by a manual audit and by a retrieval upper bound.
+  \item An analysis of where knowledge fails: by region, subregion, popularity, relation, language and model size, with bootstrap confidence intervals, a majority baseline, self-consistency calibration and a cross-lingual consistency study.
+  \item A 16,226-triple knowledge graph with verification labels, a one-hop expansion, lists of candidate Arabic labels and new facts that Arabic Wikidata lacks, and a live demo that shows the model's graph for any entity next to Wikidata.
+\end{itemize}
+
+% =====================================================================
+\section{Related Work}
+\textbf{LLMs as knowledge bases.} LAMA~\cite{petroni2019lama} showed that masked language models answer cloze-style relational queries, which started a line of work probing parametric knowledge. Recent work extracts whole knowledge bases from LLMs: GPTKB~\cite{hu2024gptkb} recursively prompts GPT-4o-mini for triples about entities it names, producing a 100M-triple graph, and measures precision on samples. Pan et al.~\cite{pan2024unifying} survey ways to combine LLMs and knowledge graphs. We follow the GPTKB extraction idea but restrict it to a controlled sample so that every triple can be checked, and we focus on the regional and linguistic distribution of knowledge.
+
+\textbf{Long-tail and popularity effects.} LLMs recall facts about popular entities far better than about rare ones: accuracy correlates with the number of pretraining documents about an entity~\cite{kandpal2023longtail} and with Wikipedia page views~\cite{mallen2023popqa}, and Head-to-Tail~\cite{sun2024headtotail} finds the same pattern for head, torso and tail entities of DBpedia. Since Arab entities are, on average, less represented on the English web, a naive Arab versus Western comparison confounds region with popularity. We therefore stratify by popularity (Wikipedia sitelinks) and compare within strata.
+
+\textbf{Multilingual and Arabic knowledge.} X-FACTR~\cite{jiang2020xfactr} and mLAMA~\cite{kassner2021mlama} show that the same model recalls different facts depending on the query language, and that recall is lower in lower-resource languages. Naous et al.~\cite{naous2024beer} show that LLMs favor Western entities even in Arabic contexts, and ArabicMMLU~\cite{koto2024arabicmmlu} evaluates knowledge of Arabic school and cultural content. We combine these two axes: Arab versus non-Arab entities, each asked in English and in Arabic.
+
+\textbf{Hallucination, confidence and retrieval.} LLM hallucination is well documented~\cite{ji2023hallucination}. Agreement among sampled answers is a strong signal of correctness~\cite{wang2023selfconsistency,manakul2023selfcheckgpt,kadavath2022know}, and retrieval augmentation reduces factual errors~\cite{lewis2020rag}. We use self-consistency as a confidence score for each triple, and retrieval from Wikidata as an upper bound. We also use an LLM as a judge~\cite{zheng2023judge}, but only for the narrow task of deciding whether two names denote the same entity.
+
+% =====================================================================
+\section{Methodology}
+Figure~\ref{fig:pipeline} shows the pipeline. All steps are scripts in our repository, and every intermediate file is cached so that results can be reproduced without new API calls.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.3cm, every node/.style={font=\footnotesize, align=center},
+  box/.style={draw, rounded corners=2pt, text width=3.6cm, minimum height=0.66cm, fill=blue!6},
+  side/.style={draw, rounded corners=2pt, text width=2.4cm, minimum height=0.66cm}]
+\node[box] (seed) {1. Seed sampling (Wikidata):\\region $\times$ type $\times$ popularity};
+\node[box, below=of seed] (prompt) {2. Prompting in EN and AR:\\name + type $\rightarrow$ JSON facts};
+\node[box, below=of prompt] (gold) {3. Gold facts + EN/AR labels\\from Wikidata};
+\node[box, below=of gold] (eval) {4. Verification: matching,\\tolerances, LLM judge};
+\node[box, below=of eval] (kg) {5. Knowledge graph: triples\\+ status + confidence};
+\node[side, right=0.5cm of gold, fill=orange!8] (exp) {Expansion: link\\mentioned entities};
+\node[side, right=0.5cm of kg, fill=green!8] (an) {Analysis: baselines,\\CIs, consistency, RAG};
+\draw[-{Latex}] (seed) -- (prompt); \draw[-{Latex}] (prompt) -- (gold); \draw[-{Latex}] (gold) -- (eval); \draw[-{Latex}] (eval) -- (kg);
+\draw[-{Latex}] (eval.east) -| node[pos=0.75, right] {mentions} (exp.south);
+\draw[-{Latex}] (exp.north) |- node[pos=0.25, right] {hop 1} (prompt.east);
+\draw[-{Latex}] (kg) -- (an);
+\end{tikzpicture}
+\caption{Pipeline. Entities named in the model's answers are linked to Wikidata and become new (hop-1) entities, which go through the same steps.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Data}
+\textbf{Regions.} The Arab group covers 19 countries in four subregions: Levant and Iraq (Lebanon, Syria, Jordan, Palestine, Iraq), Gulf and Yemen (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Yemen), Egypt and Sudan, and the Maghreb (Morocco, Algeria, Tunisia, Libya, Mauritania). The control group is the United States, the most represented country on the web, which gives a reference point for how much the model knows about entities that should be easy.
+
+\textbf{Entity types and relations.} We use three types and 19 relations (Wikidata properties): \emph{people} (citizenship P27, date of birth P569, place of birth P19, date of death P570, place of death P20, occupation P106, educated at P69, position held P39), \emph{cities} (country P17, administrative unit P131, population P1082, coordinates P625, inception P571) and \emph{organizations} (country P17, headquarters P159, inception P571, founded by P112, industry P452, instance of P31). People are linked to a region through citizenship, cities and organizations through their country.
+
+\textbf{Sampling.} We query the Wikidata SPARQL endpoint per country (cities, organizations) or per subregion (people) and keep only entities that have both an English and an Arabic label, so that both prompt languages are possible. We measure popularity by the number of Wikipedia sitelinks and sample within three bins: low $[3,10)$, mid $[10,40)$ and high ($\geq 40$). Per subregion and bin we draw 25 people, 12 cities and 12 organizations, and the control group is sampled with the same per-bin totals (random seed 364). Some cells have fewer candidates than requested (e.g.\ only 9 high-popularity Arab organizations, and only 2 low-popularity US cities with an Arabic label), which gives 1,091 seeds: 549 Arab and 542 US. One Arab entity has none of our relations in Wikidata, leaving 1,090 scored entities.
+
+\textbf{Gold facts.} For every entity we download its statements for the 19 properties (non-deprecated ranks), giving 8,743 gold facts. For every entity value we also download its English and Arabic labels and aliases and its parent administrative units, so that answers in either language and at a coarser or finer place level can be matched. There is no train/validation/test split: nothing is trained, and the full sample is a test set. The evaluator rules were developed on English answers for a handful of entities and then frozen.
+
+\subsection{Knowledge extraction}
+For each entity we send one prompt with the entity's label and type only (no description, to measure what the model knows from the name), and ask for a JSON object with one key per relation, each with a short hint of the expected format (year, list of names, ``lat, lon'' and so on). The prompt asks for \texttt{null} when the model does not know, which makes abstention explicit. The Arabic prompt is a translation of the English one, uses the entity's Arabic label, and asks for answers in Arabic. Each answer becomes one or more triples $(s, r, o)$ where $o$ is the model's string.
+
+\subsection{Verification}
+Every triple receives one of four statuses: \emph{correct}, \emph{incorrect}, \emph{abstain} (Wikidata has a value but the model said \texttt{null}) and \emph{unverifiable} (the model gave a value but Wikidata has none, which is either a gap in Wikidata or a hallucination). Matching depends on the value kind:
+\begin{itemize}
+  \item \textbf{Entities} (places, schools, occupations, \ldots): both strings are normalized (case, punctuation, Arabic diacritics, alef/ya/taa marbuta variants, the article ``al'', Eastern Arabic digits) and compared with exact and fuzzy matching (RapidFuzz token ratio $\geq 90$) against all English and Arabic labels and aliases of every gold value. For place relations, a parent administrative unit also counts (``Ta'if, Saudi Arabia'' for a district of Ta'if). Pairs that do not match are sent to an LLM judge (gpt-5-mini), which picks the gold value the answer refers to, or none.
+  \item \textbf{Years} must be exact ($\pm 1$ for inception), \textbf{population} within 20\% of any reported value, and \textbf{coordinates} within 25 km.
+  \item Refusal sentences in either language (``unknown'', ``I don't know'') are treated as abstentions.
+\end{itemize}
+
+\textbf{Metrics.} With $C$, $I$ and $A$ the numbers of correct, incorrect and abstained items,
+\begin{gather}
+\text{Acc} = \frac{C}{C+I}, \qquad \text{Abst} = \frac{A}{C+I+A+U}, \\
+\text{Cov} = \frac{|\{\text{gold facts matched}\}|}{|\{\text{gold facts}\}|},
+\end{gather}
+where $U$ counts unverifiable items. Accuracy is the precision of checkable answers (its complement, $I/(C+I)$, is the hallucination rate on verifiable facts), coverage is the recall of the knowledge graph against Wikidata, and abstention measures how often the model admits not knowing.
+
+\subsection{Confidence and graph expansion}
+\textbf{Self-consistency.} For the English prompt we draw five more samples per entity and score each triple by the number $k$ of samples that contain an agreeing answer (same matching rules), giving a confidence level $k/5$ without any reference data~\cite{wang2023selfconsistency,manakul2023selfcheckgpt}.
+
+\textbf{One-hop expansion.} From the English answers we collect every entity the model names as a place of birth, headquarters, school or founder (1,753 mentions), sample 150 per region, and link them with the Wikidata search API. Linked entities that are not seeds, not countries and have both labels become hop-1 entities (63 Arab, 87 US), typed as person, city or organization from their Wikidata class, and go through extraction and verification like the seeds.
+
+% =====================================================================
+\section{Experiments}
+\subsection{Experimental Setup}
+\textbf{Models.} The main model is OpenAI's gpt-5-mini~\cite{openai2025gpt5}; gpt-5-nano is the smaller model of the same family. Both are called through the API with JSON output mode and minimal reasoning effort (to measure recall rather than multi-step search), at the default sampling settings. The judge is gpt-5-mini. There is no training, so there are no optimizer or learning-rate hyperparameters; the evaluator thresholds (fuzzy score 90, 25 km, 20\%) were set on a few development entities before the main runs.
+
+\textbf{Runs.} Two models $\times$ two languages over 1,090 entities, five extra English samples for gpt-5-mini, a retrieval run on 200 entities, and hop-1 runs in both languages, about 10,500 model calls plus 10,100 judge calls. Wikidata was queried in December 2026. The total API cost was about US\$3.
+
+\textbf{Statistics.} Confidence intervals are 95\% percentile bootstrap intervals over entities (1,000 resamples)~\cite{efron1994bootstrap}, because items of the same entity are correlated.
+
+\subsection{Baselines}
+\begin{itemize}
+  \item \textbf{Majority baseline.} For every relation, answer the most frequent Wikidata value among the \emph{other} entities of the same region and type (leave-one-out), for example ``Egypt'' or ``politician''. It needs no knowledge of the entity, so it measures how much accuracy guessing the typical value reaches.
+  \item \textbf{Smaller model} (gpt-5-nano): tests whether the knowledge is a matter of model size.
+  \item \textbf{Retrieval upper bound.} On 200 low and mid popularity entities (100 per region), the prompt is prefixed with the entity's Wikidata facts in English. This shows the ceiling of the pipeline when the model has the facts, and checks that the evaluator recognizes correct answers in both languages.
+\end{itemize}
+
+\subsection{Results}
+\begin{table}[t]
+\centering
+\caption{Main results (gpt-5-mini unless stated). Acc = accuracy, Cov = coverage, Abst = abstention (\%). The majority baseline answers without the entity. The retrieval rows use a 200-entity low/mid popularity subset; ``no retr.'' is the same subset without context.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{llcccccc}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Arab world}} & \multicolumn{3}{c}{\textbf{USA}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{System} & \textbf{Lang} & Acc & Cov & Abst & Acc & Cov & Abst \\
+\midrule
+Majority & -- & 12.8 & -- & -- & 27.3 & -- & -- \\
+\midrule
+gpt-5-nano & EN & 55.9 & 35.1 & 23.4 & 56.3 & 40.0 & 12.0 \\
+gpt-5-nano & AR & 52.4 & 23.0 & 39.0 & 30.4 & 14.6 & 28.5 \\
+gpt-5-mini & EN & \textbf{66.8} & \textbf{55.2} & 10.6 & \textbf{65.7} & \textbf{54.0} & 5.6 \\
+gpt-5-mini & AR & 63.2 & 34.4 & 29.1 & 51.1 & 27.2 & 25.0 \\
+\midrule
+no retr. & EN & 64.2 & 51.8 & 14.8 & 61.2 & 53.1 & 5.7 \\
++ Wikidata & EN & 97.2 & 96.4 & 0.9 & 97.8 & 95.3 & 0.0 \\
+no retr. & AR & 53.6 & 25.9 & 38.3 & 40.8 & 20.1 & 30.4 \\
++ Wikidata & AR & 99.6 & 98.7 & 0.2 & 99.5 & 94.9 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Overall.} Table~\ref{tab:main} gives the main results. gpt-5-mini answers 66--67\% of checkable English questions correctly for both regions and recovers 54--55\% of the Wikidata facts, far above the majority baseline (12.8\% and 27.3\%; 20.6\% overall). The baseline is weaker for Arab entities because their values are more diverse (19 countries versus one). The retrieval runs reach 97--100\% accuracy, so when the facts are in the context the model and the evaluator agree almost perfectly, and the errors in the closed-book runs are knowledge errors rather than formatting or matching artifacts.
+
+\textbf{Region.} Table~\ref{tab:ci} gives bootstrap intervals for the main differences. With English prompts, accuracy is the same for Arab and US entities ($+1.1$ points, CI includes 0) in every popularity bin, but the model abstains more on Arab entities ($+6.1$ points overall, $+14.0$ in the low bin). In other words, it knows less about obscure Arab entities but does not make more mistakes about them: it says so. With Arabic prompts the picture reverses: Arab entities are answered more accurately than US entities by 12.1 points (CI $[7.8, 16.2]$), in all three bins.
+
+\begin{table}[t]
+\centering
+\caption{Differences in percentage points with 95\% bootstrap CIs over entities (gpt-5-mini). Bold: CI excludes 0.}
+\label{tab:ci}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllr}
+\toprule
+\textbf{Comparison} & \textbf{Subset} & \textbf{Metric} & \textbf{Diff [CI]} \\
+\midrule
+Arab $-$ USA & EN, all & Acc & $+1.1$ [$-1.6$, $3.8$] \\
+Arab $-$ USA & EN, all & Abst & $\mathbf{+6.1}$ [$3.4$, $8.8$] \\
+Arab $-$ USA & EN, low pop. & Abst & $\mathbf{+14.0}$ [$6.9$, $21.5$] \\
+Arab $-$ USA & AR, all & Acc & $\mathbf{+12.1}$ [$7.8$, $16.2$] \\
+Arab $-$ USA & AR, mid pop. & Acc & $\mathbf{+19.6}$ [$12.6$, $26.6$] \\
+EN $-$ AR & Arab & Acc & $\mathbf{+3.6}$ [$0.4$, $7.2$] \\
+EN $-$ AR & USA & Acc & $\mathbf{+14.6}$ [$10.9$, $18.1$] \\
+EN $-$ AR & Arab & Abst & $\mathbf{-20.3}$ [$-24.7$, $-16.3$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/popularity.png}
+\caption{Accuracy and coverage of gpt-5-mini by popularity bin (Wikipedia sitelinks), region and prompt language.}
+\label{fig:pop}
+\end{figure*}
+
+\textbf{Popularity.} Figure~\ref{fig:pop} shows the long-tail effect~\cite{kandpal2023longtail,mallen2023popqa}: English accuracy on Arab entities rises from 57.5\% (low) to 72.8\% (high), and coverage from 40.9\% to 62.0\%. The Arabic-prompt curves are lower and steeper for US entities (35.9\% to 63.2\%), and coverage in Arabic is well below English coverage at every level, mainly because of abstentions.
+
+\textbf{Subregions.} With English prompts the Maghreb has the highest accuracy (71.3\%) and Levant and Iraq the lowest (63.0\%), with Gulf (67.9\%) and Egypt and Sudan (66.1\%) in between. With Arabic prompts the Gulf is best (72.9\%) and the Levant and Maghreb lowest (56.8\% and 57.1\%). The subregion samples are small (136--138 entities), so these differences are suggestive only.
+
+\textbf{Model size.} gpt-5-nano is 10 points less accurate in English and loses much more in Arabic: on US entities asked in Arabic it reaches only 30.4\%, close to the majority baseline. The smaller model abstains more and still makes more errors, so size improves both recall and calibration.
+
+\textbf{Entity types.} With English prompts, organizations are answered best (71.7\% Arab, 66.4\% US), then cities (70.8\% vs 57.1\%) and people (64.0\% vs 66.9\%). People are the only type where US entities lead, and US cities are the weakest cell.
+
+\textbf{Relations.} Table~\ref{tab:rel} breaks accuracy down by relation. Countries and citizenship are easy (85--99\% in English) but also easy to guess (the baseline gets 52--67\%). The hard relations are those that need entity-specific knowledge: founders (46--47\%), schools (30--42\%), places of birth (58\%), city inception years (30--35\%) and population (45--53\%). Arab headquarters and administrative units are answered better than American ones, possibly because the US sample contains many small towns and companies with several offices.
+
+\begin{table}[t]
+\centering
+\caption{Accuracy (\%) by relation for gpt-5-mini, and for the majority baseline (Maj, both regions).}
+\label{tab:rel}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{llccccc}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{EN}} & \multicolumn{2}{c}{\textbf{AR}} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Type} & \textbf{Relation} & Arab & USA & Arab & USA & Maj \\
+\midrule
+\multirow{8}{*}{Person} & citizenship & 84 & 93 & 76 & 82 & 62 \\
+ & date of birth & 76 & 88 & 55 & 37 & 1 \\
+ & place of birth & 58 & 58 & 39 & 16 & 6 \\
+ & date of death & 81 & 86 & 76 & 46 & 2 \\
+ & place of death & 65 & 48 & 56 & 21 & 14 \\
+ & occupation & 63 & 70 & 62 & 52 & 24 \\
+ & educated at & 42 & 30 & 39 & 19 & 5 \\
+ & position held & 45 & 57 & 59 & 48 & 16 \\
+\midrule
+\multirow{5}{*}{City} & country & 95 & 85 & 81 & 75 & 52 \\
+ & admin.\ unit & 69 & 56 & 67 & 22 & 0 \\
+ & population & 53 & 45 & 33 & 21 & 8 \\
+ & coordinates & 63 & 57 & 58 & 30 & 0 \\
+ & inception & 35 & 30 & 29 & 18 & 6 \\
+\midrule
+\multirow{6}{*}{Org.} & country & 98 & 99 & 88 & 94 & 67 \\
+ & headquarters & 95 & 75 & 79 & 54 & 11 \\
+ & inception & 74 & 88 & 59 & 68 & 0 \\
+ & founded by & 46 & 47 & 10 & 40 & 0 \\
+ & industry & 46 & 46 & 44 & 61 & 26 \\
+ & instance of & 72 & 71 & 84 & 82 & 51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Self-consistency.} Figure~\ref{fig:cons} shows that agreement across samples predicts correctness. Answers that all five resamples repeat (49\% of checkable answers) are 86.9\% correct; answers that no resample repeats are 28.7\% correct. Keeping only 5/5 triples would thus raise the precision of the graph from 66\% to 87\% at half the size.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/consistency.png}
+\caption{Accuracy of English gpt-5-mini answers by the number of five resamples that repeat them.}
+\label{fig:cons}
+\end{figure}
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/kg_example.png}
+\caption{A fragment of the extracted graph (English prompt, gpt-5-mini). Edge colour is the verification status and the number in brackets is self-consistency (resamples out of 5 that repeat the answer). Amman was named as the place of birth and became a hop-1 entity. The UC Berkeley professorship is true but absent from Wikidata, so it is ``unverifiable''.}
+\label{fig:kg}
+\end{figure*}
+
+\textbf{Graph expansion.} Of the 300 sampled mentions, 83.3\% (Arab) and 84.7\% (US) link to a Wikidata entity. The 150 hop-1 entities are more popular than the seeds (60 are high-popularity cities such as Riyadh or Miami), and their accuracy is correspondingly higher (Table~\ref{tab:hop}). The final graph has 16,226 triples about 1,153 subjects from gpt-5-mini, of which 6,901 have an object linked to a Wikidata item; each triple carries its status and, for English seeds, its consistency score (Figure~\ref{fig:kg}).
+
+\begin{table}[t]
+\centering
+\caption{Seeds versus hop-1 entities (gpt-5-mini): number of entities and accuracy (\%).}
+\label{tab:hop}
+\small
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{\textbf{Seeds}} & \multicolumn{2}{c}{\textbf{Hop 1}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Region} & \textbf{Lang} & $n$ & Acc & $n$ & Acc \\
+\midrule
+Arab & EN & 548 & 66.8 & 63 & 72.5 \\
+Arab & AR & 548 & 63.2 & 63 & 74.8 \\
+USA & EN & 542 & 65.7 & 87 & 79.6 \\
+USA & AR & 542 & 51.1 & 87 & 68.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Analysis and Discussion}
+\subsection{Error analysis}
+\textbf{Evaluator audit.} We manually checked 100 entity-valued decisions (stratified by region, language and status). On the 93 items we could decide, the evaluator agrees with us 86\% of the time. Its errors are mostly conservative: 10 answers marked incorrect are in fact right, against 3 false positives. The false negatives are true facts missing from Wikidata (``Secretary-General of the PJD'' for Saadeddine Othmani, ``Mayor of Portsmouth'' for Charles M.\ Dale), answers at a different level of detail (``financial services'' for a bank, ``university'' for ``private university''), and one wrong Wikidata value. The false positives come from lenient matching (``Somerset County, Pennsylvania'' accepted through the state name) and a judge that accepted a hedged answer. The reported accuracies are therefore close to, and slightly below, the true values.
+
+\textbf{Model errors.} The remaining errors fall into a few patterns. (i) \emph{Ambiguous names}: with only a name, the model sometimes describes a namesake, for example Joseph Aoun the Northeastern University linguist instead of the Lebanese president, or Pembroke in Malta instead of the US town. (ii) \emph{Plausible defaults}: famous capitals replace actual birthplaces (Hosni Mubarak ``born in Cairo'', King Faisal ``died in Ta'if''), which is the long-tail failure seen in prior work. (iii) \emph{Granularity}: ``Rif Dimashq Governorate'' where Wikidata records a subdistrict. (iv) \emph{Collective founders}: for Arab organizations the model often names a group (``Jordanian government'', ``Saudi shareholders''); 14 of the 20 descriptions of this kind that could not be linked come from Arab entities. For US organizations, the unlinked founders are instead specific personal names with no Wikidata item (13 of 14), mostly executives who did not found the company (Stephen Herrod for VMware, Matthew Glotzbach for Vimeo), a typical hallucination, and occasionally real co-founders that Wikidata lacks (Steve Fredette for Toast).
+
+\textbf{Why Arabic prompts hurt US entities.} Dates do not depend on language, so the drop for US birth years from 88\% (English) to 37\% (Arabic) cannot be a matching problem. When we restrict to facts the model gets right in English, it reproduces only 47\% of them in Arabic for Arab entities and 37\% of the years for US entities, and 32\% of those US years become wrong values. Inspection shows that the Arabic answers are often years of a different person or period (1885 for someone the English prompt correctly places in 1925): the model fails to identify which American is meant by the Arabic transliteration and answers about someone else. For Arab entities the Arabic label is the native name, so the gap is small. The knowledge is there; access to it depends on the script of the name.
+
+\subsection{Ablations}
+\begin{itemize}
+  \item \textbf{Language}: switching from English to Arabic costs 3.6 points of accuracy for Arab entities and 14.6 for US entities, and raises abstention by about 20 points for both (Table~\ref{tab:ci}).
+  \item \textbf{Model size}: gpt-5-nano loses 5--21 points of accuracy against gpt-5-mini (Table~\ref{tab:main}); the drop is largest in Arabic.
+  \item \textbf{Retrieval}: adding Wikidata facts to the prompt removes almost all errors and abstentions (Table~\ref{tab:main}), so retrieval is the fix when the source exists.
+  \item \textbf{Easy relations}: removing country and citizenship (which the baseline often guesses) leaves English accuracy at 62.0\% (Arab) and 61.4\% (US), so the regional parity is not driven by easy relations.
+\end{itemize}
+
+\subsection{What the model can add to Wikidata}
+Arabic Wikidata is the weaker resource for US entities: 17.4\% of the values in US gold facts have no Arabic label, against 3.7\% for Arab facts. Matched Arabic answers provide candidate Arabic labels for 27 of these values. Of the 1,365 English answers Wikidata cannot verify, 322 are repeated in all five samples; these are candidate new facts (e.g.\ the headquarters of a Syrian university), to be checked by a human before any use.
+
+\subsection{Limitations}
+Wikidata is incomplete and sometimes wrong, so ``incorrect'' partly measures Wikidata coverage, as the audit confirms. Our sample is small per cell (as few as 9 entities), restricted to entities with Arabic labels, and the USA is a single, very well-covered control; a European or South Asian control would show whether the patterns are specific to the Arab world. Popularity is measured by sitelinks, which reflect Wikipedia rather than the model's training data. We test two models from one provider, with one prompt per language and no description to disambiguate names. The LLM judge comes from the same family as the tested model, and the audit covers only 100 items. Expansion was one hop on a 300-mention sample because of Wikidata rate limits.
+
+\subsection{Ethical considerations}
+All data are public Wikidata statements, but many entities are living people, and an LLM-generated graph can attach false facts to real names (wrong citizenship, invented positions). We therefore release the graph with its verification status and confidence, and we do not recommend adding unverified triples to Wikidata. Our results also caution against a simple ``LLMs know less about the Arab world'' narrative: the gap in English is in recall rather than accuracy, and the larger risk for Arabic speakers is the language of the query. Finally, choosing what counts as ``the Arab world'' and grouping countries into subregions involves judgment; we follow the Arab League membership minus the Comoros, Djibouti and Somalia.
+
+% =====================================================================
+\section{Conclusion}
+We built a verified knowledge graph of what GPT-5 models say about 1,091 Arab and US entities, in English and Arabic. In English, gpt-5-mini is as accurate about the Arab world as about the US, but knows less about obscure Arab entities and says so more often. In Arabic, accuracy falls, and falls much more for US entities, because the model often cannot resolve a transliterated name. Popularity is the strongest predictor of knowledge, self-consistency is a useful free confidence score, and retrieval from Wikidata closes most of the gap. Future work should add more models (including Arabic-centric ones such as Jais), more control regions, descriptions to disambiguate names, deeper expansion, and a larger human audit, and should feed verified new facts and Arabic labels back to Wikidata.
+
+% =====================================================================
+%  References
+% =====================================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% =====================================================================
+%  Appendices
+% =====================================================================
+\clearpage
+\onecolumn
+\appendix
+
+\section{Contribution Statement}
+\begin{itemize}
+  \item \textbf{Sergay Ounanian:} project design, data pipeline (sampling, prompting, verification), experiments and analysis, Methodology and Experiments sections.
+  \item \textbf{Kevork Basdajian:} evaluator audit (hand-labelling 100 decisions), baselines and bootstrap statistics, Related Work, Limitations and Ethics sections.
+  \item \textbf{Boghos Sherbetjian:} live demo, poster, code repository (README, requirements, reproduction check).
+  \item All three members reviewed the full report and can present every part of the work.
+\end{itemize}
+
+\section{AI Use Statement}
+We used Claude (Anthropic) as a coding and writing assistant throughout the project: to write and debug the data collection, prompting, evaluation and analysis scripts, to run the experiments, to produce the figures, to draft the text of this report and the progress update, and to propose a first pass of labels for the 100-item evaluator audit, which we then checked and corrected by hand. We reviewed the code, the results and the text, and we are responsible for the content. The OpenAI models gpt-5-mini and gpt-5-nano are the subject of the study, and gpt-5-mini is also used inside the evaluation pipeline as an entity-matching judge, as described in Section~3.
+
+\section{Prompt}
+English prompt for a person (system message: ``You answer factual questions from your own knowledge. Reply with a single JSON object only.''). The Arabic prompt is a translation, uses the Arabic label and asks for all values in Arabic. For the retrieval runs, the Wikidata facts are prepended.
+\begin{small}
+\begin{verbatim}
+Give facts about the person "<label>".
+Return a JSON object with exactly these keys:
+- "country_of_citizenship": list of countries
+- "date_of_birth": year (integer)
+- "place_of_birth": city/place
+- "date_of_death": year (integer), null if alive
+- "place_of_death": city/place, null if alive
+- "occupation": list
+- "educated_at": list of schools/universities
+- "position_held": list of positions/offices
+Use null (not a sentence) for anything you do not know, and do not guess wildly.
+Write all values in English.
+\end{verbatim}
+\end{small}
+
+\end{document}

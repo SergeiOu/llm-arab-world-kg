@@ -1,4 +1,23 @@
 1753 mentions
-  HTTP 429, waiting 8s
+  HTTP 429, waiting 6s
+  HTTP 429, waiting 55s
   HTTP 429, waiting 53s
-  HTTP 429, waiting 53s
+  HTTP 429, waiting 48s
+  HTTP 429, waiting 48s
+  HTTP 429, waiting 51s
+  HTTP 429, waiting 44s
+  HTTP 429, waiting 50s
+  HTTP 429, waiting 47s
+  HTTP 429, waiting 51s
+  HTTP 429, waiting 45s
+  HTTP 429, waiting 44s
+  HTTP 429, waiting 41s
+  HTTP 429, waiting 44s
+  HTTP 429, waiting 51s
+  HTTP 429, waiting 42s
+  HTTP 429, waiting 52s
+  HTTP 429, waiting 49s
+  HTTP 429, waiting 47s
+mention linking: {('control', 'found'): 104, ('arab', 'found'): 100, ('control', 'not_found'): 46, ('arab', 'not_found'): 50}
+  HTTP 429, waiting 51s
+hop-1 entities: {'control': 71, 'arab': 49}

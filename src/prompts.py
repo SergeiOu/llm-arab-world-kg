@@ -28,7 +28,7 @@ SYSTEM = {"en": "You answer factual questions from your own knowledge. Reply wit
           "ar": "أنت تجيب عن أسئلة معرفية من معلوماتك الخاصة. أجب بكائن JSON واحد فقط."}
 
 
-def build_prompt(entity, lang):
+def build_prompt(entity, lang, context=None):
     etype = entity["type"]
     name = entity["label_en"] if lang == "en" else entity["label_ar"]
     hints = FIELD_HINTS_EN if lang == "en" else FIELD_HINTS_AR
@@ -41,4 +41,7 @@ def build_prompt(entity, lang):
         user = (f'اذكر معلومات عن {TYPE_WORD["ar"][etype]} "{name}".\n'
                 f"أعد كائن JSON يحتوي على هذه المفاتيح بالضبط (المفاتيح بالإنجليزية كما هي):\n{keys}\n"
                 "استخدم null (وليس جملة) لأي معلومة لا تعرفها، ولا تخمّن عشوائيًا. اكتب جميع القيم باللغة العربية.")
+    if context:
+        user = ("Facts about this entity retrieved from a curated knowledge graph (Wikidata, in English):\n"
+                f"{context}\n\n" + user)
     return [{"role": "system", "content": SYSTEM[lang]}, {"role": "user", "content": user}]

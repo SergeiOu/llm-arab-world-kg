@@ -15,7 +15,7 @@ def load_jsonl(p):
 
 
 async def ask(client, model, entity, lang, sem, sample):
-    msgs = build_prompt(entity, lang)
+    msgs = build_prompt(entity, lang, entity.get("context"))
     kw = {"reasoning_effort": "minimal"} if model.startswith("gpt-5") else {"temperature": 0}
     async with sem:
         for attempt in range(6):

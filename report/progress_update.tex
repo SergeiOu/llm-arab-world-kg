@@ -8,7 +8,7 @@
 \begin{document}
 \begin{center}
 {\large\bfseries Progress Update -- Project 11: What Do LLMs Know About the Arab World?\\ Mapping LLM Knowledge into a Knowledge Graph}\\[2pt]
-CMPS 364, Fall 2026--27 \quad\textbullet\quad Sergay Ounanian, \textcolor{red}{[Teammate 2]}, \textcolor{red}{[Teammate 3]} \quad\textbullet\quad 7 December 2026
+CMPS 364, Fall 2026--27 \quad\textbullet\quad Sergay Ounanian, Kevork Basdajian, Boghos Sherbetjian \quad\textbullet\quad 7 December 2026
 \end{center}
 
 \textbf{1. Goals.} We measure what an LLM knows about entities from the Arab world by turning its answers into knowledge-graph triples and comparing them with Wikidata. We propose to be assessed on:
@@ -20,7 +20,7 @@ CMPS 364, Fall 2026--27 \quad\textbullet\quad Sergay Ounanian, \textcolor{red}{[
 \item A live demo: type an entity, see the LLM's graph next to Wikidata.
 \end{enumerate}
 
-\textbf{2. Data.} \emph{Entities:} 1{,}091 seeds sampled from Wikidata with SPARQL: 549 from 19 Arab League countries in four sub-regions (Levant+Iraq, Gulf+Yemen, Egypt+Sudan, Maghreb) and 542 from the USA. For each region we sample people, cities and organizations, stratified by popularity (number of Wikipedia sitelinks: low 3--9, mid 10--39, high $\geq$40). Every entity has an English and an Arabic label. \emph{Gold facts:} 8{,}743 Wikidata statements for 19 relations (e.g.\ citizenship P27, birth year P569, birthplace P19, occupation P106, education P69, population P1082, coordinates P625, headquarters P159, founder P112), plus English/Arabic labels and aliases of all 3{,}210 values.
+\textbf{2. Data.} \emph{Entities:} 1{,}091 seeds sampled from Wikidata with SPARQL: 549 from 19 Arab League countries in four sub-regions (Levant+Iraq, Gulf+Yemen, Egypt+Sudan, Maghreb) and 542 from the USA. For each region we sample people, cities and organizations, stratified by popularity (number of Wikipedia sitelinks: low 3--9, mid 10--39, high $\geq$40). Every entity has an English and an Arabic label. \emph{Gold facts:} 8{,}743 Wikidata statements for 19 relations (e.g.\ citizenship P27, birth year P569, birthplace P19, occupation P106, education P69, population P1082, coordinates P625, headquarters P159, founder P112), plus English/Arabic labels and aliases of all 3{,}210 values. \emph{Status:} collected, cleaned (deduplicated, entities without both labels dropped) and cached. Nothing is trained, so there is no train/validation/test split: all 1{,}091 entities form the test set, and the evaluator rules were fixed on a few development entities first.
 
 \textbf{3. Approach and evaluation plan.} Each entity is given to the model by \emph{name and type only}, so the prompt leaks no facts. The model returns a JSON object with one key per relation (\texttt{null} when it does not know). The same prompt is asked in English and in Arabic (answers in the prompt language), to GPT-5 mini and GPT-5 nano. Answers become triples and are compared with Wikidata. Names are matched against English and Arabic labels and aliases after normalization (Arabic diacritics, alef/taa forms, the article), with lenient matching of a place to its parent unit. Remaining mismatches go to an LLM judge that only decides whether two names refer to the same thing. Years must match exactly, populations within 20\%, coordinates within 25\,km. Each answer is labelled \emph{correct}, \emph{incorrect} (hallucination), \emph{abstain} (Wikidata has a value, model said \texttt{null}) or \emph{unverifiable} (no Wikidata value). We report accuracy $=\frac{\text{correct}}{\text{correct}+\text{incorrect}}$ and coverage $=$ share of Wikidata facts recovered. For confidence we resample each English answer 5 times and use the agreement rate.
 
@@ -59,9 +59,13 @@ GPT-5 nano & Arabic & 0.39 & 0.18 & 0.33 & 0.52 & 0.30\\
 
 \textbf{6. Plan for the remaining weeks.}
 \begin{itemize}
-\item \textbf{Dec 7--9:} finish the one-hop expansion (link mentioned entities, measure invented entities, score hop-1 facts). Hand-label 100 answers to validate the evaluator. Significance tests (bootstrap CIs) for the region and language gaps.
+\item \textbf{Dec 7--9:} finish the one-hop expansion (link mentioned entities, measure invented entities, score hop-1 facts). Hand-label 100 answers to validate the evaluator. Baselines: a majority-answer baseline (most frequent value per relation and region) to show what accuracy needs no knowledge, and GPT-5 nano as the weaker-model baseline. Bootstrap confidence intervals for the region and language gaps.
 \item \textbf{Dec 9--11:} follow-ups G4: retrieval-augmented prompting with Wikidata facts on a subset, and Arabic-Wikidata gap candidates from verified answers.
 \item \textbf{Dec 11--13:} final report (LaTeX, 8 pages) and code repository with README and reproduction instructions.
-\item \textbf{Dec 13--15:} A1 poster and demo (Streamlit app comparing the LLM graph with Wikidata, already working).
+\item \textbf{Dec 13--15:} A1 poster and live demo (Streamlit app comparing the LLM graph with Wikidata; a prototype exists).
 \end{itemize}
+\textbf{Responsibilities.} \emph{Sergay Ounanian:} data pipeline (sampling, prompting, verification), experiments and analysis, methodology and results sections. \emph{Kevork Basdajian:} hand-labelling the 100-answer evaluator audit, baselines and bootstrap statistics, related work, limitations and ethics sections. \emph{Boghos Sherbetjian:} live demo, poster, code repository (README, requirements, reproduction check). All three review the report and prepare to present every part.
+
+\textbf{AI use.} We use Claude (Anthropic) as a coding and writing assistant (pipeline code, analysis scripts, drafting this update). The GPT-5 models are the subject of the study and gpt-5-mini is also the name-matching judge.
+
 \end{document}

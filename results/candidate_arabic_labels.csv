@@ -1,0 +1,35 @@
+matched_gold,answer,field,region,english_label
+Q1920798,خرائط وخدمات الموقع,industry,control,location intelligence
+Q500818,مقاطعة يوكون-كويوكوك,located_in_administrative_unit,control,Yukon-Koyukuk Census Area
+Q29887242,ناشطة,occupation,control,anti-vaccine activist
+Q7591219,مدرسة ست. بول الأكاديمية؟,educated_at,control,St. Paul Academy and Summit School
+Q8057887,تدريب تمثيلي وموسيقي (مصادر عامة تشير إلى دراسات فنية محلية),educated_at,control,Young Actors Space
+Q114071,معهد بيركنز للمكفوفين,educated_at,control,Perkins School for the Blind
+Q12303494,التكنولوجيا الحيوية,industry,control,biotechnology industry
+Q131784011,شركة خاصة/عامة مقرها الولايات المتحدة متخصصة في التكنولوجيا الحيوية,instance_of,control,biopharmaceutical company
+Q1021028,براغ,place_of_birth,control,
+Q26759595,باحث في التواصل,occupation,control,communication scholar
+Q76220181,سلسلة مطاعم/محلات آيس كريم,instance_of,control,ice cream parlor chain
+Q6906147,مدرسة ثانوية محلية (لم تُحدد اسمها علنًا),educated_at,control,Montour High School
+Q16969721,شركة استثمارية,instance_of,control,investment trust
+Q132898730,عتاد الحاسوب,industry,control,computer hardware industry
+Q29585145,البتروكيماويات,industry,control,manufacture of refined petroleum products
+Q112036597,جوزيف غالفن (Joseph Galvin),founded_by,control,Joseph Galvin
+Q65554184,میت پالمر,founded_by,control,Mitchell Hashimoto
+Q65554184,آرون هورويتز,founded_by,control,Mitchell Hashimoto
+Q4438117,مستلزمات وأدوات رياضية,industry,control,sports industry
+Q4438117,معدات الرياضة,industry,control,sports industry
+Q500827,ألاسكا,located_in_administrative_unit,control,Hoonah–Angoon Census Area
+Q105414588,ماركوس ميلتون كونفيرس,founded_by,control,Marquis Mills Converse
+Q5661681,هارولد متمت,founded_by,control,Harold Matson
+Q110525652,وزير الخارجية (دبلوماسي رفيع شغل منصب وزير الخارجية لفترات طويلة),position_held,arab,Minister of Foreign Affairs
+Q7965148,ثانوية ديكستر,educated_at,control,Walter Hines Page Senior High School
+Q6755817,مارك رايبورن,founded_by,control,Marc Raibert
+Q6755817,روبرت بلات,founded_by,control,Marc Raibert
+Q12303494,الأدوية الحيوية,industry,control,biotechnology industry
+Q12303494,التقنية الحيوية,industry,control,biotechnology industry
+Q121267210,مؤسسة أبحاث,instance_of,control,biological research institute
+Q11277451,مدرسة كولومبيا البريطانية الثانوية للموسيقى والفنون,educated_at,control,Kitsilano Secondary School
+Q6906147,مدرسة وولفركتون,educated_at,control,Montour High School
+Q1920798,المواقع الجغرافية الاجتماعية,industry,control,location intelligence
+Q23334891,جامعة بحثية عامة,instance_of,control,doctoral university: higher research activity

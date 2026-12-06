@@ -1,0 +1,10 @@
+triples: 16226
+subjects: 1153
+objects linked to Wikidata: 6901
+lang  status      
+ar    correct         3224
+      incorrect       2318
+      unverifiable    1016
+en    correct         5421
+      incorrect       2634
+      unverifiable    1613

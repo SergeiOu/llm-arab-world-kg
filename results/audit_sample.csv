@@ -1,0 +1,101 @@
+qid,entity,region,lang,field,answer,wikidata_values,status,by_judge,human,note
+Q164630,John E. Potter,control,en,occupation,Government official,politician,incorrect,False,incorrect,
+Q97316502,Mahd adh Dhahab,arab,en,country,Saudi Arabia,Saudi Arabia,correct,False,correct,
+Q44294,Ford Motor Company,control,en,instance_of,Public company,automobile manufacturer | business | public company | holding company | organization,correct,False,correct,
+Q186,Ken Jennings,control,ar,occupation,صحفي,software engineer | blogger | non-fiction writer | computer scientist | game show contestant | podcaster | mind gamer | game show host | writer | children's writer,correct,True,incorrect,Jennings is not a journalist
+Q3135194,Hichem Aboud,arab,en,country_of_citizenship,Algeria,Algeria,correct,False,correct,
+Q3282095,Malika Sorel,arab,en,occupation,Consultant,engineer | essayist | writer | politician,incorrect,False,incorrect,
+Q1073188,DreamHost,control,ar,country,الولايات المتحدة,United States,correct,False,correct,
+Q156058,George F. Kennan,control,en,position_held,U.S. Ambassador to the Soviet Union (1952),United States Ambassador to Yugoslavia | United States Ambassador to the Soviet Union | ambassador,correct,True,correct,
+Q4033652,Al Baraka Banking Group,arab,en,instance_of,Public company,bank | business,correct,True,correct,
+Q1353248,New Mexico State University,control,ar,country,الولايات المتحدة,United States,correct,False,correct,
+Q106238038,Western Alliance Bancorporation,control,en,industry,Financial services,bank,incorrect,False,correct,financial services ~ bank
+Q3218451,Latifa Ahrar,arab,en,educated_at,Conservatory of Casablanca,Institut supérieur d'art dramatique et d'animation culturelle,incorrect,False,incorrect,
+Q348240,Henry Lloyd,control,en,place_of_birth,"London, England",Dorchester County,incorrect,False,incorrect,
+Q57244,Paul Hindemith,control,ar,occupation,ملحن,classical composer | conductor | professor of music composition | musicologist | music educator | music theorist | viola d'amore player | university teacher | concertmaster | violinist | violist | lib,correct,False,correct,
+Q54901515,Mostafa Madbouly,arab,en,occupation,Politician,politician | engineer,correct,False,correct,
+Q49245,Marlyn Meltzer,control,en,occupation,Tabulator,mathematician | engineer | computer scientist | programmer,correct,True,unsure,human computer
+Q505866,"Allergan, Inc.",control,en,industry,Biotechnology,pharmaceutical industry,incorrect,False,incorrect,
+Q275333,Libby Ludlow,control,en,occupation,Alpine skier,alpine skier,correct,False,correct,
+Q144364,Zain Group,arab,ar,founded_by,حكومة الكويت,Nasser Al-Kharafi,incorrect,False,unsure,founded as state company
+Q57960,Christian Heinrich Friedrich Peters,control,en,educated_at,University of Königsberg,Humboldt-Universität zu Berlin,incorrect,False,incorrect,
+Q23434,Ernest Hemingway,control,ar,educated_at,مدرسة الخاصة في أوماها,Oak Park and River Forest High School | James F. Byrnes High School,incorrect,False,incorrect,
+Q74085,Jacob Albright,control,en,place_of_death,"Somerset County, Pennsylvania",Kleinfeltersville,correct,False,incorrect,only the state matched (comma split)
+Q241268,Jacinda Barrett,control,ar,occupation,سياسية,actor | model | film actor | television actor,incorrect,False,incorrect,
+Q101246940,Mandy Mohamed,arab,en,country_of_citizenship,Canada,Egypt,incorrect,False,incorrect,
+Q6167965,Jayrud,arab,en,located_in_administrative_unit,Rif Dimashq Governorate,Jirud Subdistrict,incorrect,False,correct,true but higher admin level
+Q16682082,Mahmoud el Materi University,arab,en,industry,Medicine,education,incorrect,False,incorrect,
+Q979959,Claude,control,en,located_in_administrative_unit,Texas,Armstrong County,correct,False,correct,
+Q44570,John Lee Hooker,control,en,place_of_death,"Los Altos, California, United States",Los Altos,correct,False,correct,
+Q217167,King Faisal bin Abdulaziz Al Saud,arab,en,place_of_death,"Ta'if, Saudi Arabia",Riyadh,incorrect,False,incorrect,
+Q310564,Al-Quds University,arab,en,instance_of,Public university,university,correct,True,correct,
+Q214955,Ali Hassan al-Majid,arab,ar,place_of_death,صدامية بغداد، بغداد، العراق,Baghdad,correct,False,correct,
+Q5212540,Damietta University,arab,ar,country,مصر,Egypt,correct,False,correct,
+Q144364,Zain Group,arab,en,instance_of,Telecommunications company,business | enterprise,correct,True,correct,
+Q348240,Henry Lloyd,control,ar,place_of_birth,لازمبرغ، سومرست، إنجلترا,Dorchester County,incorrect,False,incorrect,
+Q2033385,Saadeddine Othmani,arab,ar,position_held,أمين عام حزب العدالة والتنمية,Member of the House of Representatives of Morocco | Member of the House of Representatives of Morocco | Prime Minister of Morocco | Representative of the Parliamentary Assembly of the Council of Europ,incorrect,False,correct,"true, missing from Wikidata"
+Q4115798,Bank of Jordan,arab,en,country,Jordan,Jordan,correct,False,correct,
+Q38203,Helen Keller,control,ar,occupation,مؤلفة,writer | orator | essayist | political activist | trade unionist | peace activist | suffragette | linguist | autobiographer,correct,True,correct,
+Q353662,Adel,control,en,located_in_administrative_unit,Dallas County,Cook County,incorrect,False,incorrect,
+Q432637,George Washington University,control,en,country,United States,United States,correct,False,correct,
+Q7101141,Oregon College of Oriental Medicine,control,ar,instance_of,كلية تعليمية,university | private not-for-profit educational institution,incorrect,False,unsure,
+Q21578,Princeton University,control,ar,country,الولايات المتحدة,United States,correct,False,correct,
+Q230993,Jenny McCarthy,control,ar,occupation,كاتبة,actor | Playboy Playmate | screenwriter | anti-vaccine activist | presenter | film producer | autobiographer | model,correct,True,correct,
+Q92614,Douglas Engelbart,control,ar,educated_at,جامعة أوكلاهوما,"Franklin High School | Oregon State University | University of Oregon | University of California, Berkeley | University of California, Berkeley",incorrect,False,incorrect,
+Q1310333,Holy Spirit University of Kaslik,arab,ar,instance_of,مؤسسة دينية تعليمية,private university,incorrect,False,unsure,
+Q16190391,Hossam Eisa,arab,en,country_of_citizenship,Egypt,Egypt,correct,False,correct,
+Q123688,Duke Kahanamoku,control,en,occupation,Swimmer,swimmer | surfer | actor | water polo player | sheriff | entrepreneur,correct,False,correct,
+Q210327,Amaury Nolasco,control,ar,occupation,مغنٍ,actor | film actor | television actor | film producer,incorrect,False,incorrect,
+Q958219,Pembroke,control,en,country,Malta,United States,incorrect,False,incorrect,
+Q20985282,Aqel Biltaji,arab,ar,country_of_citizenship,لبنان,Jordan,incorrect,False,incorrect,
+Q57960,Christian Heinrich Friedrich Peters,control,en,occupation,Professor,astronomer | university teacher | physicist,correct,False,correct,
+Q852223,Carthage University,arab,en,industry,Higher education,health care,incorrect,False,correct,Wikidata value wrong
+Q2604393,Yacine Bezzaz,arab,en,place_of_birth,"Tizi Ouzou, Algeria",Grarem Gouga,incorrect,False,incorrect,
+Q29033962,Joseph Aoun,arab,en,occupation,Linguist,military officer | politician,incorrect,False,incorrect,
+Q233959,Belinda Carlisle,control,en,occupation,Songwriter,singer,incorrect,False,unsure,singer-songwriter
+Q1748479,Flat World Knowledge,control,ar,country,الولايات المتحدة,United States,correct,False,correct,
+Q20669874,Mundiapolis University,arab,en,country,Morocco,Morocco,correct,False,correct,
+Q200883,Robert Moog,control,en,educated_at,Columbia University,Queens College | Cornell University | Cornell University College of Engineering | Fu Foundation School of Engineering and Applied Science | Berklee College of Music | Bronx High School of Science,incorrect,False,correct,Columbia engineering school is in gold
+Q21531915,Ashraf Fayadh,arab,en,occupation,Curator,poet | writer,incorrect,False,correct,"true, missing from Wikidata"
+Q3302853,Maxwell Technologies,control,en,industry,Power delivery,electronics,incorrect,False,incorrect,
+Q61071558,M.H. Alshaya Co.,arab,ar,industry,عقارات,retail,incorrect,False,incorrect,
+Q7176,Naguib Mahfouz,arab,ar,occupation,كاتب قصصي,novelist | screenwriter | playwright | writer | intellectual | short story writer | author | editing staff | film screenwriter,correct,True,correct,
+Q384930,Warner Bros. Cartoons,control,ar,industry,تلفزيون,film industry,incorrect,False,incorrect,
+Q253343,Jaimie Alexander,control,ar,occupation,موسيقي,actor | film actor | television actor,incorrect,False,incorrect,
+Q57308,Abd al-Aziz Boutafliqa,arab,en,position_held,former editor of the Moroccan newspaper Al-Alam,President of Algeria | chairperson of the Organisation of African Unity | President of the United Nations General Assembly | Minister of Foreign Affairs of Algeria | Permanent Representative of Algeri,incorrect,False,incorrect,
+Q20669874,Mundiapolis University,arab,ar,instance_of,جامعة,private university,incorrect,False,correct,university is a superclass of gold
+Q7896309,University of Skikda,arab,ar,instance_of,مؤسسة تعليمية عامة,university,correct,True,correct,
+Q5639013,Haider Al-Abadi,arab,en,educated_at,University of Manchester,"University of Manchester | University of Technology, Iraq | Markaziyah High School | Victoria University of Manchester",correct,False,correct,
+Q7099654,Orange Jordan,arab,en,instance_of,Telecommunications operator,business,incorrect,False,correct,more specific than gold
+Q456157,Amazon Web Services,control,en,industry,Software as a Service,cloud computing,incorrect,False,incorrect,
+Q1627466,Bir Salah,arab,ar,country,تونس,Tunisia,correct,False,correct,
+Q92620,Bjarne Stroustrup,control,ar,occupation,أستاذ جامعي,computer scientist | engineer | programmer | writer | university teacher,correct,True,correct,
+Q649578,University of Gabès,arab,ar,instance_of,جامعة,university,correct,False,correct,
+Q31317,Shawn Michaels,control,en,occupation,Trainer,professional wrestler | actor | American football player | screenwriter | musician,incorrect,False,unsure,ran a wrestling school
+Q92620,Bjarne Stroustrup,control,ar,occupation,عالم حاسوب,computer scientist | engineer | programmer | writer | university teacher,correct,False,correct,
+Q454756,"Amara, Nubia",arab,ar,country,العراق,Sudan,incorrect,False,incorrect,
+Q45811,Martin J. Sherwin,control,ar,occupation,محاضر أكاديمي,historian | writer | university teacher,correct,True,correct,
+Q30113,Jeep,control,ar,instance_of,علامة تجارية لصناعة السيارات,business | enterprise | automobile manufacturer | car brand,correct,True,correct,
+Q12220648,Diaa Rashwan,arab,ar,occupation,رئيس تحرير,politician | writer | journalist | Minister of Information,correct,True,correct,
+Q176551,Charles M. Dale,control,en,position_held,"Mayor of Portsmouth, New Hampshire",Governor of New Hampshire | member of the State Senate of New Hampshire,incorrect,False,correct,"true, missing from Wikidata"
+Q3320447,Moncef Sellami,arab,ar,position_held,قائد الجيش التونسي,Member of the Assembly of the Representatives of the People,incorrect,False,incorrect,
+Q131725,Joan Baez,control,ar,educated_at,مدرسة ثانوية محلية في أتلانتا (لم يُذكر اسم محدد في مصادري),Boston University | Redlands High School | Palo Alto High School,incorrect,False,incorrect,
+Q31959,Pat Martino,control,en,occupation,Jazz guitarist,guitarist | composer | writer | autobiographer | jazz musician | jazz guitarist | musician,correct,False,correct,
+Q3357614,Othmane Belfaa,arab,ar,country_of_citizenship,موريتانيا,Algeria,incorrect,False,incorrect,
+Q85,Cairo,arab,en,country,Egypt,Egypt | Medieval Egypt | Khedivate of Egypt | Sultanate of Egypt | Kingdom of Egypt | Mamluk Sultanate of Egypt | Ottoman Empire,correct,False,correct,
+Q123581971,"Chami, Mauritania",arab,en,country,Mauritania,Mauritania,correct,False,correct,
+Q3134657,University of Benghazi,arab,ar,instance_of,جامعة,university,correct,False,correct,
+Q1973445,LaSalle Bank,control,en,headquarters_location,"Chicago, Illinois",Chicago,correct,False,correct,
+Q18173445,Leïla Slimani,arab,ar,educated_at,جامعة السوربون (باريس),"Paris Institute of Political Studies | ESCP Business School | Cours Florent | Lycée Descartes | Lycée Fénelon, Paris",incorrect,False,incorrect,
+Q3183238,French University of Egypt,arab,ar,industry,البحث العلمي,education,incorrect,False,incorrect,
+Q310987,Simeon Stylites,arab,en,country_of_citizenship,Byzantine Empire,Syria,incorrect,False,correct,gold anachronistic
+Q34105,Hosni Mubarak,arab,ar,place_of_birth,القاهرة، مصر,Kafr el-Muṣīlḥa,incorrect,False,incorrect,
+Q649578,University of Gabès,arab,ar,country,تونس,Tunisia,correct,False,correct,
+Q155497,Barbara Franklin,control,ar,occupation,مستشارة,politician | businessperson,incorrect,False,unsure,ran a consulting firm
+Q253343,Jaimie Alexander,control,ar,place_of_birth,بالم ديل، ماريلاند، الولايات المتحدة,Greenville,incorrect,False,incorrect,
+Q459844,Norah Al Faiz,arab,ar,country_of_citizenship,المملكة العربية السعودية,Saudi Arabia,correct,False,correct,
+Q2868332,Assi Rahbani,arab,ar,place_of_birth,بكفيا، لبنان,Antelias,incorrect,False,incorrect,
+Q192643,Aaron Eckhart,control,ar,educated_at,مسرح محلي ومدارس تمثيل (لا توجد معلومات عن جامعة محددة),Brigham Young University | William Esper Studio | ACS International Schools | American International School of Sydney,correct,True,incorrect,"hedge, names no school"
+Q967324,Glendive,control,en,country,United States,United States,correct,False,correct,
+Q214955,Ali Hassan al-Majid,arab,ar,occupation,سياسي,politician | military officer | war criminal,correct,False,correct,
+Q92758,Michael Stonebraker,control,ar,occupation,مؤلف,computer scientist,incorrect,False,incorrect,

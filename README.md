@@ -12,10 +12,15 @@ prompt language, entity popularity and model size.
 |---|---|---|
 | 1. Sample seed entities from Wikidata (stratified by sub-region and popularity) | `src/seeds.py` | `data/seeds.jsonl` |
 | 2. Ask the LLM about each entity (JSON answers, English and Arabic prompts) | `src/extract.py` | `data/raw/<model>_<lang>.jsonl` |
-| 3. Fetch the Wikidata facts and value labels (gold standard) | `src/gold.py` | `data/gold.jsonl`, `data/labels.json` |
-| 4. Score the answers (string matching + LLM name judge) | `src/evaluate.py` | `results/items.csv` |
-| 5. One step of graph expansion to entities mentioned in the answers | `src/expand.py` | `data/hop1.jsonl` |
-| 6. Tables and figures, self-consistency confidence | `src/analyze.py` | `results/`, `figures/` |
+| 3. Fetch the Wikidata facts and value labels (gold standard) | `src/gold.py` | `data/gold*.jsonl`, `data/labels*.json` |
+| 4. Score the answers (normalization, fuzzy match, tolerances, LLM name judge) | `src/evaluate.py` | `results/items.csv` |
+| 5. Tables, figures, self-consistency confidence | `src/analyze.py` | `results/summary_*.csv`, `figures/` |
+| 6. Majority baseline, bootstrap CIs, cross-lingual consistency | `src/baseline.py`, `src/stats.py`, `src/crossling.py` | `results/` |
+| 7. Retrieval upper bound (Wikidata facts in the prompt) | `src/rag_subset.py`, `src/rag_eval.py` | `results/rag.csv` |
+| 8. Arabic Wikidata gaps and candidate new facts | `src/gaps.py` | `results/candidate_*.csv` |
+| 9. One-hop graph expansion and its evaluation | `src/expand.py`, `src/hop1_eval.py` | `data/hop1.jsonl`, `results/hop1.csv` |
+| 10. Evaluator audit sample (100 hand-labelled decisions) | `src/audit.py` | `results/audit_sample.csv` |
+| 11. Export the knowledge graph, example figure | `src/build_kg.py`, `src/kg_figure.py` | `results/kg_triples.csv`, `figures/kg_example.png` |
 | Demo | `app/demo.py` | Streamlit app |
 
 Relations asked (Wikidata property in brackets):
@@ -26,22 +31,37 @@ Relations asked (Wikidata property in brackets):
 
 ## Reproducing the results
 
+Python 3.13. The seed list, raw model answers, Wikidata facts and LLM-judge decisions used in the report are
+committed in `data/`, so every step from 4 on re-runs offline with no API cost (the judge reads `data/judge_cache.json`).
+
 ```bash
 pip install -r requirements.txt
-export OPENAI_API_KEY=...            # about $2 of API usage for everything below
+export OPENAI_API_KEY=...            # only needed for steps 2, 4 (new judge calls), 7, 9 and the live demo; ~US$3 in total
 
-python src/seeds.py                  # ~30 min: Wikidata rate-limits requests (results are cached in data/cache)
+# data and model answers (already in data/, re-run only to regenerate)
+python src/seeds.py                  # slow: Wikidata rate limits (cached in data/cache)
 python src/gold.py
 for m in gpt-5-mini gpt-5-nano; do for l in en ar; do python src/extract.py --model $m --lang $l; done; done
 python src/extract.py --model gpt-5-mini --lang en --samples 5      # self-consistency samples
+
+# evaluation and analysis
 python src/evaluate.py data/raw/gpt-5-mini_en.jsonl data/raw/gpt-5-mini_ar.jsonl data/raw/gpt-5-nano_en.jsonl data/raw/gpt-5-nano_ar.jsonl
 python src/analyze.py
-python src/expand.py data/raw/gpt-5-mini_en.jsonl 150             # one-hop expansion
-python src/extract.py --model gpt-5-mini --lang en --input data/hop1.jsonl --tag _hop1
-python src/extract.py --model gpt-5-mini --lang ar --input data/hop1.jsonl --tag _hop1
+python src/baseline.py && python src/stats.py && python src/crossling.py
+python src/rag_subset.py && python src/extract.py --model gpt-5-mini --lang en --input data/rag_subset.jsonl --tag _rag \
+  && python src/extract.py --model gpt-5-mini --lang ar --input data/rag_subset.jsonl --tag _rag && python src/rag_eval.py
+python src/gaps.py
 
-streamlit run app/demo.py            # live demo
+# one-hop expansion
+python src/expand.py mentions && python src/expand.py link && python src/expand.py build 100
+python src/gold.py data/hop1.jsonl --suffix _hop1
+for l in en ar; do python src/extract.py --model gpt-5-mini --lang $l --input data/hop1.jsonl --tag _hop1; done
+python src/hop1_eval.py
+
+python src/audit.py                  # writes the audit sample; python src/audit.py agree computes agreement
+python src/build_kg.py && python src/kg_figure.py
+
+streamlit run app/demo.py            # demo: "Our results" tab works offline, "Ask the model" tab needs the API key and internet
 ```
 
-The seed list, raw model answers and Wikidata snapshot used in the report are committed in `data/`,
-so steps 4 and 6 can be re-run without any API calls.
+The report source is in `report/template/CMPS364-Report-Template/` (compile `main.tex` with pdfLaTeX + BibTeX).

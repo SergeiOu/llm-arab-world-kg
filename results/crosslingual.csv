@@ -1,0 +1,11 @@
+kind,region,n,correct,incorrect,abstain
+all,arab,1595,0.575,0.181,0.244
+all,control,1984,0.466,0.263,0.271
+coord,arab,80,0.562,0.25,0.188
+coord,control,46,0.217,0.174,0.609
+entity,arab,1183,0.609,0.168,0.223
+entity,control,1411,0.519,0.25,0.231
+quantity,arab,33,0.303,0.212,0.485
+quantity,control,35,0.086,0.029,0.886
+year,arab,299,0.475,0.211,0.314
+year,control,492,0.366,0.323,0.311

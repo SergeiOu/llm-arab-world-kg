@@ -1,0 +1,323 @@
+qid,region,type,field,answer,label
+Q7809596,arab,org,headquarters_location,Latakia,University of Latakia
+Q7809596,arab,org,industry,Higher education,University of Latakia
+Q7809596,arab,org,industry,Research,University of Latakia
+Q1262052,arab,person,position_held,Columnist for The Washington Post,Jamal Khashoggi
+Q670897,control,org,industry,Higher education,Arizona State University
+Q670897,control,org,industry,Research,Arizona State University
+Q3468361,control,org,headquarters_location,"Denton, Texas",Texas Woman's University
+Q3468361,control,org,industry,Higher education,Texas Woman's University
+Q3468361,control,org,industry,Research,Texas Woman's University
+Q76826,control,person,position_held,Director of the Institute for Social Research (Frankfurt School),Max Horkheimer
+Q853937,arab,org,founded_by,Government of Iraq,Iraqi Airways
+Q853937,arab,org,industry,Aviation,Iraqi Airways
+Q3494688,arab,city,located_in_administrative_unit,Dakahlia Governorate,Manzala
+Q7896309,arab,org,headquarters_location,Skikda,University of Skikda
+Q7896309,arab,org,industry,Higher education,University of Skikda
+Q7896309,arab,org,industry,Research,University of Skikda
+Q2281564,arab,org,headquarters_location,Al Zarqa (Zarqa),Hashemite University
+Q2281564,arab,org,founded_by,Jordanian government,Hashemite University
+Q2281564,arab,org,founded_by,King Hussein of Jordan,Hashemite University
+Q2281564,arab,org,industry,Higher education,Hashemite University
+Q2281564,arab,org,industry,Research,Hashemite University
+Q973454,arab,org,founded_by,Government of Libya,Libyan Investment Authority
+Q127234,control,person,position_held,Professor of Physics at the University of Chicago,Albert Abraham Michelson
+Q127234,control,person,position_held,Professor of Physics at the Case School of Applied Science (now Case Western Reserve University),Albert Abraham Michelson
+Q263324,arab,person,position_held,Co-founder of Hanna-Barbera Productions,William Hanna
+Q469482,arab,org,headquarters_location,Beirut,American University of Beirut
+Q469482,arab,org,industry,Higher education,American University of Beirut
+Q469482,arab,org,industry,Research,American University of Beirut
+Q550376,arab,org,founded_by,Government of Iraq,University of Baghdad
+Q550376,arab,org,industry,Higher education,University of Baghdad
+Q550376,arab,org,industry,Research,University of Baghdad
+Q320681,control,person,position_held,"Principal horn, Chicago Symphony Orchestra",Philip Farkas
+Q1351317,arab,org,headquarters_location,Damascus,Damascus University
+Q1351317,arab,org,industry,Higher education,Damascus University
+Q1351317,arab,org,industry,Research,Damascus University
+Q3551456,arab,org,headquarters_location,Tizi Ouzou,Mouloud Mammeri University of Tizi Ouzou
+Q3551456,arab,org,founded_by,Government of Algeria,Mouloud Mammeri University of Tizi Ouzou
+Q3551456,arab,org,industry,Higher education,Mouloud Mammeri University of Tizi Ouzou
+Q3551456,arab,org,industry,Research,Mouloud Mammeri University of Tizi Ouzou
+Q1003662,control,city,inception,1833,Dahlonega
+Q3134657,arab,org,industry,Higher education,University of Benghazi
+Q3134657,arab,org,industry,Research,University of Benghazi
+Q7895618,arab,org,headquarters_location,Laghouat,University of Laghouat
+Q7895618,arab,org,industry,Higher education,University of Laghouat
+Q7895618,arab,org,industry,Research,University of Laghouat
+Q327361,control,org,industry,Higher education,Schiller International University
+Q76694,control,person,position_held,Co-founder of YouTube,Jawed Karim
+Q76694,control,person,position_held,Early employee at PayPal,Jawed Karim
+Q852223,arab,org,headquarters_location,Tunis,Carthage University
+Q2435682,arab,person,position_held,Goalkeeper for the Tunisia national football team,Radhouane Salhi
+Q3551363,arab,org,headquarters_location,Tlemcen,University of Abou Bekr Belkaïd
+Q3551363,arab,org,industry,Higher education,University of Abou Bekr Belkaïd
+Q3551363,arab,org,industry,Research,University of Abou Bekr Belkaïd
+Q327247,control,org,founded_by,Kihachirō Onitsuka,ASICS
+Q1360237,arab,org,headquarters_location,Rabat,Mohammed V University
+Q1360237,arab,org,industry,Higher education,Mohammed V University
+Q1360237,arab,org,industry,Research,Mohammed V University
+Q2299942,arab,org,founded_by,Government of Morocco,Maroc Telecom
+Q1090717,arab,org,founded_by,Government of Algeria,Sonatrach
+Q463436,control,org,industry,Automotive services,American Automobile Association
+Q463436,control,org,industry,Roadside assistance,American Automobile Association
+Q463436,control,org,industry,Travel services,American Automobile Association
+Q463436,control,org,industry,Insurance,American Automobile Association
+Q8599,control,person,position_held,Visual effects supervisor at Digital Domain,Eric Barba
+Q4816174,control,org,headquarters_location,"Atlanta, Georgia",Atlanta University Center
+Q4816174,control,org,founded_by,Morehouse College,Atlanta University Center
+Q4816174,control,org,founded_by,Spelman College,Atlanta University Center
+Q4816174,control,org,industry,Higher education,Atlanta University Center
+Q7958917,arab,org,headquarters_location,Wad Madani,Wad Medani Ahlia University
+Q7958917,arab,org,industry,Higher education,Wad Medani Ahlia University
+Q3551418,arab,org,headquarters_location,Agadir,Ibn Zohr University
+Q3551418,arab,org,industry,Higher education,Ibn Zohr University
+Q3551418,arab,org,industry,Research,Ibn Zohr University
+Q54874555,arab,org,industry,Higher education,New Giza University
+Q54874555,arab,org,industry,Research,New Giza University
+Q378014,arab,org,industry,Higher education,University of al-Qarawiyyin
+Q5212540,arab,org,headquarters_location,Damietta,Damietta University
+Q319642,control,org,headquarters_location,"San Ramon, California",Chevron Corporation
+Q319642,control,org,inception,1879,Chevron Corporation
+Q5105527,control,org,headquarters_location,"Murfreesboro, North Carolina",Chowan University
+Q7036988,arab,org,headquarters_location,Khartoum,Nile Valley University
+Q7036988,arab,org,industry,Higher education,Nile Valley University
+Q7036988,arab,org,industry,Research,Nile Valley University
+Q28872567,arab,person,position_held,Centre-back (footballer),Nayef Aguerd
+Q1676726,control,org,industry,Advertising,J. Walter Thompson
+Q1676726,control,org,industry,Marketing,J. Walter Thompson
+Q4702165,arab,org,industry,Higher education,Ahram Canadian University
+Q12184634,arab,org,industry,Banking,QNB Egypt
+Q12184634,arab,org,industry,Financial services,QNB Egypt
+Q2597842,arab,org,industry,Higher education,Egyptian Russian University
+Q112849,control,person,position_held,Professor of Biology at the Massachusetts Institute of Technology (MIT),Vernon Ingram
+Q1728622,control,org,headquarters_location,"Merced, California","University of California, Merced"
+Q1728622,control,org,industry,Higher education,"University of California, Merced"
+Q1728622,control,org,industry,Research,"University of California, Merced"
+Q7568730,arab,org,headquarters_location,Qena,Qena University
+Q432637,control,org,headquarters_location,"Washington, D.C.",George Washington University
+Q3113029,control,org,headquarters_location,"Lamoni, Iowa",Graceland University
+Q16121271,arab,org,headquarters_location,Zalingei,University of Zalingei
+Q16121271,arab,org,industry,Higher education,University of Zalingei
+Q16121271,arab,org,industry,Research,University of Zalingei
+Q183170,control,org,headquarters_location,"San Antonio, Texas",University of Texas at San Antonio
+Q183170,control,org,industry,Higher education,University of Texas at San Antonio
+Q183170,control,org,industry,Research,University of Texas at San Antonio
+Q183170,control,org,industry,Public university,University of Texas at San Antonio
+Q1047293,control,org,headquarters_location,"Santa Cruz, California","University of California, Santa Cruz"
+Q1047293,control,org,founded_by,University of California system,"University of California, Santa Cruz"
+Q1047293,control,org,industry,Higher education,"University of California, Santa Cruz"
+Q1047293,control,org,industry,Research,"University of California, Santa Cruz"
+Q721206,arab,person,position_held,Goalkeeper for Al Ahly SC,Sherif Ekramy
+Q721206,arab,person,position_held,Goalkeeper for the Egypt national football team,Sherif Ekramy
+Q12180089,arab,org,headquarters_location,Cairo,El Shorouk Academy
+Q12180089,arab,org,industry,Higher education,El Shorouk Academy
+Q1920,arab,person,position_held,Attacking midfielder,Samir Nasri
+Q1920,arab,person,position_held,Winger,Samir Nasri
+Q4882717,control,org,headquarters_location,"Jackson, Mississippi",Belhaven University
+Q311344,arab,person,position_held,Attacking midfielder,Mustapha Hadji
+Q16126525,arab,person,place_of_death,"Muscat, Oman",Tariq bin Taimur Al Said
+Q99298664,arab,org,headquarters_location,Cairo,Cairo University Kasr Alainy Faculty of Medicine
+Q99298664,arab,org,industry,Medical education,Cairo University Kasr Alainy Faculty of Medicine
+Q99298664,arab,org,industry,Healthcare,Cairo University Kasr Alainy Faculty of Medicine
+Q7934591,control,org,headquarters_location,"Petersburg, Virginia",Virginia State University
+Q7934591,control,org,founded_by,Virginia General Assembly,Virginia State University
+Q7934591,control,org,industry,Higher education,Virginia State University
+Q7934591,control,org,industry,Research,Virginia State University
+Q86371,control,person,position_held,Professor of Philosophy at the University of Iowa,Gustav Bergmann
+Q503419,control,org,founded_by,Arizona Territorial Legislature,University of Arizona
+Q503419,control,org,industry,Higher education,University of Arizona
+Q503419,control,org,industry,Research,University of Arizona
+Q6825262,control,org,industry,Higher education,Metropolitan State University
+Q735415,arab,org,founded_by,Edward Plaisted,Skytrax
+Q634396,control,org,headquarters_location,"Lake Charles, Louisiana",McNeese State University
+Q634396,control,org,industry,Higher education,McNeese State University
+Q634396,control,org,industry,Research,McNeese State University
+Q634396,control,org,industry,Public university,McNeese State University
+Q766309,arab,city,located_in_administrative_unit,Baghdad Governorate,Ukbara
+Q296796,control,person,position_held,Founder of Dino De Laurentiis Cinematografica,Dino De Laurentiis
+Q296796,control,person,position_held,Founder of De Laurentiis Entertainment Group,Dino De Laurentiis
+Q469476,arab,org,industry,Higher education,The American University in Cairo
+Q469476,arab,org,industry,Research,The American University in Cairo
+Q3898136,control,org,headquarters_location,"Dallas, Texas",Paul Quinn College
+Q727769,arab,org,industry,aviation,Cairo Aviation
+Q1928,arab,person,position_held,Winger,Hatem Ben Arfa
+Q1928,arab,person,position_held,Attacking midfielder,Hatem Ben Arfa
+Q144615,arab,person,educated_at,Egyptian Military Academy,Zakaria Mohieddin
+Q55220,control,person,position_held,Professor of Chemistry at the University of Oklahoma,Donna Nelson
+Q3571952,arab,person,position_held,Goalkeeper for the Morocco national football team,Yassine Bounou
+Q7432485,control,org,headquarters_location,New York City,"School of International and Public Affairs, Columbia University"
+Q7432485,control,org,founded_by,Columbia University,"School of International and Public Affairs, Columbia University"
+Q7432485,control,org,industry,Higher education,"School of International and Public Affairs, Columbia University"
+Q7432485,control,org,industry,Public policy,"School of International and Public Affairs, Columbia University"
+Q7432485,control,org,industry,International affairs,"School of International and Public Affairs, Columbia University"
+Q458467,arab,org,headquarters_location,Khartoum,Sudan University of Science and Technology
+Q458467,arab,org,industry,Higher education,Sudan University of Science and Technology
+Q458467,arab,org,industry,Research,Sudan University of Science and Technology
+Q2917699,arab,org,headquarters_location,Tanta,Tanta University
+Q17081612,control,org,founded_by,Noubar Afeyan,Moderna
+Q17081612,control,org,founded_by,Robert Langer,Moderna
+Q1525061,control,org,industry,Mortgage finance,Government National Mortgage Association
+Q2060638,arab,org,industry,Banking,Banque Misr
+Q2060638,arab,org,industry,Financial services,Banque Misr
+Q6051229,arab,org,industry,Trade finance,International Islamic Trade Finance Corporation
+Q6051229,arab,org,industry,Development finance,International Islamic Trade Finance Corporation
+Q29752,control,person,position_held,S.T. Lee Professor of Business (Columbia Business School),Sheena Iyengar
+Q1504132,control,org,industry,Business aviation,NetJets
+Q621043,control,org,founded_by,Methodist Episcopal Church,Emory University
+Q5310498,arab,org,industry,Aerospace,Dubai Aerospace Enterprise
+Q5310498,arab,org,industry,Aircraft leasing,Dubai Aerospace Enterprise
+Q5310498,arab,org,industry,Aviation services,Dubai Aerospace Enterprise
+Q2000354,control,org,industry,firearms manufacturing,North American Arms
+Q1709596,control,org,headquarters_location,"Old Westbury, New York",New York Institute of Technology
+Q52413,control,org,headquarters_location,"Lawrence, Kansas",University of Kansas
+Q52413,control,org,industry,Higher education,University of Kansas
+Q52413,control,org,industry,Research,University of Kansas
+Q5221945,arab,org,headquarters_location,Tarim,Dar al-Mustafa
+Q5221945,arab,org,industry,Islamic education,Dar al-Mustafa
+Q5221945,arab,org,industry,Religious studies,Dar al-Mustafa
+Q6113060,control,org,founded_by,Jack Henry,Jack Henry & Associates
+Q6113060,control,org,founded_by,Jerry Hall,Jack Henry & Associates
+Q6113060,control,org,industry,Financial technology,Jack Henry & Associates
+Q6113060,control,org,industry,Banking software,Jack Henry & Associates
+Q129421,control,org,headquarters_location,"Davis, California","University of California, Davis"
+Q129421,control,org,industry,Higher education,"University of California, Davis"
+Q129421,control,org,industry,Research,"University of California, Davis"
+Q7937045,control,org,headquarters_location,"La Crosse, Wisconsin",Viterbo University
+Q915866,control,org,headquarters_location,"Chicago, Illinois",Chicago State University
+Q915866,control,org,industry,Higher education,Chicago State University
+Q915866,control,org,industry,Public university,Chicago State University
+Q12204508,arab,org,industry,Higher education,Ajman University
+Q12204508,arab,org,industry,Research,Ajman University
+Q44721,control,person,position_held,Member of Black Light Burns,Wes Borland
+Q1508667,control,org,headquarters_location,"Tonopah, Arizona",Palo Verde Nuclear Generating Station
+Q105584,control,org,industry,Entertainment,Rotten Tomatoes
+Q3643114,arab,person,position_held,Defender,Boualem Khoukhi
+Q3643114,arab,person,position_held,Midfielder,Boualem Khoukhi
+Q140575,arab,person,position_held,Secretary General of the Supreme Council of Antiquities,Zahi Hawass
+Q7427079,arab,org,industry,Aerospace,Saudi Advanced Industries Company
+Q6734350,arab,person,position_held,Winger,Trézéguet
+Q8048282,arab,org,headquarters_location,Yanbu,Yanbu University College
+Q8048282,arab,org,founded_by,Royal Commission for Jubail and Yanbu,Yanbu University College
+Q8048282,arab,org,industry,Higher education,Yanbu University College
+Q8048282,arab,org,industry,Vocational education,Yanbu University College
+Q49826,control,person,position_held,Senior Vice President of Mobile and Digital Content at Google,Andy Rubin
+Q1566138,control,org,headquarters_location,"Martin, Tennessee",University of Tennessee at Martin
+Q1566138,control,org,industry,Higher education,University of Tennessee at Martin
+Q1566138,control,org,industry,Research,University of Tennessee at Martin
+Q6737968,arab,org,headquarters_location,Al Majma'ah,Majmaah University
+Q6737968,arab,org,founded_by,Government of Saudi Arabia,Majmaah University
+Q6737968,arab,org,industry,Higher education,Majmaah University
+Q6737968,arab,org,industry,Research,Majmaah University
+Q197716,control,person,place_of_death,"Ithaca, New York, United States",Robert C. Baker
+Q30682229,control,org,founded_by,Pershing Square Capital Management (Bill Ackman),Pershing Square Holdings
+Q3551772,control,org,headquarters_location,"Whitewater, Wisconsin",University of Wisconsin–Whitewater
+Q3551772,control,org,industry,Higher education,University of Wisconsin–Whitewater
+Q3551772,control,org,industry,Research,University of Wisconsin–Whitewater
+Q979435,control,city,inception,1719,Trenton
+Q624985,control,org,headquarters_location,"Charleston, Illinois",Eastern Illinois University
+Q624985,control,org,industry,Higher education,Eastern Illinois University
+Q1808326,arab,org,headquarters_location,Muscat,Sultan Qaboos University
+Q1808326,arab,org,industry,Higher education,Sultan Qaboos University
+Q1808326,arab,org,industry,Research,Sultan Qaboos University
+Q3513913,control,org,industry,legal services,Tahirih Justice Center
+Q3513913,control,org,industry,advocacy,Tahirih Justice Center
+Q4806,control,person,position_held,World Series of Poker Main Event champion (2012),Greg Merson
+Q270272,control,org,founded_by,John D. Rockefeller,The Rockefeller University
+Q334956,arab,org,founded_by,Government of Abu Dhabi,Abu Dhabi Investment Authority
+Q1439629,control,org,headquarters_location,"Providence, Rhode Island",Providence College
+Q467144,arab,org,headquarters_location,Dubai,American University in Dubai
+Q467144,arab,org,industry,Higher education,American University in Dubai
+Q12984,arab,person,position_held,Forward,Stephan El Shaarawy
+Q12984,arab,person,position_held,Winger,Stephan El Shaarawy
+Q94028,control,person,position_held,Professor of Economics at Princeton University,Oskar Morgenstern
+Q22004442,arab,person,position_held,Forward,Marvin Gakpa
+Q22004442,arab,person,position_held,Winger,Marvin Gakpa
+Q649589,arab,org,industry,Higher education,University of Kalamoon
+Q649589,arab,org,industry,Research,University of Kalamoon
+Q7708205,control,org,founded_by,Methodist Episcopal Church (South),Texas Wesleyan University
+Q101206065,arab,org,headquarters_location,Jeddah,Saudi Arabian Grand Prix
+Q101206065,arab,org,industry,Motorsport,Saudi Arabian Grand Prix
+Q6746945,arab,org,industry,Higher education,City University
+Q178663,arab,city,inception,1672,Meknes
+Q7865096,control,org,headquarters_location,"Stratford, New Jersey",UMDNJ – School of Osteopathic Medicine
+Q7865096,control,org,founded_by,University of Medicine and Dentistry of New Jersey (UMDNJ),UMDNJ – School of Osteopathic Medicine
+Q7865096,control,org,industry,Medical education,UMDNJ – School of Osteopathic Medicine
+Q7865096,control,org,industry,Osteopathic medicine,UMDNJ – School of Osteopathic Medicine
+Q6080223,arab,org,headquarters_location,Erbil,Tishk International University
+Q6080223,arab,org,industry,Higher education,Tishk International University
+Q6080223,arab,org,industry,Research,Tishk International University
+Q628051,control,org,founded_by,John Walker,Autodesk
+Q607381,arab,org,industry,Rail transport,Aqaba Railway Corporation
+Q607381,arab,org,industry,Logistics,Aqaba Railway Corporation
+Q255463,control,person,position_held,Professor of Humanities at the University of the Arts (Philadelphia),Camille Paglia
+Q28715338,arab,org,headquarters_location,Baghdad,Albayan University
+Q28715338,arab,org,industry,Higher education,Albayan University
+Q3446076,control,org,headquarters_location,"Bridgewater, Massachusetts",Bridgewater State University
+Q3446076,control,org,industry,Higher education,Bridgewater State University
+Q1310333,arab,org,headquarters_location,Jounieh (Kaslik),Holy Spirit University of Kaslik
+Q1310333,arab,org,industry,Higher education,Holy Spirit University of Kaslik
+Q1310333,arab,org,industry,Research,Holy Spirit University of Kaslik
+Q4705001,arab,org,headquarters_location,Baghdad,Al Yarmouk University College
+Q4705001,arab,org,industry,Higher education,Al Yarmouk University College
+Q2604393,arab,person,position_held,Winger,Yacine Bezzaz
+Q2604393,arab,person,position_held,Attacking midfielder,Yacine Bezzaz
+Q128243,control,person,position_held,Shooting guard,Danielle McCray
+Q183347,control,person,position_held,Co-founder and president of Troma Entertainment,Lloyd Kaufman
+Q1353248,control,org,founded_by,Territorial Legislature of New Mexico,New Mexico State University
+Q1353248,control,org,industry,Higher education,New Mexico State University
+Q1353248,control,org,industry,Research,New Mexico State University
+Q4695210,arab,org,industry,Higher education,Ahlulbait University College
+Q1477607,arab,org,founded_by,Iraqi government,University of Basrah
+Q1477607,arab,org,industry,Higher education,University of Basrah
+Q1477607,arab,org,industry,Research,University of Basrah
+Q109297499,control,org,headquarters_location,"California, Pennsylvania",Pennsylvania Western University
+Q109297499,control,org,founded_by,Pennsylvania State System of Higher Education (PASSHE),Pennsylvania Western University
+Q109297499,control,org,industry,Higher education,Pennsylvania Western University
+Q310564,arab,org,industry,Higher education,Al-Quds University
+Q310564,arab,org,industry,Research,Al-Quds University
+Q78517,control,person,position_held,concert violinist,Fritz Kreisler
+Q127856,control,city,inception,1914,Beverly Hills
+Q3577853,control,org,headquarters_location,"San Francisco, California","University of California College of the Law, San Francisco"
+Q3577853,control,org,industry,Legal education,"University of California College of the Law, San Francisco"
+Q3577853,control,org,industry,Higher education,"University of California College of the Law, San Francisco"
+Q1853678,arab,org,industry,Higher education,Al-Quds Open University
+Q3551490,arab,org,industry,Higher education,Sidi Mohamed Ben Abdellah University
+Q3551490,arab,org,industry,Research,Sidi Mohamed Ben Abdellah University
+Q106238038,control,org,headquarters_location,"Phoenix, Arizona",Western Alliance Bancorporation
+Q106238038,control,org,inception,1994,Western Alliance Bancorporation
+Q2302663,arab,org,industry,Higher education,University of Aleppo
+Q2302663,arab,org,industry,Research,University of Aleppo
+Q16682082,arab,org,headquarters_location,Tunis,Mahmoud el Materi University
+Q15109865,control,org,founded_by,John F. Burd,Dexcom
+Q15109865,control,org,industry,Medical devices,Dexcom
+Q15109865,control,org,industry,Healthcare,Dexcom
+Q6480739,arab,person,place_of_birth,"Amman, Jordan",Lama Abu-Odeh
+Q6480739,arab,person,position_held,Professor of Law at Georgetown University Law Center,Lama Abu-Odeh
+Q859510,arab,org,industry,Airline,Middle East Airlines - Air Liban
+Q859510,arab,org,industry,Aviation,Middle East Airlines - Air Liban
+Q3648084,arab,org,industry,Higher education,Al-Arab Medical University
+Q4115996,arab,org,headquarters_location,Kirkuk,University of Kirkuk
+Q4115996,arab,org,industry,Higher education,University of Kirkuk
+Q4115996,arab,org,industry,Research,University of Kirkuk
+Q5436178,arab,person,place_of_death,"Cairo, Egypt",Farouk Shousha
+Q27718,control,person,position_held,"Professor of Economics, Loyola University New Orleans",Walter Block
+Q3668446,arab,org,founded_by,Kurdistan Regional Government,University of Kurdistan Hewler
+Q3668446,arab,org,industry,Higher education,University of Kurdistan Hewler
+Q3668446,arab,org,industry,Research,University of Kurdistan Hewler
+Q20669874,arab,org,headquarters_location,Casablanca,Mundiapolis University
+Q20669874,arab,org,industry,Higher education,Mundiapolis University
+Q20669874,arab,org,industry,Research,Mundiapolis University
+Q932829,arab,person,position_held,Founder and president of Islamic Research Foundation (IRF),Zakir Naik
+Q3229187,arab,person,educated_at,University of Algiers,Leila Zerrougui
+Q2122308,arab,org,industry,Financial services,Amman Stock Exchange
+Q2122308,arab,org,industry,Stock exchange,Amman Stock Exchange
+Q17640214,arab,org,founded_by,Government of Algeria,Télédiffusion d'Algérie
+Q1258651,control,org,industry,Manufacturing,Dresser Industries
+Q170419,arab,person,position_held,Chairman of América Móvil,Carlos Slim
+Q623893,arab,org,industry,Higher education,Arab American University
+Q623893,arab,org,industry,Research,Arab American University
+Q649578,arab,org,headquarters_location,Gabès,University of Gabès
+Q649578,arab,org,founded_by,Tunisian government,University of Gabès
+Q1886640,arab,person,position_held,Manager of Algeria national football team,Ali Fergani
+Q1886640,arab,person,position_held,Manager of JS Kabylie,Ali Fergani
+Q7101141,control,org,headquarters_location,"Portland, Oregon",Oregon College of Oriental Medicine

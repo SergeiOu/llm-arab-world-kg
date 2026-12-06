@@ -1,0 +1,9 @@
+set,region,lang,entities,answered,accuracy,abstain
+seed,arab,ar,548,2047,0.632,0.228
+seed,arab,en,548,3028,0.668,0.088
+seed,control,ar,542,2759,0.511,0.222
+seed,control,en,542,4160,0.657,0.052
+hop1,arab,ar,63,286,0.748,0.068
+hop1,arab,en,63,338,0.725,0.006
+hop1,control,ar,87,450,0.684,0.102
+hop1,control,en,87,529,0.796,0.022
