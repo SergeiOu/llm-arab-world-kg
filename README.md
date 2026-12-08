@@ -39,7 +39,7 @@ committed in `data/`, so every step from 4 on re-runs offline with no API cost (
 
 ```bash
 pip install -r requirements.txt
-export OPENAI_API_KEY=...            # only needed for steps 2, 4 (new judge calls), 7, 9 and the live demo; ~US$3 in total
+cp .env.example .env                 # put your key in .env (never committed); only needed for steps 2, 4 (new judge calls), 7, 9 and the live demo; ~US$3 in total
 
 # data and model answers (already in data/, re-run only to regenerate)
 python src/seeds.py                  # slow: Wikidata rate limits (cached in data/cache)
@@ -65,7 +65,7 @@ python src/audit.py                  # writes the audit sample; python src/audit
 python src/build_kg.py && python src/kg_figure.py
 
 # more models through OpenRouter (one key for Claude, Gemini, GPT; set a credit limit on the key)
-export OPENAI_BASE_URL=https://openrouter.ai/api/v1 OPENAI_API_KEY=<openrouter key> JUDGE_MODEL=openai/gpt-5-mini
+# in .env: OPENAI_API_KEY=<openrouter key> and uncomment the OPENAI_BASE_URL and JUDGE_MODEL lines
 python src/extract.py --model openai/gpt-5-mini --lang ar --name both --tag _both   # Arabic prompt that also gives the English name
 for l in en ar; do python src/extract.py --model <name from openrouter.ai/api/v1/models> --lang $l --limit 20; done   # pilot: check the cost, then
                                      # rerun without --limit (small models) or with --limit 300 (large models); finished calls are cached

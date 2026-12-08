@@ -1,4 +1,14 @@
 """Shared settings: regions, entity types, sampling sizes and the relations we ask about."""
+import os
+from pathlib import Path
+
+# Keys and settings from .env in the repository root (KEY=value per line); real environment variables win
+_env = Path(__file__).parent.parent / ".env"
+if _env.exists():
+    for _line in _env.read_text(encoding="utf-8").splitlines():
+        _k, _, _v = _line.partition("=")
+        if _v.strip() and not _k.lstrip().startswith("#"):
+            os.environ.setdefault(_k.strip(), _v.strip().strip("\"'"))
 
 # Arab League members grouped into four sub-regions (Comoros, Djibouti and Somalia are left out)
 SUBREGIONS = {

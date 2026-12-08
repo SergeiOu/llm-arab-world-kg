@@ -47,7 +47,7 @@ streamlit run app/demo.py
 ```
 
 - Tab "Our results (offline)": pick any entity from the sample, switch English/Arabic, see the answers, their status and consistency, and a graph. Needs no internet or key. Use this as the safe default at the poster session.
-- Tab "Ask the model (live)": type any name, it asks GPT-5 and compares with Wikidata live. Needs `OPENAI_API_KEY` set in your terminal (ask Sergay; never commit it) and internet.
+- Tab "Ask the model (live)": type any name, it asks GPT-5 and compares with Wikidata live. Needs `OPENAI_API_KEY` in a `.env` file (copy `.env.example`; ask Sergay; never commit it) and internet.
 - Good examples: Omar M. Yaghi (EN vs AR), Fairuz (live: model says born 1934, Wikidata says 1935), Beirut.
 
 ## Likely questions and short answers
