@@ -1,0 +1,9 @@
+model,lang,region,entities,answered,accuracy,coverage,abstain_rate,unverifiable
+gpt-5-mini,ar,arab,548,2449,0.632,0.344,0.291,402
+gpt-5-mini,ar,control,542,3182,0.511,0.272,0.25,423
+gpt-5-mini,en,arab,548,3697,0.668,0.552,0.106,669
+gpt-5-mini,en,control,542,4856,0.657,0.54,0.056,696
+gpt-5-nano,ar,arab,548,2015,0.524,0.23,0.39,399
+gpt-5-nano,ar,control,542,2966,0.304,0.146,0.285,500
+gpt-5-nano,en,arab,548,2863,0.559,0.351,0.234,531
+gpt-5-nano,en,control,542,4354,0.563,0.4,0.12,756

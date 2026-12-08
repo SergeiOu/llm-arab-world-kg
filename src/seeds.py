@@ -84,7 +84,7 @@ def main():
                     print(f"    only {len(got)}/{n} for {name} {etype} {b}")
                 seeds += got
     OUT.mkdir(exist_ok=True)
-    with open(OUT / "seeds.jsonl", "w") as f:
+    with open(OUT / "seeds.jsonl", "w", encoding="utf-8") as f:
         for s in seeds:
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
     print("seeds:", len(seeds))

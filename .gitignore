@@ -12,3 +12,4 @@ report/**/*.out
 report/**/*.bbl
 report/**/*.blg
 logs_*.txt
+.venv/

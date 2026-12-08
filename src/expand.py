@@ -37,7 +37,7 @@ def mentions():
     for m in ms:
         if cnt[m[4]] < 150 and m[5]:
             out.append(m); cnt[m[4]] += 1
-    json.dump(out, open(ROOT / "data" / "mentions.json", "w"), ensure_ascii=False)
+    json.dump(out, open(ROOT / "data" / "mentions.json", "w", encoding="utf-8"), ensure_ascii=False)
     print(len(ms), "mentions,", len(out), "sampled")
 
 
@@ -51,7 +51,7 @@ def link():
         ents[q] = {"labels": {k: v["value"] for k, v in d.get("labels", {}).items()},
                    "p31": [c["mainsnak"].get("datavalue", {}).get("value", {}).get("id") for c in d.get("claims", {}).get("P31", [])],
                    "sitelinks": len(d.get("sitelinks", {}))}
-    json.dump({"linked": linked, "entities": ents}, open(ROOT / "data" / "linked_mentions.json", "w"), ensure_ascii=False)
+    json.dump({"linked": linked, "entities": ents}, open(ROOT / "data" / "linked_mentions.json", "w", encoding="utf-8"), ensure_ascii=False)
 
 
 def build(per_region=100):

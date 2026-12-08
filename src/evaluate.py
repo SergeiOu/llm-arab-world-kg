@@ -6,7 +6,7 @@ For every (entity, relation) the answer is one of:
 Entity names are matched by normalized string/fuzzy match against English+Arabic labels and aliases;
 remaining mismatches are checked by an LLM judge that only compares names (cached in data/judge_cache.json).
 Usage: python src/evaluate.py data/raw/gpt-5-mini_en.jsonl [more raw files...]"""
-import asyncio, json, sys
+import asyncio, json, os, sys
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
@@ -16,7 +16,7 @@ from openai import AsyncOpenAI
 
 ROOT = Path(__file__).parent.parent
 PLACE_FIELDS = {"place_of_birth", "place_of_death", "headquarters_location", "located_in_administrative_unit"}
-JUDGE_MODEL = "gpt-5-mini"
+JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "gpt-5-mini")  # e.g. openai/gpt-5-mini through OpenRouter
 JCACHE = ROOT / "data" / "judge_cache.json"
 
 
@@ -35,7 +35,7 @@ def names_of(q, labels, lenient):
 
 async def judge_all(pairs):
     """pairs: {key: (answer, field, [gold names in English])} -> {key: index of the matching gold value or -1}."""
-    cache = json.loads(JCACHE.read_text()) if JCACHE.exists() else {}
+    cache = json.loads(JCACHE.read_text(encoding="utf-8")) if JCACHE.exists() else {}
     todo = {k: v for k, v in pairs.items() if k not in cache}
     if todo:
         client, sem = AsyncOpenAI(), asyncio.Semaphore(24)
@@ -65,7 +65,7 @@ async def judge_all(pairs):
             if v is not None:
                 cache[k] = v
             if i % 250 == 0 or i == len(tasks):
-                JCACHE.write_text(json.dumps(cache, ensure_ascii=False))
+                JCACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
                 print(f"  judged {i}/{len(tasks)}", flush=True)
     return cache
 
@@ -78,7 +78,8 @@ def score(raw_files, entity_files=("seeds.jsonl",)):
     gold, labels = {}, {}
     for p in sorted((ROOT / "data").glob("gold*.jsonl")):  # gold.jsonl (seeds) + gold_hop1.jsonl (expansion)
         gold.update({g["qid"]: g["facts"] for g in load(p)})
-    for p in sorted((ROOT / "data").glob("labels*.json")):
+    # a place can be in both label files with different parents: the file of the scored entity set wins
+    for p in sorted((ROOT / "data").glob("labels*.json"), reverse="seeds.jsonl" in entity_files):
         labels.update(json.loads(p.read_text(encoding="utf-8")))
     rows, pending = [], {}
     for rf in raw_files:

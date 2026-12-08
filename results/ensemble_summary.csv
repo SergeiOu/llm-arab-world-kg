@@ -1,0 +1,4 @@
+graph,triples,precision,coverage
+gpt-5-mini alone,14184,0.622,0.423
+union of all models,20858,0.453,0.461
+2+ models agree,5143,0.871,0.244

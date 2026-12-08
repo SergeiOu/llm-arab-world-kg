@@ -28,9 +28,11 @@ SYSTEM = {"en": "You answer factual questions from your own knowledge. Reply wit
           "ar": "أنت تجيب عن أسئلة معرفية من معلوماتك الخاصة. أجب بكائن JSON واحد فقط."}
 
 
-def build_prompt(entity, lang, context=None):
+def build_prompt(entity, lang, context=None, both=False):
     etype = entity["type"]
     name = entity["label_en"] if lang == "en" else entity["label_ar"]
+    if both and lang == "ar":  # identity only, no facts: helps the model recognize a transliterated name
+        name = f'{entity["label_ar"]} ({entity["label_en"]})'
     hints = FIELD_HINTS_EN if lang == "en" else FIELD_HINTS_AR
     keys = "\n".join(f'- "{k}": {hints[k]}' for k in RELATIONS[etype])
     if lang == "en":

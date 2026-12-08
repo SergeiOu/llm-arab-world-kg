@@ -23,6 +23,7 @@ prompt language, entity popularity and model size.
 | 9. One-hop graph expansion and its evaluation | `src/expand.py`, `src/hop1_eval.py` | `data/hop1.jsonl`, `results/hop1.csv` |
 | 10. Evaluator audit sample (100 hand-labelled decisions) | `src/audit.py` | `results/audit_sample.csv` |
 | 11. Export the knowledge graph, example figure | `src/build_kg.py`, `src/kg_figure.py` | `results/kg_triples.csv`, `figures/kg_example.png` |
+| 12. More models, bilingual-name prompt, voted graph | `src/models_eval.py` | `results/models_*.csv`, `results/ensemble_*.csv`, `results/kg_ensemble.csv` |
 | Demo | `app/demo.py` | Streamlit app |
 
 Relations asked (Wikidata property in brackets):
@@ -62,6 +63,13 @@ python src/hop1_eval.py
 
 python src/audit.py                  # writes the audit sample; python src/audit.py agree computes agreement
 python src/build_kg.py && python src/kg_figure.py
+
+# more models through OpenRouter (one key for Claude, Gemini, GPT; set a credit limit on the key)
+export OPENAI_BASE_URL=https://openrouter.ai/api/v1 OPENAI_API_KEY=<openrouter key> JUDGE_MODEL=openai/gpt-5-mini
+python src/extract.py --model openai/gpt-5-mini --lang ar --name both --tag _both   # Arabic prompt that also gives the English name
+for l in en ar; do python src/extract.py --model <name from openrouter.ai/api/v1/models> --lang $l --limit 20; done   # pilot: check the cost, then
+                                     # rerun without --limit (small models) or with --limit 300 (large models); finished calls are cached
+python src/models_eval.py            # scores every data/raw/<model>_<lang>.jsonl; works offline for the committed runs
 
 streamlit run app/demo.py            # demo: "Our results" tab works offline, "Ask the model" tab needs the API key and internet
 ```

@@ -1,7 +1,8 @@
 """Step 2: ask an LLM about each entity and store its JSON answers.
 Usage: python src/extract.py --model gpt-5-mini --lang en [--limit 50] [--samples 1] [--input data/seeds.jsonl]
+Other providers: set OPENAI_BASE_URL (e.g. https://openrouter.ai/api/v1) and use that service's model name.
 Results are cached in data/raw/<model>_<lang>[_s<k>].jsonl; re-running skips entities already done."""
-import argparse, asyncio, json, os, random, sys, time
+import argparse, asyncio, json, os, random, re, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from openai import AsyncOpenAI
@@ -14,9 +15,9 @@ def load_jsonl(p):
     return [json.loads(l) for l in open(p, encoding="utf-8")] if Path(p).exists() else []
 
 
-async def ask(client, model, entity, lang, sem, sample):
-    msgs = build_prompt(entity, lang, entity.get("context"))
-    kw = {"reasoning_effort": "minimal"} if model.startswith("gpt-5") else {"temperature": 0}
+async def ask(client, model, entity, lang, sem, sample, both=False):
+    msgs = build_prompt(entity, lang, entity.get("context"), both)
+    kw = {"reasoning_effort": "minimal"} if "gpt-5" in model else {"temperature": 0}
     async with sem:
         for attempt in range(6):
             try:
@@ -27,7 +28,11 @@ async def ask(client, model, entity, lang, sem, sample):
                 try:
                     ans = json.loads(txt)
                 except json.JSONDecodeError:
-                    ans = None
+                    m = re.search(r"\{.*\}", txt, re.S)  # JSON wrapped in code fences or extra text
+                    try:
+                        ans = json.loads(m.group()) if m else None
+                    except json.JSONDecodeError:
+                        ans = None
                 return {"qid": entity["qid"], "model": model, "lang": lang, "sample": sample, "answer": ans,
                         "raw": txt, "usage": {"in": r.usage.prompt_tokens, "out": r.usage.completion_tokens},
                         "latency": round(time.time() - t, 2)}
@@ -45,14 +50,14 @@ async def run(args):
     if args.limit:
         random.Random(0).shuffle(ents)
         ents = ents[:args.limit]
-    out = ROOT / "data" / "raw" / f"{args.model}_{args.lang}{'' if args.samples == 1 else f'_s{args.samples}'}{args.tag}.jsonl"
+    out = ROOT / "data" / "raw" / f"{args.model.replace('/', '_')}_{args.lang}{'' if args.samples == 1 else f'_s{args.samples}'}{args.tag}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     done = {(d["qid"], d["sample"]) for d in load_jsonl(out)}
     jobs = [(e, s) for e in ents for s in range(args.samples) if (e["qid"], s) not in done]
     print(f"{args.model} {args.lang}: {len(jobs)} calls to make ({len(done)} cached)", flush=True)
     client = AsyncOpenAI()
     sem = asyncio.Semaphore(args.concurrency)
-    tasks = [ask(client, args.model, e, args.lang, sem, s) for e, s in jobs]
+    tasks = [ask(client, args.model, e, args.lang, sem, s, args.name == "both") for e, s in jobs]
     n, tok_in, tok_out = 0, 0, 0
     with open(out, "a", encoding="utf-8") as f:
         for coro in asyncio.as_completed(tasks):
@@ -76,4 +81,6 @@ if __name__ == "__main__":
     ap.add_argument("--concurrency", type=int, default=12)
     ap.add_argument("--only-region", default="")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--name", default="native", choices=["native", "both"],
+                    help="both: the Arabic prompt also gives the English name in brackets")
     asyncio.run(run(ap.parse_args()))
