@@ -411,7 +411,7 @@ We built verified knowledge graphs of what eleven LLMs say about 1,090 Arab and 
 \begin{itemize}
   \item \textbf{Sergay Ounanian:} project design, data pipeline (sampling, prompting, verification), experiments and analysis of the first study, Methodology and Experiments sections.
   \item \textbf{Kevork Basdajian:} evaluator audit of the first study (hand-labelling 100 decisions), baselines and bootstrap statistics, Related Work, Limitations and Ethics sections.
-  \item \textbf{Boghos Sherbetjian:} live demo, poster, code repository (README, requirements, reproduction check); second part of the study (diagnosis of the low scores, additional models, prompt and reasoning variants, evaluator levels 2 and 3, English--Arabic analysis).
+  \item \textbf{Boghos Sherbetjian:} live demo, poster, code repository (README, requirements, reproduction check). He made the improvements to the pipeline and the code that form the second part of the study, on two branches of the repository. Branch \texttt{more-models-voted-graph}: extraction through several providers, the prompt that adds the English name, the voted multi-model graph, and settings read from a local configuration file. Branch \texttt{score-improvement}: tests that freeze the first study, the diagnosis of the low scores, the description prompt and reasoning settings with cost tracking, the 34 new runs on eleven models, evaluator levels 2 and 3 (Wikidata hierarchy, Wikipedia verifier), the tables and attribution of \path{src/ladder.py}, the field-level score and the English--Arabic analysis, the three new audits, and the scripts that trace the report's numbers.
   \item All three members reviewed the full report and can present every part of the work.
 \end{itemize}
 
@@ -494,7 +494,7 @@ python src/ladder_figure.py      # draws Figure 3
 
 \section{How we got there, step by step}
 \label{app:path}
-This appendix records the path in the order we walked it, including what did not work. The working log, with the exact command, cost and verdict of every experiment, is \path{docs/IMPROVEMENT_LOG.md}.
+This appendix records the path in the order we walked it, including what did not work. The pipeline and code changes of the second part were made by Boghos Sherbetjian on the branches \texttt{more-models-voted-graph} and \texttt{score-improvement} of the repository; the commit history of the two branches follows the steps below. The working log, with the exact command, cost and verdict of every experiment, is \path{docs/IMPROVEMENT_LOG.md}.
 
 \textbf{1. Freezing the first study.} Before changing anything we wrote tests that re-score the four original answer files without network access and compare every published column, and tests that compare the protected files with the commit of the progress report. This turned ``the old numbers'' into something a later change could not silently move.
 
