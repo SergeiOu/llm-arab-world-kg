@@ -1,6 +1,6 @@
 """Step 2: ask an LLM about each entity and store its JSON answers.
 Usage: python src/extract.py --model gpt-5-mini --lang en [--limit 50] [--samples 1] [--input data/seeds.jsonl]
-       [--name native|both|desc] [--effort none|minimal|low|medium|high] [--max-cost 2.0]
+       [--name native|both|desc] [--effort none|minimal|low|medium|high] [--max-cost 2.0] [--max-tokens 4000]
 Other providers: set OPENAI_BASE_URL (e.g. https://openrouter.ai/api/v1) and use that service's model name.
 Results are cached in data/raw/<model>_<lang>[_s<k>][_both|_desc][_eff-<level>]<tag>.jsonl; re-running skips entities already done."""
 import argparse, asyncio, json, os, random, re, sys, time
@@ -29,11 +29,14 @@ def supported_params(model):
     return next((m.get("supported_parameters") for m in cat if m.get("id") == model), None)
 
 
-def call_params(model, effort=None, supported=None):
-    """Extra arguments for the chat call. effort: OpenRouter's unified reasoning effort; supported: catalog list or None."""
+def call_params(model, effort=None, supported=None, max_tokens=0):
+    """Extra arguments for the chat call. effort: OpenRouter's unified reasoning effort; supported: catalog list or None;
+    max_tokens > 0 caps the output (OpenRouter reserves the worst-case cost of each in-flight call without it)."""
     kw = {"extra_body": {"reasoning": {"effort": effort}}} if effort else {"reasoning_effort": "minimal"} if "gpt-5" in model else {}
     if "gpt-5" not in model and (supported is None or "temperature" in supported):
         kw["temperature"] = 0
+    if max_tokens > 0:
+        kw["max_tokens"] = max_tokens
     return kw
 
 
@@ -54,9 +57,9 @@ def parse(txt):
             return None
 
 
-async def ask(client, model, entity, lang, sample, name="native", effort=None, supported=None):
+async def ask(client, model, entity, lang, sample, name="native", effort=None, supported=None, max_tokens=0):
     msgs = build_prompt(entity, lang, entity.get("context"), name)
-    kw = call_params(model, effort, supported)
+    kw = call_params(model, effort, supported, max_tokens)
     for attempt in range(6):
         try:
             t = time.time()
@@ -69,7 +72,8 @@ async def ask(client, model, entity, lang, sample, name="native", effort=None, s
                     "answer": parse(txt) if txt else None, "raw": txt,
                     "usage": {"in": u.prompt_tokens, "out": u.completion_tokens, "cost": getattr(u, "cost", None),
                               "reasoning": getattr(details, "reasoning_tokens", None)},
-                    "latency": round(time.time() - t, 2), "name": name, "effort": effort}
+                    "latency": round(time.time() - t, 2), "name": name, "effort": effort,
+                    "finish": getattr(r.choices[0], "finish_reason", None)}
         except Exception as e:
             wait = 2 ** attempt + random.random()
             print(f"  {entity['qid']}: {type(e).__name__} {str(e)[:120]} -> retry in {wait:.0f}s", flush=True)
@@ -99,12 +103,12 @@ async def run(args):
         async with sem:
             if args.max_cost and cost >= args.max_cost:
                 return "skipped"
-            res = await ask(client, args.model, e, args.lang, s, args.name, args.effort, supported)
+            res = await ask(client, args.model, e, args.lang, s, args.name, args.effort, supported, args.max_tokens)
             if res:
                 cost += res["usage"]["cost"] or 0
             return res
 
-    n = unparsed = failed = skipped = tok_in = tok_out = tok_r = 0
+    n = unparsed = truncated = failed = skipped = tok_in = tok_out = tok_r = 0
     with open(out, "a", encoding="utf-8") as f:
         for coro in asyncio.as_completed([job(e, s) for e, s in jobs]):
             res = await coro
@@ -113,11 +117,11 @@ async def run(args):
                 continue
             f.write(json.dumps(res, ensure_ascii=False) + "\n"); f.flush()
             u = res["usage"]
-            n += 1; unparsed += res["answer"] is None
+            n += 1; unparsed += res["answer"] is None; truncated += res["finish"] == "length"
             tok_in += u["in"]; tok_out += u["out"]; tok_r += u["reasoning"] or 0
             if n % 100 == 0:
                 print(f"  {n}/{len(jobs)} done, tokens in={tok_in} out={tok_out}, cost=${cost:.4f}", flush=True)
-    print(f"finished {n} calls ({unparsed} answers did not parse), {failed} failed after all retries, "
+    print(f"finished {n} calls ({unparsed} answers did not parse, {truncated} cut off at max tokens), {failed} failed after all retries, "
           f"tokens in={tok_in} out={tok_out} reasoning={tok_r}, cost=${cost:.4f}", flush=True)
     if skipped:
         print(f"--max-cost {args.max_cost} reached: {skipped} calls skipped (re-run to continue)", flush=True)
@@ -139,4 +143,6 @@ if __name__ == "__main__":
     ap.add_argument("--effort", choices=["none", "minimal", "low", "medium", "high"],
                     help="reasoning effort, sent as OpenRouter's reasoning.effort (default: gpt-5 models get minimal)")
     ap.add_argument("--max-cost", type=float, default=0, help="stop launching calls once this run cost this many USD")
+    ap.add_argument("--max-tokens", type=int, default=0,
+                    help="cap output tokens per call (0: not sent); keeps OpenRouter's in-flight credit reservation low")
     asyncio.run(run(ap.parse_args()))

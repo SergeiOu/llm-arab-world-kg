@@ -11,8 +11,8 @@ ENT = json.loads(open(ROOT / "data" / "seeds.jsonl", encoding="utf-8").readline(
 
 
 class FakeClient:
-    def __init__(self, content, cost=None):
-        self.content, self.calls, self.kw = content, 0, None
+    def __init__(self, content, cost=None, finish="stop"):
+        self.content, self.finish, self.calls, self.kw = content, finish, 0, None
         self.usage = CompletionUsage.model_validate(
             {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120,
              **({"cost": cost, "completion_tokens_details": {"reasoning_tokens": 7}} if cost is not None else {})})
@@ -20,7 +20,10 @@ class FakeClient:
 
     async def create(self, **kw):
         self.calls += 1; self.kw = kw
-        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=self.content))], usage=self.usage)
+        choice = SimpleNamespace(message=SimpleNamespace(content=self.content))
+        if self.finish:
+            choice.finish_reason = self.finish
+        return SimpleNamespace(choices=[choice], usage=self.usage)
 
 
 @pytest.fixture(autouse=True)
@@ -36,6 +39,10 @@ def test_call_params():
     assert extract.call_params("anthropic/claude-sonnet-4.6", None, ["reasoning", "temperature"]) == {"temperature": 0}
     assert extract.call_params("some/unknown-model", None, None) == {"temperature": 0}
     assert extract.call_params("anthropic/claude-opus-4.8", "high", ["reasoning"]) == {"extra_body": {"reasoning": {"effort": "high"}}}
+    assert extract.call_params("gpt-5-mini", max_tokens=0) == {"reasoning_effort": "minimal"}  # 0: not sent
+    assert extract.call_params("gpt-5-mini", max_tokens=4000) == {"reasoning_effort": "minimal", "max_tokens": 4000}
+    assert extract.call_params("anthropic/claude-opus-4.8", "low", ["reasoning"], 2000) == {
+        "extra_body": {"reasoning": {"effort": "low"}}, "max_tokens": 2000}
 
 
 def test_supported_params_only_on_openrouter():
@@ -65,14 +72,20 @@ def test_ask_valid_and_fenced_json():
         assert r["answer"] == {"date_of_birth": 1923} and r["raw"] == txt and c.calls == 1
         assert r["usage"] == {"in": 100, "out": 20, "cost": None, "reasoning": None}
         assert r["name"] == "native" and r["effort"] is None and c.kw["reasoning_effort"] == "minimal"
+        assert r["finish"] == "stop" and "max_tokens" not in c.kw
 
 
 def test_ask_empty_content_is_not_retried():
     for txt in (None, ""):
-        c = FakeClient(txt)
-        r = ask(c, name="desc", effort="low")
-        assert c.calls == 1 and r["answer"] is None and r["raw"] == ""
+        c = FakeClient(txt, finish="length")
+        r = ask(c, name="desc", effort="low", max_tokens=500)
+        assert c.calls == 1 and r["answer"] is None and r["raw"] == "" and r["finish"] == "length"
         assert r["name"] == "desc" and r["effort"] == "low" and "reasoning_effort" not in c.kw
+        assert c.kw["max_tokens"] == 500
+
+
+def test_ask_missing_finish_reason():
+    assert ask(FakeClient("{}", finish=None))["finish"] is None
 
 
 def test_ask_records_cost():
@@ -83,12 +96,14 @@ def test_ask_records_cost():
 def test_max_cost_stops_new_calls(tmp_path, monkeypatch, capsys):
     seeds = tmp_path / "seeds.jsonl"
     seeds.write_text("".join(l for l, _ in zip(open(ROOT / "data" / "seeds.jsonl", encoding="utf-8"), range(5))), encoding="utf-8")
-    fake = FakeClient("{}", cost=0.4)
+    fake = FakeClient("{}", cost=0.4, finish="length")
     monkeypatch.setattr(extract, "ROOT", tmp_path)
     monkeypatch.setattr(extract, "AsyncOpenAI", lambda: fake)
     args = Namespace(model="gpt-5-mini", lang="en", input=str(seeds), limit=0, samples=1, concurrency=1,
-                     only_region="", tag="", name="native", effort=None, max_cost=1.0)
+                     only_region="", tag="", name="native", effort=None, max_cost=1.0, max_tokens=300)
     asyncio.run(extract.run(args))
-    assert fake.calls == 3  # 0.4, 0.8, 1.2 -> cap reached, the other 2 are not launched
-    assert len(open(tmp_path / "data" / "raw" / "gpt-5-mini_en.jsonl", encoding="utf-8").readlines()) == 3
-    assert "2 calls skipped" in capsys.readouterr().out
+    assert fake.calls == 3 and fake.kw["max_tokens"] == 300  # 0.4, 0.8, 1.2 -> cap reached, the other 2 are not launched
+    recs = [json.loads(l) for l in open(tmp_path / "data" / "raw" / "gpt-5-mini_en.jsonl", encoding="utf-8")]
+    assert len(recs) == 3 and all(r["finish"] == "length" for r in recs)
+    out = capsys.readouterr().out
+    assert "2 calls skipped" in out and "3 cut off at max tokens" in out
