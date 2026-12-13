@@ -52,6 +52,7 @@ async def judge_all(pairs):
                     try:
                         r = await client.chat.completions.create(
                             model=JUDGE_MODEL, reasoning_effort="minimal", response_format={"type": "json_object"},
+                            max_tokens=300,  # OpenRouter reserves each in-flight call's maximum output cost (HTTP 402)
                             messages=[{"role": "user", "content": msg}])
                         return k, int(json.loads(r.choices[0].message.content).get("match", -1))
                     except Exception:
@@ -90,7 +91,7 @@ def score(raw_files, entity_files=("seeds.jsonl",)):
             ans = rec["answer"] if isinstance(rec["answer"], dict) else {}
             facts = gold.get(rec["qid"], {})
             base = {k: e[k] for k in ("qid", "type", "region", "subregion", "bin", "sitelinks")}
-            base.update(model=rec["model"], lang=rec["lang"])
+            base.update(model=rec["model"], lang=rec["lang"], run=Path(rf).stem)
             for field, (prop, kind, multi) in RELATIONS[e["type"]].items():
                 g = facts.get(field, [])
                 a = ans.get(field)

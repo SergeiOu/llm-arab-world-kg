@@ -34,6 +34,20 @@ def boot_diff(a, b, name, B=2000):
     return metric(a, name) - metric(b, name), np.percentile(diffs, 2.5), np.percentile(diffs, 97.5)
 
 
+def boot_paired(a, b, B=1000, seed=0):
+    """Paired accuracy(a) - accuracy(b) with a 95% CI: a and b are per-entity tables (columns c, i) on the same
+    entity index; every replicate resamples entities once and applies the same draw to both."""
+    assert a.index.equals(b.index)
+    A, Bt = a[["c", "i"]].to_numpy(float), b[["c", "i"]].to_numpy(float)
+    if not len(A):
+        return np.nan, np.nan, np.nan
+    acc = lambda s: s[..., 0] / np.maximum(s[..., 0] + s[..., 1], 1)
+    idx = np.random.default_rng(seed).integers(0, len(A), (B, len(A)))
+    d = acc(A[idx].sum(1)) - acc(Bt[idx].sum(1))
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    return float(acc(A.sum(0)) - acc(Bt.sum(0))), float(lo), float(hi)
+
+
 def main():
     df = pd.read_csv(ROOT / "results" / "items.csv")
     df = df[df.model == "gpt-5-mini"]
