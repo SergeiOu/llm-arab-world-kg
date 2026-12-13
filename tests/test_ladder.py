@@ -136,11 +136,54 @@ def test_prompt_table_by_region():
     assert t.d_v2[("all fields", "all")] == 0.667
 
 
+def test_field_outcome():
+    df = pd.DataFrame([item(field="f1", status="correct"), item(field="f1"), item(field="f2", status="abstain"),
+                       item(field="f3", status_v2="correct"), item(field="f4", status="none", n_gold=0),
+                       item(field="f5", status="unverifiable", n_gold=0)])
+    o = ladder.field_outcome(df, "status").droplevel("region")
+    assert o.to_dict() == {("Q1", "f1"): "right", ("Q1", "f2"): "empty", ("Q1", "f3"): "wrong"}
+    s = ladder.level_stats(df.assign(status_ext=df.status_v2, matched_gold="", matched_gold_h=""))
+    assert (s["right_v1"], s["wrong_v1"], s["empty_v1"]) == (0.333, 0.333, 0.333)
+    assert (s["right_v2"], s["wrong_v2"], s["empty_v2"]) == (0.667, 0.0, 0.333)
+    for lv in ("v1", "v2"):
+        assert abs(sum(s[f"{k}_{lv}"] for k in ("right", "wrong", "empty")) - 1) <= 0.002
+
+
+def test_language_table():
+    runs = runs_table([("m_en", "gpt-5-mini", "en", "native", "default", False, 3),
+                       ("m_ar", "gpt-5-mini", "ar", "native", "default", False, 2),
+                       ("m_ar_both", "gpt-5-mini", "ar", "both", "default", False, 2),
+                       ("m_en_desc", "gpt-5-mini", "en", "desc", "default", False, 1)])  # no Arabic desc run: no row
+    df = pd.DataFrame([item("m_en", "Q1", "f1", status="correct"), item("m_en", "Q1", "f2", status="correct"),
+                       item("m_en", "Q2", "f1", region="control", status="correct"),
+                       item("m_en", "Q3", "f1"),  # not covered by the Arabic runs
+                       item("m_ar", "Q1", "f1", "ar", status="correct"), item("m_ar", "Q1", "f2", "ar", status="abstain"),
+                       item("m_ar", "Q2", "f1", "ar", region="control"),
+                       *[item("m_ar_both", q, f, "ar", r, status="correct")
+                         for q, f, r in (("Q1", "f1", "arab"), ("Q1", "f2", "arab"), ("Q2", "f1", "control"))],
+                       item("m_en_desc", "Q1", "f1", status="correct")])
+    t = ladder.language_table(df, runs)
+    assert list(t.columns) == ladder.LANG_COLS
+    t = t.set_index(["run_ar", "region", "level"])
+    assert set(t.run_en) == {"m_en"} and set(t.index.get_level_values(0)) == {"m_ar", "m_ar_both"} and len(t) == 12
+    assert set(t.name[t.index.get_level_values(0) == "m_ar_both"]) == {"both"}
+    n = t.loc[("m_ar", "all", "v1")]
+    assert (n.entities, n.fields, n.right_en, n.right_ar, n.wrong_ar, n.empty_ar) == (2, 3, 1.0, 0.333, 0.333, 0.333)
+    assert n.gap_right > 0 and (n.en_right_ar_right, n.en_right_ar_wrong, n.en_right_ar_empty) == (0.333, 0.333, 0.333)
+    assert (n.both_fields, n.acc_both_en, n.acc_both_ar) == (2, 1.0, 0.5)
+    b = t.loc[("m_ar_both", "all", "v1")]
+    assert (b.right_ar, b.gap_right) == (1.0, 0)
+    no_empty = ladder.language_table(df[~((df.qid == "Q1") & (df.field == "f2"))], runs).set_index(["run_ar", "region",
+                                                                                                    "level"])
+    m = no_empty.loc[("m_ar", "all", "v1")]
+    assert (m.right_ar, m.acc_both_ar) == (0.5, 0.5)  # the empty answer lowers right_ar, not accuracy on answered fields
+
+
 def test_empty_tables_keep_headers(tmp_path):
     df = pd.DataFrame(columns=[*item(), "status_ext", "matched_gold", "matched_gold_h", "reason"])
     runs = runs_table([])
     for f in (ladder.evaluator_table, ladder.models_table, ladder.vote_table, lambda d, r: ladder.prompt_table(d, r, set()),
-              lambda d, r: ladder.waterfall(d, r, set())):
+              lambda d, r: ladder.waterfall(d, r, set()), ladder.language_table):
         f(df, runs).to_csv(tmp_path / "t.csv", index=False)
         assert len(pd.read_csv(tmp_path / "t.csv").columns) > 3
 
@@ -167,8 +210,8 @@ def test_pipeline_on_baseline(monkeypatch, tmp_path, caches):
     ev = t["ladder_evaluator"].set_index(["run", "region"])
     assert [ev.acc_v1[(f"gpt-5-mini_{l}", r)] for l in ("en", "ar") for r in ("arab", "control")] == [0.668, 0.657, 0.632, 0.511]
     assert (ev.acc_h >= ev.acc_v1).all() and (ev.acc_v2 >= ev.acc_h).all() and (ev.cov_h >= ev.cov_v1).all()
-    for name in ("items_v2", "ladder_evaluator", "ladder_prompt", "ladder_models", "ladder_vote", "waterfall",
-                 "audit_v2_sample"):
+    for name in ("items_v2", "ladder_evaluator", "ladder_prompt", "ladder_models", "ladder_vote", "ladder_language",
+                 "waterfall", "audit_v2_sample", "audit_judge_lang"):
         assert (out / f"{name}.csv").exists()
     if caches == "absent":
         assert (df.status_v2 == df.status).all() and (df.status_h == df.status).all()

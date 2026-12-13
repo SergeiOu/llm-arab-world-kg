@@ -10,3 +10,8 @@ time,used_usd,remaining_usd,note
 2026-12-13 17:12,21.0425,3.9575,"after verifier pass 1"
 2026-12-13 17:22,21.7704,3.2296,"after judging and verifying the 6 final runs"
 2026-12-13 17:24,21.7975,3.2025,"after verifier mop-up pass"
+2026-12-13 18:21,21.8058,3.1942,"round 2 start, before gemini-flash low pilot"
+2026-12-13 18:22,21.8248,3.1752,"after gemini-flash low pilot (20 entities x 2)"
+2026-12-13 18:25,21.9052,3.0948,"after gemini-flash medium/high pilots (20 entities, EN)"
+2026-12-13 18:29,21.9912,3.0088,"mid gemini-flash medium run (402 retries)"
+2026-12-13 18:32,21.9912,3.0088,"round 2 end: gemini-flash medium stopped at 53 entities, account out of credit"

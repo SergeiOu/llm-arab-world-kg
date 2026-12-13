@@ -26,7 +26,7 @@ prompt language, entity popularity and model size.
 | 12. More models, bilingual-name prompt, voted graph | `src/models_eval.py` | `results/models_*.csv`, `results/ensemble_*.csv`, `results/kg_ensemble.csv` |
 | 13. Coarser true answers from the Wikidata hierarchy (place ancestors, superclasses, parent schools) | `src/hier.py` | `data/hier.json` |
 | 14. Wikipedia as second evidence (article text, one verdict and quote per claim) | `src/wiki.py` | `data/wp_verdicts.json`, `results/wp_calibration.csv` |
-| 15. All runs at three evaluator levels; prompt, reasoning, model and vote comparisons; attribution of the baseline's misses | `src/ladder.py` | `results/ladder_*.csv`, `results/waterfall.csv`, `results/audit_v2_*.csv` |
+| 15. All runs at three evaluator levels; prompt, reasoning, model, vote and English-vs-Arabic comparisons (empty answers counted as misses); attribution of the baseline's misses | `src/ladder.py` | `results/ladder_*.csv`, `results/waterfall.csv`, `results/audit_v2_*.csv`, `results/audit_judge_lang.csv` |
 | Demo | `app/demo.py` | Streamlit app |
 
 Why the baseline scores were low and what raised them, with every experiment, cost and caveat: [docs/IMPROVEMENT_LOG.md](docs/IMPROVEMENT_LOG.md).

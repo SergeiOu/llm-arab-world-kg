@@ -138,6 +138,20 @@ Command: `python src/ladder.py verify` (three passes: all runs, then the six fin
 - Two entities have no Wikipedia article in either language and were skipped.
 - Verdicts are stored in `data/wp_verdicts.json`; scoring is offline from here on.
 
+### 3.7 Round 2: reasoning on Gemini 3.8 Flash (not completed)
+
+Hypothesis: reasoning, the largest effect on gpt-5-mini, also helps the best affordable model. Pilots on 20 entities:
+
+| Setting | Reasoning tokens per call | Cost per call | Result |
+|---|---|---|---|
+| `low` | 0 | $0.0006 | identical to `minimal`: the model does not reason, so the setting tests nothing |
+| `medium` | about 410 | $0.0021 | works; projected $1.30 for 300 entities in two languages |
+| `high` | about 670 | $0.0031 | 7 of 20 calls failed |
+
+The `medium` run was started on 300 entities and stopped at 53 (English only): every further call was refused with HTTP 402. The key had $3.01 of its $25 limit left, but the OpenRouter account as a whole had no credit left (`/api/v1/credits`: usage above total credits). The pilot files and the 53 answers are in `data/pilot/` and are not scored. Cost of round 2: $0.19.
+
+Verdict: open. The experiment needs credit on the account; the command is `python src/extract.py --model google/gemini-3.8-flash --lang <en|ar> --effort medium --limit 300 --max-tokens 3000 --concurrency 6`, then `python src/ladder.py verify`.
+
 ## 4. Results
 
 38 run files, 291,899 scored items (`results/items_v2.csv`, rebuilt by `python src/ladder.py`, not committed because of its size).
@@ -279,6 +293,47 @@ A triple is kept when at least k models give it. Precision / coverage at the "+ 
 
 Agreement between models is a usable confidence signal: a graph of triples that 3 models agree on is both more precise and more complete than gpt-5-mini's own graph, in both languages.
 
+### 4.6 English against Arabic: accuracy hides the gap
+
+Question raised after round 1: the English prompt should do much better than the Arabic one, yet the accuracy columns above are close, and at reasoning "low" Arabic is even ahead (0.954 against 0.936 for Arab entities).
+
+Cause: accuracy is computed over answered fields only. In Arabic the models leave many more fields empty and answer mostly the entities they recognise, so Arabic accuracy is measured on an easier subset. The fix is a score in which an empty answer is a miss: for every asked field that has a Wikidata value, the answer is **right** (at least one correct value), **wrong**, or **empty** (`field_outcome` in `src/ladder.py`; table `results/ladder_language.csv`; no API cost).
+
+Name-only prompt, same entities in both languages, "+ Wikipedia" evaluator, share of asked fields right:
+
+| Model | Entities | English | Arabic | English minus Arabic (95% interval) |
+|---|---|---|---|---|
+| gpt-5-mini (baseline) | 1,090 | 0.702 | 0.399 | +0.303 (0.282 to 0.325) |
+| gpt-5-nano (baseline) | 1,090 | 0.503 | 0.255 | +0.248 (0.224 to 0.270) |
+| claude-haiku-5.5 | 1,090 | 0.619 | 0.393 | +0.226 (0.206 to 0.245) |
+| deepseek-v4.1-flash | 1,090 | 0.758 | 0.534 | +0.224 (0.203 to 0.243) |
+| qwen3.8-flash | 1,090 | 0.621 | 0.410 | +0.211 (0.189 to 0.231) |
+| gpt-5-mini, reasoning low | 1,090 | 0.663 | 0.510 | +0.153 (0.133 to 0.172) |
+| llama-4-maverick | 1,090 | 0.778 | 0.633 | +0.144 (0.126 to 0.163) |
+| claude-sonnet-5.5 | 300 | 0.746 | 0.621 | +0.125 (0.089 to 0.161) |
+| mistral-large-2512 | 1,090 | 0.807 | 0.687 | +0.120 (0.103 to 0.137) |
+| gpt-5 | 1,090 | 0.786 | 0.675 | +0.110 (0.092 to 0.131) |
+| gemini-4-hydrogen | 300 | 0.878 | 0.829 | +0.049 (0.026 to 0.074) |
+| gemini-3.8-flash | 1,090 | 0.906 | 0.860 | +0.046 (0.034 to 0.059) |
+
+- English is ahead for every model, by 11 to 30 points for nine of the eleven. The exception is Gemini: 5 points. The gap shrinks as the model gets stronger; it is a property of the model, not of Arabic as such.
+- The gap is larger for US entities than for Arab entities in every model (gpt-5-mini: +35 against +25 points; Gemini 3.8 Flash: +7 against +2).
+- It is not only empty answers. Of the fields gpt-5-mini gets right in English, the Arabic prompt gets 59% right, 16% wrong and leaves 25% empty for Arab entities (49%, 24%, 27% for US entities). On the fields it answers in both languages its accuracy is 0.898 in English against 0.737 in Arabic (Arab) and 0.857 against 0.590 (USA).
+- The gap is mostly name recognition. When the Arabic prompt also gives the English name, gpt-5-mini's gap falls from 30 points to 6 (Haiku: 23 to 3). With the description as well, Gemini 3.8 Flash shows no gap (0.956 against 0.952).
+
+Is the Arabic side over-credited? The LLM name judge decides 36% of gpt-5-mini's "correct" name answers in Arabic and 22% in English. Hand check of 60 judge-accepted answers per language (`results/audit_judge_lang.csv`, labelled by Claude, to be confirmed by a teammate):
+
+| Language | Checked | Right | Arguable | Wrong |
+|---|---|---|---|---|
+| English | 60 | 58 | 1 | 1 |
+| Arabic | 60 | 46 | 2 | 12 |
+
+- The judge accepts wrong Arabic answers ten times as often (20%, the same in both regions; with 60 items the interval is roughly 12% to 32%). Examples: "rapper" accepted for a rai singer, "publishing company" for a pharmaceutical company, a wrong founder's name, a wrong village for a birthplace.
+- Effect on gpt-5-mini if those are removed: Arabic accuracy falls by about 3.5 points (old evaluator: 0.632 → 0.599 Arab, 0.511 → 0.475 USA), the Arabic share of fields right by 1 to 1.5 points; English moves by 0.2. This bias was already in the progress report's numbers.
+- No scoring rule was changed because of this audit. It is reported as a measured bias: every Arabic number in this log is slightly too high, and the true English–Arabic gap is a little larger than the table shows.
+
+Verdict: the expectation is confirmed for nine of eleven models once empty answers count as misses, and it is not confirmed for the two Gemini models, where the gap is 5 points.
+
 ## 5. Why the scores were low, and why they went up
 
 gpt-5-mini, all 1,090 entities (last row: 300). Old evaluator / + Wikipedia.
@@ -291,6 +346,20 @@ gpt-5-mini, all 1,090 entities (last row: 300). Old evaluator / + Wikipedia.
 | + description (4.2, partly leaked) | 0.697 / 0.807 | 0.709 / 0.812 | 0.731 / 0.810 | 0.718 / 0.796 |
 | Reasoning "low" instead of "minimal", name only (4.3) | 0.800 / 0.936 | 0.775 / 0.913 | 0.856 / 0.954 | 0.822 / 0.903 |
 | Reasoning "low" + description (300 entities) | 0.814 / 0.952 | 0.832 / 0.952 | 0.875 / 0.970 | 0.858 / 0.961 |
+
+The same steps as shares of asked fields right / wrong / empty ("+ Wikipedia" evaluator), which is the fairer view because an empty answer counts as a miss:
+
+| Step | English, Arab | English, USA | Arabic, Arab | Arabic, USA |
+|---|---|---|---|---|
+| Baseline answers | 0.68 / 0.15 / 0.17 | 0.72 / 0.18 / 0.10 | 0.44 / 0.17 / 0.40 | 0.37 / 0.28 / 0.36 |
+| + English name in the Arabic prompt | | | 0.64 / 0.14 / 0.22 | 0.65 / 0.22 / 0.13 |
+| + description (partly leaked) | 0.78 / 0.15 / 0.07 | 0.83 / 0.15 / 0.02 | 0.73 / 0.14 / 0.13 | 0.76 / 0.17 / 0.07 |
+| Reasoning "low", name only | 0.62 / 0.02 / 0.36 | 0.70 / 0.04 / 0.26 | 0.46 / 0.02 / 0.52 | 0.55 / 0.05 / 0.40 |
+| Reasoning "low" + description (300 entities) | 0.73 / 0.02 / 0.25 | 0.76 / 0.02 / 0.22 | 0.68 / 0.01 / 0.31 | 0.75 / 0.02 / 0.24 |
+| For comparison: gemini-3.8-flash, name only | 0.91 / 0.05 / 0.04 | 0.90 / 0.08 / 0.02 | 0.89 / 0.08 / 0.03 | 0.84 / 0.14 / 0.02 |
+| gemini-3.8-flash + description | 0.93 / 0.04 / 0.03 | 0.98 / 0.02 / 0.01 | 0.94 / 0.04 / 0.03 | 0.97 / 0.02 / 0.01 |
+
+Read with the accuracy table above: reasoning "low" removes almost all wrong answers (15% → 2%) but does not add right ones in English (0.68 → 0.62 for Arab entities); it only adds right ones in Arabic. What raises the number of right answers is a prompt that identifies the entity and a stronger model.
 
 Attribution (`results/waterfall.csv`). Every (entity, field) that gpt-5-mini's baseline did not get right, wrong or empty, is assigned to the first step in this order that makes it right: hierarchy, Wikipedia, English name (Arabic only), description, more reasoning, any other model. A field with several values counts as right if one value is right, which is why the evaluator steps look smaller here than in 4.1.
 
@@ -313,7 +382,9 @@ In one paragraph: the scores were low because (1) the evaluator counted true ans
 - "+ Wikipedia" depends on an LLM verifier. In the hand audit 78% of its changes are clearly right, 18% arguable and 4% wrong, and it is weaker on Arabic answers (68% clearly right). Section 4.1 gives a lower reading. The audit labels are Claude's and have not yet been confirmed by a second person.
 - Wikipedia is not independent of the models (they were trained on it) or of Wikidata. "Supported by Wikipedia" means "the model repeats something its Wikipedia article says", which is the right test for an incomplete Wikidata list but not proof of truth (one sampled case: Arabic Wikipedia says Riyadh, English Wikipedia and Wikidata say Jeddah).
 - Wikipedia evidence is richer for US entities and in English, so the Wikipedia step under-credits Arab entities and Arabic answers.
-- Higher accuracy from reasoning is mostly fewer wrong answers, not more right ones (4.3). Always read accuracy with coverage.
+- Higher accuracy from reasoning is mostly fewer wrong answers, not more right ones (4.3). Always read accuracy with coverage or with the right / wrong / empty shares (4.6, 5).
+- Accuracy must not be used to compare English with Arabic: it ignores empty answers (4.6).
+- The name judge accepts about 20% wrong Arabic answers against 2% in English (4.6), so Arabic numbers are slightly too high (about 3.5 accuracy points for gpt-5-mini). Not corrected in the tables.
 - The description prompt gives some answers away. Use the "safe fields" columns for claims about knowledge.
 - Sonnet 5.5, Gemini 4 Hydrogen, reasoning "medium" and "low + description" cover 300 entities; their intervals are wider.
 - Known leftovers in the hierarchy step: about 3% of its changes are wrong (2 of 64 sampled), for example a wrong campus of the right university.
@@ -331,17 +402,18 @@ In one paragraph: the scores were low because (1) the evaluator counted true ans
 | Six final runs (3.5) | $3.58 |
 | Name judge for the six final runs | $0.13 |
 | Wikipedia verifier, all passes (3.6) | $3.25 |
-| **Total read from the key** | **$21.80 of $25.00** ($3.20 left) |
+| Round 2: Gemini 3.8 Flash reasoning pilots and the stopped run (3.7) | $0.19 |
+| **Total read from the key** | **$21.99 of $25.00** |
 
-The plan estimated $20.80. `docs/budget_log.csv` has the key's usage after every step.
+The plan estimated $20.80. `docs/budget_log.csv` has the key's usage after every step. The key shows $3.01 unused, but it cannot be spent: the OpenRouter account itself is out of credit (3.7).
 
 ## 8. Reproducing
 
 Offline, no key needed (the raw answers, judge cache, hierarchy and verifier verdicts are committed):
 
 ```bash
-python -m pytest tests -q     # 47 tests: baseline reproduces, frozen files unchanged, matching, prompts, hierarchy, verifier, ladder
-python src/ladder.py          # rebuilds results/items_v2.csv, ladder_*.csv, waterfall.csv; aborts if the baseline does not reproduce
+python -m pytest tests -q     # 49 tests: baseline reproduces, frozen files unchanged, matching, prompts, hierarchy, verifier, ladder
+python src/ladder.py          # rebuilds results/items_v2.csv, ladder_*.csv (incl. ladder_language.csv), waterfall.csv; aborts if the baseline does not reproduce
 ```
 
 `python src/models_eval.py` still runs with the new files present. Its committed output tables (`results/models_*.csv`, `results/ensemble_*.csv`, `results/kg_ensemble.csv`) were left as in the progress report; the `ladder_*` tables replace them for the new runs.

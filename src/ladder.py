@@ -4,7 +4,8 @@ Runs are found by file name: <model>_<lang>[_both|_desc][_eff-<level>][_provchec
 *_rag) are other experiments and are skipped. The base run of a (model, language) is its native, non-check run with
 the lowest effort (default < none < minimal < low < medium < high; ties: most entities).
 Writes to results/: items_v2.csv, ladder_evaluator.csv, ladder_prompt.csv, ladder_models.csv, ladder_vote.csv,
-waterfall.csv; with audit also audit_v2_sample.csv (only if it does not exist yet).
+ladder_language.csv, waterfall.csv; with audit also audit_v2_sample.csv and audit_judge_lang.csv (only if they do not
+exist yet).
 verify: first send uncached claims to the paid Wikipedia verifier; without it no verifier call is made.
 Usage: python src/ladder.py [verify] [audit]"""
 import json, re, sys
@@ -123,19 +124,39 @@ def abstain(d):
     return round((d.status == "abstain").sum() / max((d.status != "none").sum(), 1), 3)
 
 
+def field_outcome(d, col):
+    """One outcome per (qid, field, region) with a Wikidata value: right if any answer is correct, else empty if the
+    model abstained, else wrong."""
+    d = d[d.n_gold > 0]
+    o = d[col].map({"correct": 2, "abstain": 1}).fillna(0).groupby([d.qid, d.field, d.region]).max()
+    return o.map({2: "right", 1: "empty", 0: "wrong"})
+
+
+def share(s, k):
+    return round((s == k).sum() / max(len(s), 1), 3)
+
+
+OUTCOMES = ["right", "wrong", "empty"]
+SHARE_COLS = [f"{k}_{lv}" for lv in ("v1", "v2") for k in OUTCOMES]
+
+
 def level_stats(g):
-    """Coverage is a share of Wikidata facts, so it stops at h: a Wikipedia-only correct is not a Wikidata fact."""
+    """Coverage is a share of Wikidata facts, so it stops at h: a Wikipedia-only correct is not a Wikidata fact.
+    right/wrong/empty: shares of asked fields (with a Wikidata value); an empty answer is a miss."""
     t = lambda s, m: summarize(g.assign(status=g[s], matched_gold=g[m]), None, ["run"]).iloc[0]
     v1, h = t("status", "matched_gold"), t("status_h", "matched_gold_h")
+    o = {lv: field_outcome(g, LEVELS[lv]) for lv in ("v1", "v2")}
     return {"entities": g.qid.nunique(), "checkable": int(g.status.isin(["correct", "incorrect"]).sum()),
             "acc_v1": v1.accuracy, "acc_h": h.accuracy, "acc_v2": acc(g.status_v2), "acc_ext": acc(g.status_ext),
-            "cov_v1": v1.coverage, "cov_h": h.coverage, "abstain_rate": abstain(g)}
+            "cov_v1": v1.coverage, "cov_h": h.coverage, "abstain_rate": abstain(g),
+            **{f"{k}_{lv}": share(o[lv], k) for lv in o for k in OUTCOMES}}
 
 
 EV_COLS = ["run", "model", "lang", "name", "effort", "check", "region", "entities", "checkable", "acc_v1", "acc_h", "acc_v2",
            "acc_ext", "cov_v1", "cov_h", "abstain_rate"] + [f"d_{a}_{b}{s}" for a, b in (("h", "v1"), ("v2", "h"), ("v2", "v1"))
-                                                            for s in ("", "_lo", "_hi")]
-MODEL_COLS = ["scope", "model", "lang", "region", "run", "entities", "acc_v1", "acc_h", "acc_v2", "coverage", "abstain_rate"]
+                                                            for s in ("", "_lo", "_hi")] + SHARE_COLS
+MODEL_COLS = ["scope", "model", "lang", "region", "run", "entities", "acc_v1", "acc_h", "acc_v2", "coverage",
+              "abstain_rate"] + SHARE_COLS
 VOTE_COLS = ["lang", "entities", "table", "label", "n", "accuracy", "coverage"]
 
 
@@ -153,7 +174,7 @@ def evaluator_table(df, runs):
     out = pd.DataFrame(rows) if rows else pd.DataFrame(columns=EV_COLS)
     flips = sorted(c for c in out if c.startswith("flips_"))
     out[flips] = out[flips].fillna(0).astype(int)
-    return out[[c for c in out if c not in flips] + flips]
+    return out[[c for c in out if c not in flips + SHARE_COLS] + flips + SHARE_COLS]
 
 
 PROMPT_COLS = ["model", "lang", "base", "run", "name", "effort", "check", "scope", "region", "entities",
@@ -191,7 +212,8 @@ def models_table(df, runs):
                     s = level_stats(g)
                     rows.append({"scope": scope, "model": model, "lang": lang, "region": region, "run": r,
                                  "entities": s["entities"], "acc_v1": s["acc_v1"], "acc_h": s["acc_h"],
-                                 "acc_v2": s["acc_v2"], "coverage": s["cov_h"], "abstain_rate": s["abstain_rate"]})
+                                 "acc_v2": s["acc_v2"], "coverage": s["cov_h"], "abstain_rate": s["abstain_rate"],
+                                 **{c: s[c] for c in SHARE_COLS}})
     return pd.DataFrame(rows, columns=MODEL_COLS)
 
 
@@ -221,6 +243,38 @@ def vote_table(df, runs):
     return pd.DataFrame(rows, columns=VOTE_COLS)
 
 
+LANG_COLS = ["model", "name", "effort", "check", "run_en", "run_ar", "region", "level", "entities", "fields",
+             *[f"{k}_{l}" for l in ("en", "ar") for k in OUTCOMES], "gap_right", "gap_lo", "gap_hi",
+             *[f"en_right_ar_{k}" for k in OUTCOMES], "both_fields", "acc_both_en", "acc_both_ar"]
+
+
+def language_table(df, runs):
+    """English vs Arabic run of the same model, effort and prompt, on the entities both cover; an empty answer is a
+    miss. An Arabic both run (English name given) is paired with the English native run."""
+    en, ar = runs[runs.lang == "en"], runs[runs.lang == "ar"]
+    pairs = ar.assign(pair=ar.name.replace("both", "native")).merge(
+        en, left_on=["model", "pair", "effort", "check"], right_on=["model", "name", "effort", "check"], suffixes=("_ar", "_en"))
+    rows = []
+    for p in pairs.itertuples():
+        both = set(df.qid[df.run == p.run_en]) & set(df.qid[df.run == p.run_ar])
+        for region, d in regions(df[df.qid.isin(both) & df.run.isin([p.run_en, p.run_ar])]) if both else []:
+            ents = sorted(set(d.qid))
+            for lv in ("v1", "v2"):
+                o = pd.concat({l: field_outcome(d[d.run == r], LEVELS[lv]) for l, r in (("en", p.run_en), ("ar", p.run_ar))},
+                              axis=1)
+                e = {l: pd.DataFrame({"c": o[l] == "right", "i": o[l] != "right"}).groupby(level="qid").sum()
+                     .reindex(ents, fill_value=0) for l in ("en", "ar")}
+                gap, lo, hi = ci(e["en"], e["ar"])
+                ok, ans = o[o.en == "right"], o[(o.en != "empty") & (o.ar != "empty")]
+                rows.append({"model": p.model, "name": p.name_ar, "effort": p.effort, "check": p.check, "run_en": p.run_en,
+                             "run_ar": p.run_ar, "region": region, "level": lv, "entities": len(ents), "fields": len(o),
+                             **{f"{k}_{l}": share(o[l], k) for l in ("en", "ar") for k in OUTCOMES},
+                             "gap_right": gap, "gap_lo": lo, "gap_hi": hi,
+                             **{f"en_right_ar_{k}": share(ok.ar, k) for k in OUTCOMES}, "both_fields": len(ans),
+                             "acc_both_en": share(ans.en, "right"), "acc_both_ar": share(ans.ar, "right")})
+    return pd.DataFrame(rows, columns=LANG_COLS)
+
+
 def fixed_by(df, rs, col):
     d = df[df.run.isin(rs) & (df[col] == "correct")]
     return set(zip(d.qid, d.field))
@@ -242,14 +296,12 @@ def attribute(df, runs, leaks, model="gpt-5-mini"):
             ("more reasoning", list(higher), "status_v2"),
             ("stronger or other model", [r for (m, l), r in base.items() if l == lang and m != model], "status_v2")]
         fixes = [(name, fixed_by(df, rs, col)) for name, rs, col in steps]
-        d = df[(df.run == b) & (df.n_gold > 0)]
-        o = d.status.map({"correct": 2, "abstain": 1}).fillna(0).groupby([d.qid, d.field, d.region]).max()
-        for (q, f, region), v in o.items():
-            bucket = "already correct" if v == 2 else next((n for n, s in fixes if (q, f) in s), "none")
+        for (q, f, region), v in field_outcome(df[df.run == b], "status").items():
+            bucket = "already correct" if v == "right" else next((n for n, s in fixes if (q, f) in s), "none")
             if bucket == "description" and (q, f) in leaks:
                 bucket = "description (leaked field)"
             out.append({"lang": lang, "region": region, "qid": q, "field": f, "bucket": bucket,
-                        "baseline": {2: "correct", 1: "abstain", 0: "incorrect"}[v]})
+                        "baseline": {"right": "correct", "empty": "abstain", "wrong": "incorrect"}[v]})
     return pd.DataFrame(out, columns=["lang", "region", "qid", "field", "baseline", "bucket"])
 
 
@@ -267,13 +319,32 @@ def waterfall(df, runs, leaks):
     return t.sort_values(["lang", "region", "bucket", "baseline"], ascending=[False, True, True, True]).reset_index(drop=True)
 
 
+def gold_labels(gold, labels, q, f):
+    lab = lambda v: (labels.get(v, {}).get("en") or [v])[0] if isinstance(v, str) else v.get("amount") if isinstance(v, dict) else v
+    return " | ".join(str(lab(v)) for v in gold[q][f])
+
+
+def audit_judge(df, runs, gold, labels, ents, path):
+    """Judge-accepted answers of gpt-5-mini's base runs: 60 per language, 30 per region where available."""
+    if path.exists():
+        print(f"{path.name} exists, not overwritten"); return
+    base = [r for (m, _), r in base_runs(runs).items() if m == "gpt-5-mini"]
+    j = df[df.run.isin(base) & (df.status == "correct") & df.by_judge.eq(True)].sample(frac=1, random_state=0)
+    j = j.assign(k=j.groupby(["lang", "region"]).cumcount()).sort_values("k", kind="stable").groupby("lang").head(60)
+    pd.DataFrame([{"qid": r.qid, "entity": ents[r.qid]["label_en"], "region": r.region, "lang": r.lang, "field": r.field,
+                   "answer": r.answer, "wikidata_values": gold_labels(gold, labels, r.qid, r.field), "human": "", "note": ""}
+                  for r in j.itertuples()],
+                 columns=["qid", "entity", "region", "lang", "field", "answer", "wikidata_values", "human", "note"]
+                 ).to_csv(path, index=False)
+    print(f"wrote {path.name}: {len(j)} judge-accepted answers of gpt-5-mini")
+
+
 def audit_sample(df, runs, gold, labels, ents, hj, path):
     if path.exists():
         print(f"{path.name} exists, not overwritten"); return
     base = [r for (m, _), r in base_runs(runs).items() if m == "gpt-5-mini"]
     ch = df[df.run.isin(base) & (df.status != df.status_v2)].sample(frac=1, random_state=0)
     ch = ch.assign(k=ch.groupby(["reason", "lang", "region"]).cumcount()).sort_values("k", kind="stable").head(100)
-    lab = lambda v: (labels.get(v, {}).get("en") or [v])[0] if isinstance(v, str) else v.get("amount") if isinstance(v, dict) else v
 
     def evidence(r):
         if r.reason == "wikipedia":
@@ -282,7 +353,7 @@ def audit_sample(df, runs, gold, labels, ents, hj, path):
         return (hj["names"].get(hit[1]) or [hit[1]])[0] if hit else ""
 
     pd.DataFrame([{"qid": r.qid, "entity": ents[r.qid]["label_en"], "region": r.region, "lang": r.lang, "field": r.field,
-                   "answer": r.answer, "wikidata_values": " | ".join(str(lab(v)) for v in gold[r.qid][r.field]),
+                   "answer": r.answer, "wikidata_values": gold_labels(gold, labels, r.qid, r.field),
                    "reason": r.reason, "evidence": evidence(r), "human": "", "note": ""} for r in ch.itertuples()],
                  columns=["qid", "entity", "region", "lang", "field", "answer", "wikidata_values", "reason", "evidence",
                           "human", "note"]).to_csv(path, index=False)
@@ -328,7 +399,7 @@ def pipeline(files=None, verify=False, audit=False, out=RES):
     leaks = leak_pairs(df, ents, gold, labels)
     t = {"ladder_evaluator": evaluator_table(df, runs), "ladder_prompt": prompt_table(df, runs, leaks),
          "ladder_models": models_table(df, runs), "ladder_vote": vote_table(df, runs),
-         "waterfall": waterfall(df, runs, leaks)}
+         "ladder_language": language_table(df, runs), "waterfall": waterfall(df, runs, leaks)}
     pd.set_option("display.width", 250); pd.set_option("display.max_columns", 60)
     for name, tab in t.items():
         tab.to_csv(out / f"{name}.csv", index=False)
@@ -339,6 +410,7 @@ def pipeline(files=None, verify=False, audit=False, out=RES):
     headline(t["ladder_evaluator"], t["ladder_models"], runs)
     if audit:
         audit_sample(df, runs, gold, labels, ents, hj, out / "audit_v2_sample.csv")
+        audit_judge(df, runs, gold, labels, ents, out / "audit_judge_lang.csv")
     return df, t
 
 
@@ -350,6 +422,8 @@ def headline(ev, models, runs):
         if r:
             print(f"gpt-5-mini {lang.upper()}: " + "   ".join(
                 f"{REG.get(g, g)} {e.acc_v1[g]} / {e.acc_h[g]} / {e.acc_v2[g]}" for g in ("arab", "control") if g in e.index))
+            print(f"gpt-5-mini {lang.upper()} asked fields right v1 / v2: " + "   ".join(
+                f"{REG.get(g, g)} {e.right_v1[g]} / {e.right_v2[g]}" for g in ("arab", "control") if g in e.index))
     m = models[(models.scope == "common entities") & (models.region == "all")] if len(models) else models
     for lang, g in m.groupby("lang"):
         best = g.loc[pd.to_numeric(g.acc_v2).idxmax()]
