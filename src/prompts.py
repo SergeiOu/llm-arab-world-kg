@@ -1,5 +1,5 @@
 """Prompt templates (English and Arabic). The entity is identified by its name and type only,
-so the prompt itself leaks no facts (no description, no country)."""
+so the prompt itself leaks no facts (no description, no country), except in the "desc" variant."""
 from config import RELATIONS
 
 TYPE_WORD = {"en": {"person": "person", "city": "city", "org": "organization"},
@@ -28,19 +28,24 @@ SYSTEM = {"en": "You answer factual questions from your own knowledge. Reply wit
           "ar": "أنت تجيب عن أسئلة معرفية من معلوماتك الخاصة. أجب بكائن JSON واحد فقط."}
 
 
-def build_prompt(entity, lang, context=None, both=False):
-    etype = entity["type"]
-    name = entity["label_en"] if lang == "en" else entity["label_ar"]
-    if both and lang == "ar":  # identity only, no facts: helps the model recognize a transliterated name
-        name = f'{entity["label_ar"]} ({entity["label_en"]})'
+def build_prompt(entity, lang, context=None, name="native"):
+    """name: native (name in the prompt language), both (Arabic prompt adds the English name),
+    desc (adds the Wikidata description; falls back to both/native when there is none)."""
+    etype, en, ar, desc = entity["type"], entity["label_en"], entity["label_ar"], entity.get("description_en")
+    if name == "desc" and desc:  # the description may leak facts (e.g. years); that is what this variant measures
+        ref = f'"{en}" ({desc})' if lang == "en" else f'"{ar}" ({en}, {desc})'
+    elif name in ("both", "desc") and lang == "ar":  # identity only, no facts: helps the model recognize a transliterated name
+        ref = f'"{ar} ({en})"'
+    else:
+        ref = f'"{en if lang == "en" else ar}"'
     hints = FIELD_HINTS_EN if lang == "en" else FIELD_HINTS_AR
     keys = "\n".join(f'- "{k}": {hints[k]}' for k in RELATIONS[etype])
     if lang == "en":
-        user = (f'Give facts about the {TYPE_WORD["en"][etype]} "{name}".\n'
+        user = (f'Give facts about the {TYPE_WORD["en"][etype]} {ref}.\n'
                 f"Return a JSON object with exactly these keys:\n{keys}\n"
                 "Use null (not a sentence) for anything you do not know, and do not guess wildly. Write all values in English.")
     else:
-        user = (f'اذكر معلومات عن {TYPE_WORD["ar"][etype]} "{name}".\n'
+        user = (f'اذكر معلومات عن {TYPE_WORD["ar"][etype]} {ref}.\n'
                 f"أعد كائن JSON يحتوي على هذه المفاتيح بالضبط (المفاتيح بالإنجليزية كما هي):\n{keys}\n"
                 "استخدم null (وليس جملة) لأي معلومة لا تعرفها، ولا تخمّن عشوائيًا. اكتب جميع القيم باللغة العربية.")
     if context:

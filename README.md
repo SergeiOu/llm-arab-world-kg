@@ -66,7 +66,7 @@ python src/build_kg.py && python src/kg_figure.py
 
 # more models through OpenRouter (one key for Claude, Gemini, GPT; set a credit limit on the key)
 # in .env: OPENAI_API_KEY=<openrouter key> and uncomment the OPENAI_BASE_URL and JUDGE_MODEL lines
-python src/extract.py --model openai/gpt-5-mini --lang ar --name both --tag _both   # Arabic prompt that also gives the English name
+python src/extract.py --model openai/gpt-5-mini --lang ar --name both   # Arabic prompt that also gives the English name (writes ..._ar_both.jsonl)
 for l in en ar; do python src/extract.py --model <name from openrouter.ai/api/v1/models> --lang $l --limit 20; done   # pilot: check the cost, then
                                      # rerun without --limit (small models) or with --limit 300 (large models); finished calls are cached
 python src/models_eval.py            # scores every data/raw/<model>_<lang>.jsonl; works offline for the committed runs
