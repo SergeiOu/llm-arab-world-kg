@@ -24,7 +24,12 @@ prompt language, entity popularity and model size.
 | 10. Evaluator audit sample (100 hand-labelled decisions) | `src/audit.py` | `results/audit_sample.csv` |
 | 11. Export the knowledge graph, example figure | `src/build_kg.py`, `src/kg_figure.py` | `results/kg_triples.csv`, `figures/kg_example.png` |
 | 12. More models, bilingual-name prompt, voted graph | `src/models_eval.py` | `results/models_*.csv`, `results/ensemble_*.csv`, `results/kg_ensemble.csv` |
+| 13. Coarser true answers from the Wikidata hierarchy (place ancestors, superclasses, parent schools) | `src/hier.py` | `data/hier.json` |
+| 14. Wikipedia as second evidence (article text, one verdict and quote per claim) | `src/wiki.py` | `data/wp_verdicts.json`, `results/wp_calibration.csv` |
+| 15. All runs at three evaluator levels; prompt, reasoning, model and vote comparisons; attribution of the baseline's misses | `src/ladder.py` | `results/ladder_*.csv`, `results/waterfall.csv`, `results/audit_v2_*.csv` |
 | Demo | `app/demo.py` | Streamlit app |
+
+Why the baseline scores were low and what raised them, with every experiment, cost and caveat: [docs/IMPROVEMENT_LOG.md](docs/IMPROVEMENT_LOG.md).
 
 Relations asked (Wikidata property in brackets):
 - people: citizenship (P27), birth year (P569), birthplace (P19), death year (P570), place of death (P20),
@@ -70,6 +75,15 @@ python src/extract.py --model openai/gpt-5-mini --lang ar --name both   # Arabic
 for l in en ar; do python src/extract.py --model <name from openrouter.ai/api/v1/models> --lang $l --limit 20; done   # pilot: check the cost, then
                                      # rerun without --limit (small models) or with --limit 300 (large models); finished calls are cached
 python src/models_eval.py            # scores every data/raw/<model>_<lang>.jsonl; works offline for the committed runs
+
+# score improvement (docs/IMPROVEMENT_LOG.md); the first two commands are offline
+python -m pytest tests -q            # baseline reproduces, frozen files unchanged, unit tests
+python src/ladder.py                 # scores every run in data/raw at three evaluator levels, writes results/ladder_*.csv and waterfall.csv
+python src/extract.py --model openai/gpt-5-mini --lang en --name desc --effort low --max-tokens 6000   # new options: description prompt, reasoning effort, token and cost caps
+python src/hier.py build             # Wikidata ancestors of the gold values (slow, cached)
+python src/wiki.py fetch && python src/wiki.py calibrate 40   # Wikipedia articles, then the verifier's calibration (must pass before use)
+python src/ladder.py verify          # judge and verify whatever is new (API cost), then the same tables
+python src/budget.py "note"          # OpenRouter key usage, appended to docs/budget_log.csv
 
 streamlit run app/demo.py            # demo: "Our results" tab works offline, "Ask the model" tab needs the API key and internet
 ```

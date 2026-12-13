@@ -1,0 +1,47 @@
+lang,entities,table,label,n,accuracy,coverage
+ar,300,accuracy by agreeing models,1 models agree,4055,0.131,
+ar,300,accuracy by agreeing models,2 models agree,1199,0.438,
+ar,300,accuracy by agreeing models,3 models agree,856,0.664,
+ar,300,accuracy by agreeing models,4 models agree,1018,0.798,
+ar,300,accuracy by agreeing models,5 models agree,1086,0.868,
+ar,300,accuracy by agreeing models,6 models agree,1140,0.921,
+ar,300,accuracy by agreeing models,7 models agree,1172,0.927,
+ar,300,accuracy by agreeing models,8 models agree,1181,0.97,
+ar,300,accuracy by agreeing models,9 models agree,1472,0.974,
+ar,300,accuracy by agreeing models,10 models agree,1771,0.99,
+ar,300,accuracy by agreeing models,11 models agree,2620,1.0,
+ar,300,graph,gpt-5-mini alone,1489,0.618,0.301
+ar,300,graph,union of all models,8828,0.391,0.831
+ar,300,graph,2+ models agree,3343,0.752,0.746
+ar,300,graph,3+ models agree,2517,0.849,0.664
+ar,300,graph,4+ models agree,2085,0.888,0.596
+ar,300,graph,5+ models agree,1751,0.916,0.519
+ar,300,graph,6+ models agree,1440,0.932,0.444
+ar,300,graph,7+ models agree,1181,0.948,0.371
+ar,300,graph,8+ models agree,920,0.969,0.307
+ar,300,graph,9+ models agree,718,0.971,0.243
+ar,300,graph,10+ models agree,481,0.987,0.174
+ar,300,graph,11+ models agree,241,1.0,0.1
+en,300,accuracy by agreeing models,1 models agree,2543,0.18,
+en,300,accuracy by agreeing models,2 models agree,970,0.487,
+en,300,accuracy by agreeing models,3 models agree,720,0.585,
+en,300,accuracy by agreeing models,4 models agree,763,0.771,
+en,300,accuracy by agreeing models,5 models agree,747,0.847,
+en,300,accuracy by agreeing models,6 models agree,939,0.85,
+en,300,accuracy by agreeing models,7 models agree,1197,0.903,
+en,300,accuracy by agreeing models,8 models agree,1259,0.921,
+en,300,accuracy by agreeing models,9 models agree,1791,0.962,
+en,300,accuracy by agreeing models,10 models agree,2540,0.988,
+en,300,accuracy by agreeing models,11 models agree,6642,0.977,
+en,300,graph,gpt-5-mini alone,2357,0.753,0.556
+en,300,graph,union of all models,7669,0.522,0.846
+en,300,graph,2+ models agree,3870,0.78,0.786
+en,300,graph,3+ models agree,3141,0.843,0.74
+en,300,graph,4+ models agree,2722,0.885,0.703
+en,300,graph,5+ models agree,2423,0.901,0.655
+en,300,graph,6+ models agree,2186,0.91,0.614
+en,300,graph,7+ models agree,1929,0.926,0.561
+en,300,graph,8+ models agree,1690,0.941,0.502
+en,300,graph,9+ models agree,1469,0.948,0.441
+en,300,graph,10+ models agree,1182,0.955,0.363
+en,300,graph,11+ models agree,810,0.95,0.255

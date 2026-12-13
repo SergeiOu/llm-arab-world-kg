@@ -1,0 +1,1652 @@
+{
+"Q727769|country|egypt": {
+"v": "s",
+"q": "Cairo Aviation was a former charter airline based in Cairo, Egypt.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q727769|country|united states": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q727769|headquarters_location|cairo": {
+"v": "s",
+"q": "قاعدتها الأساسية في مطار القاهرة الدولي",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q727769|headquarters_location|palo alto california": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q727769|instance_of|airline": {
+"v": "s",
+"q": "Cairo Aviation was a former charter airline based in Cairo, Egypt.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q727769|instance_of|technology company": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q727769|instance_of|aviation company": {
+"v": "s",
+"q": "Cairo Aviation is a charter company operating Tupolev Tu-204-120 passenger aircraft",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q727769|instance_of|multinational corporation": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q129421|country|united states": {
+"v": "s",
+"q": "public land-grant research university in the Davis, California area, United States",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q129421|country|kuwait": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q129421|inception|1905": {
+"v": "s",
+"q": "The institution was first founded as an agricultural branch of the system in 1905",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q129421|inception|2008": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q129421|instance_of|public university": {
+"v": "s",
+"q": "public land-grant research university in the Davis, California area, United States",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q129421|instance_of|land grant university": {
+"v": "s",
+"q": "In 1868, the University of California Davis was established as a land-grant university",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q129421|instance_of|aircraft manufacturer": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2536802|country_of_citizenship|algeria": {
+"v": "s",
+"q": "is an Algerian former football player and manager who played as a forward",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2536802|country_of_citizenship|united states": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2536802|date_of_birth|1958": {
+"v": "s",
+"q": "Salah Assad (Arabic: صالح عصاد; born 13 March 1958)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2536802|date_of_birth|1968": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2536802|place_of_birth|larbaa nath irathen algeria": {
+"v": "s",
+"q": "Assad was born in Larbaâ Nath Irathen.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2536802|place_of_birth|philadelphia pennsylvania united states": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2536802|occupation|professional footballer": {
+"v": "s",
+"q": "is an Algerian former football player and manager who played as a forward",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2536802|occupation|governor": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2536802|occupation|football coach": {
+"v": "s",
+"q": "is an Algerian former football player and manager who played as a forward",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2536802|occupation|business executive": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q274914|country_of_citizenship|russia": {
+"v": "s",
+"q": "Julia Loktev (born December 12, 1969) is a Russian–American film director, screenwriter, and video artist.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q274914|country_of_citizenship|united states america": {
+"v": "s",
+"q": "Julia Loktev (born December 12, 1969) is a Russian–American film director, screenwriter, and video artist.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q274914|country_of_citizenship|iraq": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q274914|date_of_birth|1969": {
+"v": "s",
+"q": "Julia Loktev (born December 12, 1969) is a Russian–American film director, screenwriter, and video artist.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q274914|date_of_birth|1895": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q274914|place_of_birth|moscow russian sfsr soviet union": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q274914|place_of_birth|newton massachusetts": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q274914|occupation|film director": {
+"v": "s",
+"q": "Julia Loktev (born December 12, 1969) is a Russian–American film director, screenwriter, and video artist.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q274914|occupation|feminist": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q274914|occupation|screenwriter": {
+"v": "s",
+"q": "Julia Loktev (born December 12, 1969) is a Russian–American film director, screenwriter, and video artist.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q274914|occupation|monarch": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2281564|country|jordan": {
+"v": "s",
+"q": "is a public university in Jordan",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2281564|country|egypt": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2281564|instance_of|public university": {
+"v": "s",
+"q": "is a public university in Jordan",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2281564|instance_of|manufacturer": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2281564|instance_of|institution higher education": {
+"v": "s",
+"q": "is a public university in Jordan",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q617602|country|united states": {
+"v": "s",
+"q": "Palestine ( PAL-ist-een) is a city in and the seat of Anderson County in the U.S. state of Texas.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q617602|country|saudi arabia": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q617602|located_in_administrative_unit|anderson county": {
+"v": "s",
+"q": "Palestine ( PAL-ist-een) is a city in and the seat of Anderson County in the U.S. state of Texas.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q617602|located_in_administrative_unit|tabuk": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q617602|located_in_administrative_unit|texas": {
+"v": "s",
+"q": "Palestine ( PAL-ist-een) is a city in and the seat of Anderson County in the U.S. state of Texas.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q617602|located_in_administrative_unit|giza": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q617602|inception|1846": {
+"v": "s",
+"q": "In 1846, the Texas Legislature incorporated Palestine to serve as a seat for the newly established Anderson County.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q617602|inception|1641": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2917699|country|egypt": {
+"v": "s",
+"q": "Tanta University (Arabic: جامعة طنطا) is an Egyptian university in the city of Tanta, Gharbia, Egypt.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2917699|country|syria": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2917699|inception|1972": {
+"v": "s",
+"q": "استقلت كجامعة عام 1972",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2917699|inception|1960": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2917699|industry|higher education": {
+"v": "s",
+"q": "The university is under the direct scientific supervision of the Ministry of Higher Education.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2917699|industry|transportation": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q2917699|instance_of|public university": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q289693|country|united arab emirates": {
+"v": "s",
+"q": "is a major port city and the third-most populous city in the United Arab Emirates",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q289693|country|mauritania": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q289693|located_in_administrative_unit|sharjah emirate": {
+"v": "s",
+"q": "It is the capital of the Emirate of Sharjah",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q289693|located_in_administrative_unit|sfax": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q464850|country_of_citizenship|egypt": {
+"v": "s",
+"q": "Essam Abdel-Fatah (Arabic: عصام عبد الفتاح) (born December 30, 1965) is an Egyptian football (soccer) referee.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q464850|country_of_citizenship|qatar": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1009963|country|united states": {
+"v": "s",
+"q": "Pennock is a city in Kandiyohi County, Minnesota, United States.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1009963|country|egypt": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1009963|located_in_administrative_unit|minnesota": {
+"v": "s",
+"q": "Pennock is a city in Kandiyohi County, Minnesota, United States.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1009963|located_in_administrative_unit|matrouh": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|country_of_citizenship|denmark": {
+"v": "s",
+"q": "is a Danish computer scientist, known for the development of the C++ programming language",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|country_of_citizenship|american": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|country_of_citizenship|united states": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|country_of_citizenship|tunisia": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|date_of_birth|1950": {
+"v": "s",
+"q": "born 30 December 1950",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|date_of_birth|1827": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|place_of_birth|aarhus denmark": {
+"v": "s",
+"q": "Stroustrup was born in Aarhus, Denmark.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|place_of_birth|zurich switzerland": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|occupation|computer scientist": {
+"v": "s",
+"q": "is a Danish computer scientist",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|occupation|lawyer": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|occupation|programming language designer": {
+"v": "s",
+"q": "known for the development of the C++ programming language",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q92620|occupation|public speaker": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q164630|country_of_citizenship|united states america": {
+"v": "s",
+"q": "He is the former United States Postmaster General and CEO of the United States Postal Service (USPS)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q164630|date_of_birth|1956": {
+"v": "s",
+"q": "John E. \"Jack\" Potter (born 1956)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q164630|date_of_birth|1983": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q164630|position_held|postmaster general and ceo united states postal service 2001 2010": {
+"v": "s",
+"q": "having become the 72nd postmaster general on June 1, 2001",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q164630|position_held|pope alexandria and patriarch see st mark pope shenouda iii": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q164630|position_held|chairman and ceo australia post 2010 2017": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q164630|position_held|sultan oman reigned 1970 2020": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q164630|position_held|president and ceo american red cross 2018 2019": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q164630|position_held|supreme commander uae armed forces": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7409259|country_of_citizenship|bahrain": {
+"v": "s",
+"q": "is a 2-time Olympic swimmer from Bahrain.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7409259|country_of_citizenship|egypt": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7409259|occupation|swimmer": {
+"v": "s",
+"q": "is a 2-time Olympic swimmer from Bahrain.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7409259|occupation|actress": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q110628|country_of_citizenship|united states": {
+"v": "s",
+"q": "Richard Allen Dysart (March 30, 1929 – April 5, 2015) was an American actor.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q110628|country_of_citizenship|egypt": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q110628|date_of_birth|1929": {
+"v": "s",
+"q": "Richard Allen Dysart (March 30, 1929 – April 5, 2015) was an American actor.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q110628|date_of_birth|1987": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q110628|date_of_death|2015": {
+"v": "s",
+"q": "Richard Allen Dysart (March 30, 1929 – April 5, 2015) was an American actor.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q110628|date_of_death|2018": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q110628|place_of_death|santa monica california united states": {
+"v": "s",
+"q": "Dysart died at home in Santa Monica, California on April 5, 2015, after a long battle with cancer.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q110628|place_of_death|algiers algeria": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q110628|occupation|actor": {
+"v": "s",
+"q": "Richard Allen Dysart (March 30, 1929 – April 5, 2015) was an American actor.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q110628|occupation|psychotherapist": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7314|country_of_citizenship|russian empire": {
+"v": "s",
+"q": "a Russian composer and conductor with French (from 1934) and American citizenship (from 1945)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7314|country_of_citizenship|france": {
+"v": "s",
+"q": "with French (from 1934) and American citizenship (from 1945)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7314|country_of_citizenship|united states": {
+"v": "s",
+"q": "with French (from 1934) and American citizenship (from 1945)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7314|date_of_birth|1882": {
+"v": "s",
+"q": "Igor Fyodorovich Stravinsky (17 June [O.S. 5 June] 1882 – 6 April 1971)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7314|date_of_birth|1943": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7314|place_of_birth|oranienbaum now lomonosov near saint petersburg russian empire": {
+"v": "s",
+"q": "born on 17 June [O.S. 5 June] 1882 in Oranienbaum, Russia",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7314|place_of_birth|new york new york united states": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7314|date_of_death|1971": {
+"v": "s",
+"q": "Stravinsky died of pulmonary edema on 6 April 1971 in New York City",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q7314|date_of_death|1977": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4816174|country|united states": {
+"v": "s",
+"q": "It is the only contiguous consortium of African-American higher education institutions in the United States.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4816174|country|egypt": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4816174|inception|1929": {
+"v": "s",
+"q": "The Atlanta University Center (AUC) was created in April 1929",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4816174|inception|2003": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4816174|instance_of|consortium universities and colleges": {
+"v": "s",
+"q": "The Atlanta University Center Consortium (AUC Consortium) is a collaboration between four historically black colleges and universities",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4816174|instance_of|investment management company": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4816174|instance_of|higher education consortium": {
+"v": "s",
+"q": "It is the only contiguous consortium of African-American higher education institutions in the United States.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4816174|instance_of|public company": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4816174|instance_of|historically black colleges and universities consortium": {
+"v": "s",
+"q": "is a collaboration between four historically black colleges and universities (HBCUs)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4816174|instance_of|private university": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q85|country|egypt": {
+"v": "s",
+"q": "Cairo is the capital and largest city of Egypt and the Cairo Governorate.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q85|country|united states": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q85|located_in_administrative_unit|cairo": {
+"v": "s",
+"q": "Cairo is the capital and largest city of Egypt and the Cairo Governorate.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q85|located_in_administrative_unit|al daayen municipality": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q85|inception|969": {
+"v": "s",
+"q": "Thereafter, Cairo was founded in 969, and became the official seat and capital of the Fatimid Caliphate in 973.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q85|inception|1641": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q221084|country_of_citizenship|lithuania": {
+"v": "s",
+"q": "was a Lithuanian archaeologist and anthropologist known for her research",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q221084|country_of_citizenship|united states america": {
+"v": "s",
+"q": "عالمة آثار ليتوانية أمريكية",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q221084|date_of_birth|1921": {
+"v": "s",
+"q": "January 23, 1921 – February 2, 1994",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q221084|date_of_birth|1968": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q221084|place_of_birth|vilnius then in republic lithuania": {
+"v": "s",
+"q": "was born as Marija Birutė Alseikaitė to Veronika Janulaitytė-Alseikienė and Danielius Alseika in Vilnius",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q221084|place_of_birth|bedzin congress poland then part russian empire": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q221084|date_of_death|1994": {
+"v": "s",
+"q": "Gimbutas died in Los Angeles in 1994, at age 73",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q221084|date_of_death|1961": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q221084|place_of_death|los angeles california united states": {
+"v": "s",
+"q": "Gimbutas died in Los Angeles in 1994, at age 73",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q221084|place_of_death|tallahassee florida united states": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q146906|country_of_citizenship|jordan": {
+"v": "s",
+"q": "Hussein (né Hussein bin Talal; Arabic: الحسين بن طلال; 14 November 1935 – 7 February 1999) was King of Jordan from 1952 until his death in 1999.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q146906|country_of_citizenship|egypt": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q146906|date_of_birth|1935": {
+"v": "s",
+"q": "Hussein (né Hussein bin Talal; Arabic: الحسين بن طلال; 14 November 1935 – 7 February 1999)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q146906|date_of_birth|1907": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q146906|place_of_birth|amman transjordan": {
+"v": "s",
+"q": "Hussein was born in Amman as the eldest child of Talal bin Abdullah and Zein al-Sharaf bint Jamil.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q146906|place_of_birth|neuwied rhineland palatinate west germany": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q146906|date_of_death|1999": {
+"v": "s",
+"q": "Hussein (né Hussein bin Talal; Arabic: الحسين بن طلال; 14 November 1935 – 7 February 1999)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q146906|date_of_death|1870": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q146906|place_of_death|amman jordan": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q146906|occupation|monarch": {
+"v": "s",
+"q": "Hussein (né Hussein bin Talal; Arabic: الحسين بن طلال; 14 November 1935 – 7 February 1999) was King of Jordan from 1952 until his death in 1999.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q146906|occupation|photojournalist": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|country_of_citizenship|egypt": {
+"v": "s",
+"q": "was an Egyptian politician and military officer",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|country_of_citizenship|united states america": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|date_of_birth|1928": {
+"v": "s",
+"q": "Hosni Mubarak was born on 4 May 1928 in Kafr El-Meselha",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|date_of_birth|1979": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|place_of_birth|kafr el meselha monufia egypt": {
+"v": "s",
+"q": "born on 4 May 1928 in Kafr El-Meselha, Monufia Governorate, Egypt",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|place_of_birth|al adwah sharqia egypt": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|date_of_death|2020": {
+"v": "s",
+"q": "Mubarak died in 2020, aged 91.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|date_of_death|2022": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|place_of_death|cairo egypt": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|place_of_death|asheville north carolina united states": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|occupation|military officer": {
+"v": "s",
+"q": "was an Egyptian politician and military officer",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q34105|occupation|physicist": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q445754|country_of_citizenship|saudi arabia": {
+"v": "s",
+"q": "Saudi women's rights activist who helped start a right-to-drive campaign in 2011",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q445754|country_of_citizenship|united states": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q445754|date_of_birth|1979": {
+"v": "s",
+"q": "born 25 April 1979",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q445754|date_of_birth|1958": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q445754|occupation|civil rights activist": {
+"v": "s",
+"q": "Saudi women's rights activist who helped start a right-to-drive campaign in 2011",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q445754|occupation|public speaker": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q445754|occupation|computer scientist": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q445754|occupation|engineer": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q144579|country_of_citizenship|united states": {
+"v": "s",
+"q": "Zak Benjamin Whitbread (born March 4, 1984) is an American retired professional soccer player who played as a defender.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q144579|date_of_birth|1984": {
+"v": "s",
+"q": "Zak Benjamin Whitbread (born March 4, 1984) is an American retired professional soccer player who played as a defender.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q144579|date_of_birth|1929": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q144579|place_of_birth|houston texas united states": {
+"v": "s",
+"q": "Although born in Houston, Texas, United States, Whitbread has spent most of his life in England and Singapore.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q144579|place_of_birth|rome new york united states": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q144579|occupation|professional footballer": {
+"v": "s",
+"q": "Zak Benjamin Whitbread (born March 4, 1984) is an American retired professional soccer player who played as a defender.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q144579|occupation|politician": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q28714829|country_of_citizenship|yemen": {
+"v": "s",
+"q": "صادق أمين أبو راس سياسي وعسكري يمني من مواليد مديرية برط، محافظة الجوف عام 1952",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q28714829|country_of_citizenship|british india": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q28714829|occupation|politician": {
+"v": "n",
+"q": "is the Chairperson of the Sanaa-based General People's Congress",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": true
+},
+"Q28714829|occupation|biochemist": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q28714829|occupation|member parliament": {
+"v": "s",
+"q": "عضو مجلس الشعب التأسيسي",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q28714829|occupation|skeleton racer": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4116135|country_of_citizenship|egypt": {
+"v": "s",
+"q": "is an Egyptian actress",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4116135|country_of_citizenship|united states": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4116135|date_of_birth|1961": {
+"v": "s",
+"q": "born June 15, 1961, in Cairo",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4116135|date_of_birth|1989": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4116135|place_of_birth|cairo egypt": {
+"v": "s",
+"q": "born June 15, 1961, in Cairo",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4116135|place_of_birth|strelno then prussia now strzelno poland": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4116135|occupation|actress": {
+"v": "s",
+"q": "is an Egyptian actress",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4116135|occupation|politician": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q78763|country_of_citizenship|austria": {
+"v": "s",
+"q": "was an Austrian-born actor of Turkish and Czech-Jewish origins",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q78763|country_of_citizenship|united states": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q78763|country_of_citizenship|spain": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q78763|date_of_birth|1922": {
+"v": "s",
+"q": "born Turhan Gilbert Selahattin Şahultavi, 30 March 1922 – 30 September 2012",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q78763|date_of_birth|1987": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q78763|place_of_birth|vienna austria": {
+"v": "s",
+"q": "born Turhan Gilbert Selahattin Şahultavi in Vienna, Austria, on 30 March 1922",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q78763|place_of_birth|roseville california united states": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q78763|date_of_death|2012": {
+"v": "s",
+"q": "Turhan died on 30 September 2012 from Parkinson's disease",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q78763|date_of_death|1971": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q78763|occupation|actor": {
+"v": "s",
+"q": "was an Austrian-born actor of Turkish and Czech-Jewish origins",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q78763|occupation|musician": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q180710|country_of_citizenship|united states": {
+"v": "s",
+"q": "was an American model, actress, and television personality.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q180710|date_of_birth|1967": {
+"v": "s",
+"q": "Smith was born Vickie Lynn Hogan on November 28, 1967, in Houston, Texas",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q180710|date_of_birth|1887": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q180710|place_of_birth|houston texas united states": {
+"v": "s",
+"q": "Smith was born Vickie Lynn Hogan on November 28, 1967, in Houston, Texas",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q180710|place_of_birth|kuwait kuwait": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q180710|date_of_death|2007": {
+"v": "s",
+"q": "Smith died from combined drug intoxication in Hollywood, Florida, in 2007.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q180710|date_of_death|1940": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q180710|place_of_death|hollywood florida united states": {
+"v": "s",
+"q": "Smith died from combined drug intoxication in Hollywood, Florida, in 2007.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q180710|place_of_death|pasadena california united states": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q180710|occupation|model": {
+"v": "s",
+"q": "was an American model, actress, and television personality.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q180710|occupation|singer": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|country_of_citizenship|united arab emirates": {
+"v": "s",
+"q": "is an Emirati politician and member of the Abu Dhabi ruling family",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|country_of_citizenship|iraq": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|date_of_birth|1961": {
+"v": "s",
+"q": "Sheikh Mohamed bin Zayed Al Nahyan (born 11 March 1961)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|date_of_birth|1962": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|place_of_birth|al ain abu dhabi emirate trucial states now united arab emirates": {
+"v": "s",
+"q": "Mohamed bin Zayed bin Sultan Al Nahyan was born at Oasis Hospital in Al Ain on 11 March 1961",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|place_of_birth|savona italy": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|occupation|politician": {
+"v": "s",
+"q": "is an Emirati politician and member of the Abu Dhabi ruling family",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|occupation|judge": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|educated_at|royal military academy sandhurst": {
+"v": "s",
+"q": "graduated from the Royal Military Academy Sandhurst in 1979",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|educated_at|cornell university ph d": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|position_held|president united arab emirates": {
+"v": "s",
+"q": "has served as the third president of the United Arab Emirates",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q1951896|position_held|member academie francaise elected 1980": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q607381|country|jordan": {
+"v": "s",
+"q": "The Aqaba Railway was a freight railway that was managed by the Aqaba Railway Corporation (ARC) and operated in southern Jordan.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q607381|country|united states": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q607381|headquarters_location|aqaba": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q607381|headquarters_location|orange california": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q607381|inception|1978": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q607381|inception|1945": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q607381|instance_of|state owned enterprise": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q607381|instance_of|university": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q607381|instance_of|railway company": {
+"v": "s",
+"q": "The Aqaba Railway was a freight railway that was managed by the Aqaba Railway Corporation (ARC) and operated in southern Jordan.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q607381|instance_of|public university": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4119397|country_of_citizenship|ottoman empire": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4119397|country_of_citizenship|iraq": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4119397|country_of_citizenship|egypt": {
+"v": "s",
+"q": "She got the Egyptian nationality in 1933.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4119397|country_of_citizenship|algeria": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4119397|place_of_birth|tannourine mount lebanon then ottoman empire": {
+"v": "s",
+"q": "born in Tannourine, Lebanon on 6 March 1908",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4119397|place_of_birth|oxford england": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4119397|date_of_death|1986": {
+"v": "n",
+"q": "(12 January 1986)",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": true
+},
+"Q4119397|date_of_death|1970": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4119397|place_of_death|cairo egypt": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4119397|place_of_death|washington d c united states": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q4119397|occupation|actress": {
+"v": "s",
+"q": "Lebanese-Egyptian actress and film producer",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q505866|country|united states": {
+"v": "s",
+"q": "Allergan, Inc. was an American global pharmaceutical company",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q505866|country|saudi arabia": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q505866|inception|1948": {
+"v": "s",
+"q": "Allergan, Inc. was formed in 1948, incorporated in 1950",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q505866|inception|1971": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q505866|industry|pharmaceuticals": {
+"v": "s",
+"q": "Allergan, Inc. was an American global pharmaceutical company",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q505866|industry|higher education": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q505866|instance_of|public company": {
+"v": "s",
+"q": "became a public company in 1970",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q505866|instance_of|film distribution company": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q505866|instance_of|pharmaceutical company": {
+"v": "s",
+"q": "Allergan, Inc. was an American global pharmaceutical company",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q505866|instance_of|technology company": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q634396|country|united states": {
+"v": "s",
+"q": "McNeese State University is a public university in Lake Charles, Louisiana, United States.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q634396|country|saudi arabia": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q634396|inception|1939": {
+"v": "s",
+"q": "Founded in 1939 as Lake Charles Junior College",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q634396|inception|1919": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q634396|instance_of|public university": {
+"v": "s",
+"q": "McNeese State University is a public university in Lake Charles, Louisiana, United States.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q634396|instance_of|public company": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q634396|instance_of|state university": {
+"v": "s",
+"q": "McNeese State University is a public university in Lake Charles, Louisiana, United States.",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q634396|instance_of|annual motor racing event": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q634396|instance_of|higher education institution": {
+"v": "s",
+"q": "McNeese State University offers 50 degree programs in its five colleges and the graduate school",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q634396|instance_of|division": {
+"v": "s",
+"q": "founded in 1939 as a division of Louisiana State University",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|country|united states": {
+"v": "s",
+"q": "an American pharmaceutical and biotechnology company based in Cambridge, Massachusetts",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|country|libya": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|headquarters_location|cambridge massachusetts": {
+"v": "s",
+"q": "based in Cambridge, Massachusetts",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|headquarters_location|dubai": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|inception|2010": {
+"v": "s",
+"q": "Moderna was founded in 2010 by Derrick Rossi",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|inception|1926": {
+"v": "c",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|industry|biotechnology": {
+"v": "s",
+"q": "an American pharmaceutical and biotechnology company",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|industry|video games": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|industry|pharmaceuticals": {
+"v": "s",
+"q": "an American pharmaceutical and biotechnology company",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|industry|firearms": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|industry|vaccines": {
+"v": "s",
+"q": "focuses on RNA therapeutics, primarily mRNA vaccines",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+},
+"Q17081612|industry|higher education": {
+"v": "n",
+"q": "",
+"model": "anthropic/claude-haiku-5.5",
+"downgraded": false
+}
+}

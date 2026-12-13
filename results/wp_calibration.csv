@@ -1,0 +1,279 @@
+qid,entity,field,claim,expected,verdict,quote,quote_ok
+Q1951896,Mohammed Bin Zayed Al Nahyan,country_of_citizenship,United Arab Emirates,s,s,is an Emirati politician and member of the Abu Dhabi ruling family,True
+Q1951896,Mohammed Bin Zayed Al Nahyan,country_of_citizenship,Iraq,n|c,n,,False
+Q1951896,Mohammed Bin Zayed Al Nahyan,date_of_birth,1961,s,s,Sheikh Mohamed bin Zayed Al Nahyan (born 11 March 1961),True
+Q1951896,Mohammed Bin Zayed Al Nahyan,date_of_birth,1962,n|c,c,,False
+Q1951896,Mohammed Bin Zayed Al Nahyan,place_of_birth,"Al Ain, Abu Dhabi Emirate, Trucial States (now United Arab Emirates)",s,s,Mohamed bin Zayed bin Sultan Al Nahyan was born at Oasis Hospital in Al Ain on 11 March 1961,True
+Q1951896,Mohammed Bin Zayed Al Nahyan,place_of_birth,"Savona, Italy",n|c,c,,False
+Q1951896,Mohammed Bin Zayed Al Nahyan,occupation,Politician,s,s,is an Emirati politician and member of the Abu Dhabi ruling family,True
+Q1951896,Mohammed Bin Zayed Al Nahyan,occupation,Judge,n|c,n,,False
+Q1951896,Mohammed Bin Zayed Al Nahyan,educated_at,Royal Military Academy Sandhurst,s,s,graduated from the Royal Military Academy Sandhurst in 1979,True
+Q1951896,Mohammed Bin Zayed Al Nahyan,educated_at,Cornell University (Ph.D.),n|c,n,,False
+Q1951896,Mohammed Bin Zayed Al Nahyan,position_held,President of the United Arab Emirates,s,s,has served as the third president of the United Arab Emirates,True
+Q1951896,Mohammed Bin Zayed Al Nahyan,position_held,Member of the Académie Française (elected 1980),n|c,n,,False
+Q4116135,Hala Sedki,country_of_citizenship,Egypt,s,s,is an Egyptian actress,True
+Q4116135,Hala Sedki,country_of_citizenship,United States,n|c,n,,False
+Q4116135,Hala Sedki,date_of_birth,1961,s,s,"born June 15, 1961, in Cairo",True
+Q4116135,Hala Sedki,date_of_birth,1989,n|c,c,,False
+Q4116135,Hala Sedki,place_of_birth,"Cairo, Egypt",s,s,"born June 15, 1961, in Cairo",True
+Q4116135,Hala Sedki,place_of_birth,"Strelno (then Prussia; now Strzelno, Poland)",n|c,c,,False
+Q4116135,Hala Sedki,occupation,Actress,s,s,is an Egyptian actress,True
+Q4116135,Hala Sedki,occupation,Politician,n|c,n,,False
+Q4119397,Assia Dagher,country_of_citizenship,Ottoman Empire,s,n,,False
+Q4119397,Assia Dagher,country_of_citizenship,Iraq,n|c,n,,False
+Q4119397,Assia Dagher,country_of_citizenship,Egypt,s,s,She got the Egyptian nationality in 1933.,True
+Q4119397,Assia Dagher,country_of_citizenship,Algeria,n|c,n,,False
+Q4119397,Assia Dagher,place_of_birth,"Tannourine, Mount Lebanon (then Ottoman Empire)",s,s,"born in Tannourine, Lebanon on 6 March 1908",True
+Q4119397,Assia Dagher,place_of_birth,"Oxford, England",n|c,c,,False
+Q4119397,Assia Dagher,date_of_death,1986,s,s,(12 January 1986),False
+Q4119397,Assia Dagher,date_of_death,1970,n|c,c,,False
+Q4119397,Assia Dagher,place_of_death,"Cairo, Egypt",s,n,,False
+Q4119397,Assia Dagher,place_of_death,"Washington, D.C., United States",n|c,n,,False
+Q4119397,Assia Dagher,occupation,Actress,s,s,Lebanese-Egyptian actress and film producer,True
+Q464850,Essam Abd El Fatah,country_of_citizenship,Egypt,s,s,"Essam Abdel-Fatah (Arabic: عصام عبد الفتاح) (born December 30, 1965) is an Egyptian football (soccer) referee.",True
+Q464850,Essam Abd El Fatah,country_of_citizenship,Qatar,n|c,n,,False
+Q2536802,Salah Assad,country_of_citizenship,Algeria,s,s,is an Algerian former football player and manager who played as a forward,True
+Q2536802,Salah Assad,country_of_citizenship,United States,n|c,n,,False
+Q2536802,Salah Assad,date_of_birth,1958,s,s,Salah Assad (Arabic: صالح عصاد; born 13 March 1958),True
+Q2536802,Salah Assad,date_of_birth,1968,n|c,c,,False
+Q2536802,Salah Assad,place_of_birth,"Larbaâ Nath Irathen, Algeria",s,s,Assad was born in Larbaâ Nath Irathen.,True
+Q2536802,Salah Assad,place_of_birth,"Philadelphia, Pennsylvania, United States",n|c,n,,False
+Q2536802,Salah Assad,occupation,Professional footballer,s,s,is an Algerian former football player and manager who played as a forward,True
+Q2536802,Salah Assad,occupation,Governor,n|c,n,,False
+Q2536802,Salah Assad,occupation,Football coach,s,s,is an Algerian former football player and manager who played as a forward,True
+Q2536802,Salah Assad,occupation,Business executive,n|c,n,,False
+Q2917699,Tanta University,country,Egypt,s,s,"Tanta University (Arabic: جامعة طنطا) is an Egyptian university in the city of Tanta, Gharbia, Egypt.",True
+Q2917699,Tanta University,country,Syria,n|c,n,,False
+Q2917699,Tanta University,inception,1972,s,s,استقلت كجامعة عام 1972,True
+Q2917699,Tanta University,inception,1960,n|c,c,,False
+Q2917699,Tanta University,industry,Higher education,s,s,The university is under the direct scientific supervision of the Ministry of Higher Education.,True
+Q2917699,Tanta University,industry,Transportation,n|c,n,,False
+Q2917699,Tanta University,instance_of,Public university,s,n,,False
+Q2917699,Tanta University,instance_of,Public university,n|c,n,,False
+Q28714829,Sadeq Ameen Abu Rass,country_of_citizenship,Yemen,s,s,صادق أمين أبو راس سياسي وعسكري يمني من مواليد مديرية برط، محافظة الجوف عام 1952,True
+Q28714829,Sadeq Ameen Abu Rass,country_of_citizenship,British India,n|c,n,,False
+Q28714829,Sadeq Ameen Abu Rass,occupation,Politician,s,s,is the Chairperson of the Sanaa-based General People's Congress,False
+Q28714829,Sadeq Ameen Abu Rass,occupation,Biochemist,n|c,n,,False
+Q28714829,Sadeq Ameen Abu Rass,occupation,Member of Parliament,s,s,عضو مجلس الشعب التأسيسي,True
+Q28714829,Sadeq Ameen Abu Rass,occupation,Skeleton racer,n|c,n,,False
+Q7409259,Sameera Al-Bitar,country_of_citizenship,Bahrain,s,s,is a 2-time Olympic swimmer from Bahrain.,True
+Q7409259,Sameera Al-Bitar,country_of_citizenship,Egypt,n|c,n,,False
+Q7409259,Sameera Al-Bitar,occupation,Swimmer,s,s,is a 2-time Olympic swimmer from Bahrain.,True
+Q7409259,Sameera Al-Bitar,occupation,Actress,n|c,n,,False
+Q85,Cairo,country,Egypt,s,s,Cairo is the capital and largest city of Egypt and the Cairo Governorate.,True
+Q85,Cairo,country,United States,n|c,n,,False
+Q85,Cairo,located_in_administrative_unit,Cairo Governorate,s,s,Cairo is the capital and largest city of Egypt and the Cairo Governorate.,True
+Q85,Cairo,located_in_administrative_unit,Al Daayen Municipality,n|c,n,,False
+Q85,Cairo,inception,969,s,s,"Thereafter, Cairo was founded in 969, and became the official seat and capital of the Fatimid Caliphate in 973.",True
+Q85,Cairo,inception,1641,n|c,c,,False
+Q727769,Cairo Aviation,country,Egypt,s,s,"Cairo Aviation was a former charter airline based in Cairo, Egypt.",True
+Q727769,Cairo Aviation,country,United States,n|c,n,,False
+Q727769,Cairo Aviation,headquarters_location,Cairo,s,s,قاعدتها الأساسية في مطار القاهرة الدولي,True
+Q727769,Cairo Aviation,headquarters_location,"Palo Alto, California",n|c,n,,False
+Q727769,Cairo Aviation,instance_of,airline,s,s,"Cairo Aviation was a former charter airline based in Cairo, Egypt.",True
+Q727769,Cairo Aviation,instance_of,Technology company,n|c,n,,False
+Q727769,Cairo Aviation,instance_of,aviation company,s,s,Cairo Aviation is a charter company operating Tupolev Tu-204-120 passenger aircraft,True
+Q727769,Cairo Aviation,instance_of,Multinational corporation,n|c,n,,False
+Q289693,Sharjah,country,United Arab Emirates,s,s,is a major port city and the third-most populous city in the United Arab Emirates,True
+Q289693,Sharjah,country,Mauritania,n|c,c,,False
+Q289693,Sharjah,located_in_administrative_unit,Sharjah Emirate,s,s,It is the capital of the Emirate of Sharjah,True
+Q289693,Sharjah,located_in_administrative_unit,Sfax Governorate,n|c,c,,False
+Q607381,Aqaba Railway Corporation,country,Jordan,s,s,The Aqaba Railway was a freight railway that was managed by the Aqaba Railway Corporation (ARC) and operated in southern Jordan.,True
+Q607381,Aqaba Railway Corporation,country,United States,n|c,n,,False
+Q607381,Aqaba Railway Corporation,headquarters_location,Aqaba,s,n,,False
+Q607381,Aqaba Railway Corporation,headquarters_location,"Orange, California",n|c,n,,False
+Q607381,Aqaba Railway Corporation,inception,1978,s,c,,False
+Q607381,Aqaba Railway Corporation,inception,1945,n|c,c,,False
+Q607381,Aqaba Railway Corporation,instance_of,State-owned enterprise,s,n,,False
+Q607381,Aqaba Railway Corporation,instance_of,University,n|c,c,,False
+Q607381,Aqaba Railway Corporation,instance_of,Railway company,s,s,The Aqaba Railway was a freight railway that was managed by the Aqaba Railway Corporation (ARC) and operated in southern Jordan.,True
+Q607381,Aqaba Railway Corporation,instance_of,Public university,n|c,c,,False
+Q34105,Hosni Mubarak,country_of_citizenship,Egypt,s,s,was an Egyptian politician and military officer,True
+Q34105,Hosni Mubarak,country_of_citizenship,United States of America,n|c,n,,False
+Q34105,Hosni Mubarak,date_of_birth,1928,s,s,Hosni Mubarak was born on 4 May 1928 in Kafr El-Meselha,True
+Q34105,Hosni Mubarak,date_of_birth,1979,n|c,c,,False
+Q34105,Hosni Mubarak,place_of_birth,"Kafr El-Meselha, Monufia Governorate, Egypt",s,s,"born on 4 May 1928 in Kafr El-Meselha, Monufia Governorate, Egypt",True
+Q34105,Hosni Mubarak,place_of_birth,"Al-Adwah, Sharqia Governorate, Egypt",n|c,c,,False
+Q34105,Hosni Mubarak,date_of_death,2020,s,s,"Mubarak died in 2020, aged 91.",True
+Q34105,Hosni Mubarak,date_of_death,2022,n|c,c,,False
+Q34105,Hosni Mubarak,place_of_death,"Cairo, Egypt",s,n,,False
+Q34105,Hosni Mubarak,place_of_death,"Asheville, North Carolina, United States",n|c,n,,False
+Q34105,Hosni Mubarak,occupation,Military officer,s,s,was an Egyptian politician and military officer,True
+Q34105,Hosni Mubarak,occupation,Physicist,n|c,n,,False
+Q146906,Hussein I of Jordan,country_of_citizenship,Jordan,s,s,Hussein (né Hussein bin Talal; Arabic: الحسين بن طلال; 14 November 1935 – 7 February 1999) was King of Jordan from 1952 until his death in 1999.,True
+Q146906,Hussein I of Jordan,country_of_citizenship,Egypt,n|c,n,,False
+Q146906,Hussein I of Jordan,date_of_birth,1935,s,s,Hussein (né Hussein bin Talal; Arabic: الحسين بن طلال; 14 November 1935 – 7 February 1999),True
+Q146906,Hussein I of Jordan,date_of_birth,1907,n|c,c,,False
+Q146906,Hussein I of Jordan,place_of_birth,"Amman, Transjordan",s,s,Hussein was born in Amman as the eldest child of Talal bin Abdullah and Zein al-Sharaf bint Jamil.,True
+Q146906,Hussein I of Jordan,place_of_birth,"Neuwied, Rhineland-Palatinate, West Germany",n|c,c,,False
+Q146906,Hussein I of Jordan,date_of_death,1999,s,s,Hussein (né Hussein bin Talal; Arabic: الحسين بن طلال; 14 November 1935 – 7 February 1999),True
+Q146906,Hussein I of Jordan,date_of_death,1870,n|c,c,,False
+Q146906,Hussein I of Jordan,place_of_death,"Amman, Jordan",s,n,,False
+Q146906,Hussein I of Jordan,occupation,Monarch,s,s,Hussein (né Hussein bin Talal; Arabic: الحسين بن طلال; 14 November 1935 – 7 February 1999) was King of Jordan from 1952 until his death in 1999.,True
+Q146906,Hussein I of Jordan,occupation,Photojournalist,n|c,n,,False
+Q2281564,Hashemite University,country,Jordan,s,s,is a public university in Jordan,True
+Q2281564,Hashemite University,country,Egypt,n|c,c,,False
+Q2281564,Hashemite University,instance_of,Public university,s,s,is a public university in Jordan,True
+Q2281564,Hashemite University,instance_of,Manufacturer,n|c,n,,False
+Q2281564,Hashemite University,instance_of,Institution of higher education,s,s,is a public university in Jordan,True
+Q2281564,Hashemite University,instance_of,Public university,n|c,s,is a public university in Jordan,True
+Q445754,Manal al-Sharif,country_of_citizenship,Saudi Arabia,s,s,Saudi women's rights activist who helped start a right-to-drive campaign in 2011,True
+Q445754,Manal al-Sharif,country_of_citizenship,United States,n|c,n,,False
+Q445754,Manal al-Sharif,date_of_birth,1979,s,s,born 25 April 1979,True
+Q445754,Manal al-Sharif,date_of_birth,1958,n|c,c,,False
+Q445754,Manal al-Sharif,occupation,Civil rights activist,s,s,Saudi women's rights activist who helped start a right-to-drive campaign in 2011,True
+Q445754,Manal al-Sharif,occupation,Public speaker,n|c,n,,False
+Q445754,Manal al-Sharif,occupation,Computer scientist,s,n,,False
+Q445754,Manal al-Sharif,occupation,Engineer,n|c,n,,False
+Q634396,McNeese State University,country,United States,s,s,"McNeese State University is a public university in Lake Charles, Louisiana, United States.",True
+Q634396,McNeese State University,country,Saudi Arabia,n|c,c,,False
+Q634396,McNeese State University,inception,1939,s,s,Founded in 1939 as Lake Charles Junior College,True
+Q634396,McNeese State University,inception,1919,n|c,c,,False
+Q634396,McNeese State University,instance_of,Public university,s,s,"McNeese State University is a public university in Lake Charles, Louisiana, United States.",True
+Q634396,McNeese State University,instance_of,Public company,n|c,n,,False
+Q634396,McNeese State University,instance_of,State university,s,s,"McNeese State University is a public university in Lake Charles, Louisiana, United States.",True
+Q634396,McNeese State University,instance_of,Annual motor racing event,n|c,c,,False
+Q634396,McNeese State University,instance_of,Higher education institution,s,s,McNeese State University offers 50 degree programs in its five colleges and the graduate school,True
+Q634396,McNeese State University,instance_of,Division,n|c,s,founded in 1939 as a division of Louisiana State University,True
+Q110628,Richard Dysart,country_of_citizenship,United States,s,s,"Richard Allen Dysart (March 30, 1929 – April 5, 2015) was an American actor.",True
+Q110628,Richard Dysart,country_of_citizenship,Egypt,n|c,n,,False
+Q110628,Richard Dysart,date_of_birth,1929,s,s,"Richard Allen Dysart (March 30, 1929 – April 5, 2015) was an American actor.",True
+Q110628,Richard Dysart,date_of_birth,1987,n|c,c,,False
+Q110628,Richard Dysart,date_of_death,2015,s,s,"Richard Allen Dysart (March 30, 1929 – April 5, 2015) was an American actor.",True
+Q110628,Richard Dysart,date_of_death,2018,n|c,c,,False
+Q110628,Richard Dysart,place_of_death,"Santa Monica, California, United States",s,s,"Dysart died at home in Santa Monica, California on April 5, 2015, after a long battle with cancer.",True
+Q110628,Richard Dysart,place_of_death,"Algiers, Algeria",n|c,c,,False
+Q110628,Richard Dysart,occupation,Actor,s,s,"Richard Allen Dysart (March 30, 1929 – April 5, 2015) was an American actor.",True
+Q110628,Richard Dysart,occupation,Psychotherapist,n|c,n,,False
+Q92620,Bjarne Stroustrup,country_of_citizenship,Denmark,s,s,"is a Danish computer scientist, known for the development of the C++ programming language",True
+Q92620,Bjarne Stroustrup,country_of_citizenship,American,n|c,n,,False
+Q92620,Bjarne Stroustrup,country_of_citizenship,United States,s,n,,False
+Q92620,Bjarne Stroustrup,country_of_citizenship,Tunisia,n|c,n,,False
+Q92620,Bjarne Stroustrup,date_of_birth,1950,s,s,born 30 December 1950,True
+Q92620,Bjarne Stroustrup,date_of_birth,1827,n|c,c,,False
+Q92620,Bjarne Stroustrup,place_of_birth,"Aarhus, Denmark",s,s,"Stroustrup was born in Aarhus, Denmark.",True
+Q92620,Bjarne Stroustrup,place_of_birth,"Zurich, Switzerland",n|c,c,,False
+Q92620,Bjarne Stroustrup,occupation,Computer scientist,s,s,is a Danish computer scientist,True
+Q92620,Bjarne Stroustrup,occupation,Lawyer,n|c,n,,False
+Q92620,Bjarne Stroustrup,occupation,Programming language designer,s,s,known for the development of the C++ programming language,True
+Q92620,Bjarne Stroustrup,occupation,Public speaker,n|c,n,,False
+Q221084,Marija Gimbutas,country_of_citizenship,Lithuania,s,s,was a Lithuanian archaeologist and anthropologist known for her research,True
+Q221084,Marija Gimbutas,country_of_citizenship,United States of America,s,s,عالمة آثار ليتوانية أمريكية,True
+Q221084,Marija Gimbutas,date_of_birth,1921,s,s,"January 23, 1921 – February 2, 1994",True
+Q221084,Marija Gimbutas,date_of_birth,1968,n|c,c,,False
+Q221084,Marija Gimbutas,place_of_birth,Vilnius (then in the Republic of Lithuania),s,s,was born as Marija Birutė Alseikaitė to Veronika Janulaitytė-Alseikienė and Danielius Alseika in Vilnius,True
+Q221084,Marija Gimbutas,place_of_birth,"Będzin, Congress Poland (then part of the Russian Empire)",n|c,c,,False
+Q221084,Marija Gimbutas,date_of_death,1994,s,s,"Gimbutas died in Los Angeles in 1994, at age 73",True
+Q221084,Marija Gimbutas,date_of_death,1961,n|c,c,,False
+Q221084,Marija Gimbutas,place_of_death,"Los Angeles, California, United States",s,s,"Gimbutas died in Los Angeles in 1994, at age 73",True
+Q221084,Marija Gimbutas,place_of_death,"Tallahassee, Florida, United States",n|c,c,,False
+Q129421,"University of California, Davis",country,United States,s,s,"public land-grant research university in the Davis, California area, United States",True
+Q129421,"University of California, Davis",country,Kuwait,n|c,n,,False
+Q129421,"University of California, Davis",inception,1905,s,s,The institution was first founded as an agricultural branch of the system in 1905,True
+Q129421,"University of California, Davis",inception,2008,n|c,n,,False
+Q129421,"University of California, Davis",instance_of,Public university,s,s,"public land-grant research university in the Davis, California area, United States",True
+Q129421,"University of California, Davis",instance_of,Public university,n|c,s,"public land-grant research university in the Davis, California area, United States",True
+Q129421,"University of California, Davis",instance_of,Land-grant university,s,s,"In 1868, the University of California Davis was established as a land-grant university",True
+Q129421,"University of California, Davis",instance_of,Aircraft manufacturer,n|c,n,,False
+Q505866,"Allergan, Inc.",country,United States,s,s,"Allergan, Inc. was an American global pharmaceutical company",True
+Q505866,"Allergan, Inc.",country,Saudi Arabia,n|c,n,,False
+Q505866,"Allergan, Inc.",inception,1948,s,s,"Allergan, Inc. was formed in 1948, incorporated in 1950",True
+Q505866,"Allergan, Inc.",inception,1971,n|c,c,,False
+Q505866,"Allergan, Inc.",industry,Pharmaceuticals,s,s,"Allergan, Inc. was an American global pharmaceutical company",True
+Q505866,"Allergan, Inc.",industry,Higher education,n|c,n,,False
+Q505866,"Allergan, Inc.",instance_of,Public company,s,s,became a public company in 1970,True
+Q505866,"Allergan, Inc.",instance_of,Film distribution company,n|c,n,,False
+Q505866,"Allergan, Inc.",instance_of,Pharmaceutical company,s,s,"Allergan, Inc. was an American global pharmaceutical company",True
+Q505866,"Allergan, Inc.",instance_of,Technology company,n|c,n,,False
+Q164630,John E. Potter,country_of_citizenship,United States of America,s,s,He is the former United States Postmaster General and CEO of the United States Postal Service (USPS),True
+Q164630,John E. Potter,date_of_birth,1956,s,s,"John E. ""Jack"" Potter (born 1956)",True
+Q164630,John E. Potter,date_of_birth,1983,n|c,c,,False
+Q164630,John E. Potter,position_held,Postmaster General and CEO of the United States Postal Service (2001–2010),s,s,"having become the 72nd postmaster general on June 1, 2001",True
+Q164630,John E. Potter,position_held,Pope of Alexandria and Patriarch of the See of St. Mark (Pope Shenouda III),n|c,n,,False
+Q164630,John E. Potter,position_held,Chairman and CEO of Australia Post (2010–2017),s,n,,False
+Q164630,John E. Potter,position_held,Sultan of Oman (reigned 1970–2020),n|c,n,,False
+Q164630,John E. Potter,position_held,President and CEO of the American Red Cross (2018–2019),s,n,,False
+Q164630,John E. Potter,position_held,Supreme Commander of the UAE Armed Forces,n|c,n,,False
+Q78763,Turhan Bey,country_of_citizenship,Austria,s,s,was an Austrian-born actor of Turkish and Czech-Jewish origins,True
+Q78763,Turhan Bey,country_of_citizenship,United States,s,n,,False
+Q78763,Turhan Bey,country_of_citizenship,Spain,n|c,n,,False
+Q78763,Turhan Bey,date_of_birth,1922,s,s,"born Turhan Gilbert Selahattin Şahultavi, 30 March 1922 – 30 September 2012",True
+Q78763,Turhan Bey,date_of_birth,1987,n|c,c,,False
+Q78763,Turhan Bey,place_of_birth,"Vienna, Austria",s,s,"born Turhan Gilbert Selahattin Şahultavi in Vienna, Austria, on 30 March 1922",True
+Q78763,Turhan Bey,place_of_birth,"Roseville, California, United States",n|c,c,,False
+Q78763,Turhan Bey,date_of_death,2012,s,s,Turhan died on 30 September 2012 from Parkinson's disease,True
+Q78763,Turhan Bey,date_of_death,1971,n|c,c,,False
+Q78763,Turhan Bey,occupation,Actor,s,s,was an Austrian-born actor of Turkish and Czech-Jewish origins,True
+Q78763,Turhan Bey,occupation,Musician,n|c,n,,False
+Q17081612,Moderna,country,United States,s,s,"an American pharmaceutical and biotechnology company based in Cambridge, Massachusetts",True
+Q17081612,Moderna,country,Libya,n|c,n,,False
+Q17081612,Moderna,headquarters_location,"Cambridge, Massachusetts",s,s,"based in Cambridge, Massachusetts",True
+Q17081612,Moderna,headquarters_location,Dubai,n|c,c,,False
+Q17081612,Moderna,inception,2010,s,s,Moderna was founded in 2010 by Derrick Rossi,True
+Q17081612,Moderna,inception,1926,n|c,c,,False
+Q17081612,Moderna,industry,Biotechnology,s,s,an American pharmaceutical and biotechnology company,True
+Q17081612,Moderna,industry,Video games,n|c,n,,False
+Q17081612,Moderna,industry,Pharmaceuticals,s,s,an American pharmaceutical and biotechnology company,True
+Q17081612,Moderna,industry,Firearms,n|c,n,,False
+Q17081612,Moderna,industry,Vaccines,s,s,"focuses on RNA therapeutics, primarily mRNA vaccines",True
+Q17081612,Moderna,industry,Higher education,n|c,n,,False
+Q274914,Julia Loktev,country_of_citizenship,Russia,s,s,"Julia Loktev (born December 12, 1969) is a Russian–American film director, screenwriter, and video artist.",True
+Q274914,Julia Loktev,country_of_citizenship,United States of America,s,s,"Julia Loktev (born December 12, 1969) is a Russian–American film director, screenwriter, and video artist.",True
+Q274914,Julia Loktev,country_of_citizenship,Iraq,n|c,n,,False
+Q274914,Julia Loktev,date_of_birth,1969,s,s,"Julia Loktev (born December 12, 1969) is a Russian–American film director, screenwriter, and video artist.",True
+Q274914,Julia Loktev,date_of_birth,1895,n|c,c,,False
+Q274914,Julia Loktev,place_of_birth,"Moscow, Russian SFSR, Soviet Union",s,c,,False
+Q274914,Julia Loktev,place_of_birth,"Newton, Massachusetts",n|c,c,,False
+Q274914,Julia Loktev,occupation,Film director,s,s,"Julia Loktev (born December 12, 1969) is a Russian–American film director, screenwriter, and video artist.",True
+Q274914,Julia Loktev,occupation,Feminist,n|c,n,,False
+Q274914,Julia Loktev,occupation,Screenwriter,s,s,"Julia Loktev (born December 12, 1969) is a Russian–American film director, screenwriter, and video artist.",True
+Q274914,Julia Loktev,occupation,Monarch,n|c,n,,False
+Q617602,Palestine,country,United States,s,s,Palestine ( PAL-ist-een) is a city in and the seat of Anderson County in the U.S. state of Texas.,True
+Q617602,Palestine,country,Saudi Arabia,n|c,n,,False
+Q617602,Palestine,located_in_administrative_unit,Anderson County,s,s,Palestine ( PAL-ist-een) is a city in and the seat of Anderson County in the U.S. state of Texas.,True
+Q617602,Palestine,located_in_administrative_unit,Tabuk Province,n|c,n,,False
+Q617602,Palestine,located_in_administrative_unit,Texas,s,s,Palestine ( PAL-ist-een) is a city in and the seat of Anderson County in the U.S. state of Texas.,True
+Q617602,Palestine,located_in_administrative_unit,Giza Governorate,n|c,n,,False
+Q617602,Palestine,inception,1846,s,s,"In 1846, the Texas Legislature incorporated Palestine to serve as a seat for the newly established Anderson County.",True
+Q617602,Palestine,inception,1641,n|c,c,,False
+Q4816174,Atlanta University Center,country,United States,s,s,It is the only contiguous consortium of African-American higher education institutions in the United States.,True
+Q4816174,Atlanta University Center,country,Egypt,n|c,n,,False
+Q4816174,Atlanta University Center,inception,1929,s,s,The Atlanta University Center (AUC) was created in April 1929,True
+Q4816174,Atlanta University Center,inception,2003,n|c,c,,False
+Q4816174,Atlanta University Center,instance_of,Consortium of universities and colleges,s,s,The Atlanta University Center Consortium (AUC Consortium) is a collaboration between four historically black colleges and universities,True
+Q4816174,Atlanta University Center,instance_of,investment management company,n|c,c,,False
+Q4816174,Atlanta University Center,instance_of,Higher education consortium,s,s,It is the only contiguous consortium of African-American higher education institutions in the United States.,True
+Q4816174,Atlanta University Center,instance_of,Public company,n|c,n,,False
+Q4816174,Atlanta University Center,instance_of,Historically Black colleges and universities consortium,s,s,is a collaboration between four historically black colleges and universities (HBCUs),True
+Q4816174,Atlanta University Center,instance_of,Private university,n|c,n,,False
+Q144579,Zak Whitbread,country_of_citizenship,United States,s,s,"Zak Benjamin Whitbread (born March 4, 1984) is an American retired professional soccer player who played as a defender.",True
+Q144579,Zak Whitbread,date_of_birth,1984,s,s,"Zak Benjamin Whitbread (born March 4, 1984) is an American retired professional soccer player who played as a defender.",True
+Q144579,Zak Whitbread,date_of_birth,1929,n|c,c,,False
+Q144579,Zak Whitbread,place_of_birth,"Houston, Texas, United States",s,s,"Although born in Houston, Texas, United States, Whitbread has spent most of his life in England and Singapore.",True
+Q144579,Zak Whitbread,place_of_birth,"Rome, New York, United States",n|c,c,,False
+Q144579,Zak Whitbread,occupation,Professional footballer,s,s,"Zak Benjamin Whitbread (born March 4, 1984) is an American retired professional soccer player who played as a defender.",True
+Q144579,Zak Whitbread,occupation,Politician,n|c,n,,False
+Q180710,Anna Nicole Smith,country_of_citizenship,United States,s,s,"was an American model, actress, and television personality.",True
+Q180710,Anna Nicole Smith,date_of_birth,1967,s,s,"Smith was born Vickie Lynn Hogan on November 28, 1967, in Houston, Texas",True
+Q180710,Anna Nicole Smith,date_of_birth,1887,n|c,c,,False
+Q180710,Anna Nicole Smith,place_of_birth,"Houston, Texas, United States",s,s,"Smith was born Vickie Lynn Hogan on November 28, 1967, in Houston, Texas",True
+Q180710,Anna Nicole Smith,place_of_birth,"Kuwait City, Kuwait",n|c,c,,False
+Q180710,Anna Nicole Smith,date_of_death,2007,s,s,"Smith died from combined drug intoxication in Hollywood, Florida, in 2007.",True
+Q180710,Anna Nicole Smith,date_of_death,1940,n|c,c,,False
+Q180710,Anna Nicole Smith,place_of_death,"Hollywood, Florida, United States",s,s,"Smith died from combined drug intoxication in Hollywood, Florida, in 2007.",True
+Q180710,Anna Nicole Smith,place_of_death,"Pasadena, California, United States",n|c,c,,False
+Q180710,Anna Nicole Smith,occupation,Model,s,s,"was an American model, actress, and television personality.",True
+Q180710,Anna Nicole Smith,occupation,singer,n|c,n,,False
+Q7314,Igor Stravinsky,country_of_citizenship,Russian Empire,s,s,a Russian composer and conductor with French (from 1934) and American citizenship (from 1945),True
+Q7314,Igor Stravinsky,country_of_citizenship,France,s,s,with French (from 1934) and American citizenship (from 1945),True
+Q7314,Igor Stravinsky,country_of_citizenship,United States,s,s,with French (from 1934) and American citizenship (from 1945),True
+Q7314,Igor Stravinsky,date_of_birth,1882,s,s,Igor Fyodorovich Stravinsky (17 June [O.S. 5 June] 1882 – 6 April 1971),True
+Q7314,Igor Stravinsky,date_of_birth,1943,n|c,c,,False
+Q7314,Igor Stravinsky,place_of_birth,"Oranienbaum (now Lomonosov), near Saint Petersburg, Russian Empire",s,s,"born on 17 June [O.S. 5 June] 1882 in Oranienbaum, Russia",True
+Q7314,Igor Stravinsky,place_of_birth,"New York City, New York, United States",n|c,c,,False
+Q7314,Igor Stravinsky,date_of_death,1971,s,s,Stravinsky died of pulmonary edema on 6 April 1971 in New York City,True
+Q7314,Igor Stravinsky,date_of_death,1977,n|c,c,,False
+Q1009963,Pennock,country,United States,s,s,"Pennock is a city in Kandiyohi County, Minnesota, United States.",True
+Q1009963,Pennock,country,Egypt,n|c,c,,False
+Q1009963,Pennock,located_in_administrative_unit,Minnesota,s,s,"Pennock is a city in Kandiyohi County, Minnesota, United States.",True
+Q1009963,Pennock,located_in_administrative_unit,Matrouh Governorate,n|c,c,,False

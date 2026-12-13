@@ -13,3 +13,4 @@ report/**/*.bbl
 report/**/*.blg
 logs_*.txt
 .venv/
+results/items_v2.csv

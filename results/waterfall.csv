@@ -1,0 +1,61 @@
+lang,region,baseline,bucket,pairs,share_of_pairs,share_of_wrong
+en,arab,correct,already correct,1656,0.657,
+en,arab,incorrect,hierarchy,9,0.004,0.01
+en,arab,incorrect,wikipedia,54,0.021,0.062
+en,arab,abstain,description,44,0.017,0.051
+en,arab,incorrect,description,84,0.033,0.097
+en,arab,abstain,description (leaked field),163,0.065,0.188
+en,arab,incorrect,description (leaked field),54,0.021,0.062
+en,arab,abstain,more reasoning,9,0.004,0.01
+en,arab,incorrect,more reasoning,31,0.012,0.036
+en,arab,abstain,stronger or other model,161,0.064,0.186
+en,arab,incorrect,stronger or other model,173,0.069,0.2
+en,arab,abstain,none,60,0.024,0.069
+en,arab,incorrect,none,24,0.01,0.028
+en,arab,incorrect+abstain,total,866,0.343,1.0
+en,control,correct,already correct,2057,0.695,
+en,control,incorrect,hierarchy,10,0.003,0.011
+en,control,incorrect,wikipedia,61,0.021,0.068
+en,control,abstain,description,54,0.018,0.06
+en,control,incorrect,description,154,0.052,0.171
+en,control,abstain,description (leaked field),134,0.045,0.149
+en,control,incorrect,description (leaked field),89,0.03,0.099
+en,control,abstain,more reasoning,4,0.001,0.004
+en,control,incorrect,more reasoning,58,0.02,0.064
+en,control,abstain,stronger or other model,62,0.021,0.069
+en,control,incorrect,stronger or other model,195,0.066,0.216
+en,control,abstain,none,35,0.012,0.039
+en,control,incorrect,none,45,0.015,0.05
+en,control,incorrect+abstain,total,901,0.305,1.0
+ar,arab,correct,already correct,1049,0.416,
+ar,arab,incorrect,hierarchy,6,0.002,0.004
+ar,arab,incorrect,wikipedia,42,0.017,0.029
+ar,arab,abstain,english name,364,0.144,0.247
+ar,arab,incorrect,english name,212,0.084,0.144
+ar,arab,abstain,description,72,0.029,0.049
+ar,arab,incorrect,description,40,0.016,0.027
+ar,arab,abstain,description (leaked field),162,0.064,0.11
+ar,arab,incorrect,description (leaked field),34,0.013,0.023
+ar,arab,abstain,more reasoning,9,0.004,0.006
+ar,arab,incorrect,more reasoning,24,0.01,0.016
+ar,arab,abstain,stronger or other model,301,0.119,0.204
+ar,arab,incorrect,stronger or other model,93,0.037,0.063
+ar,arab,abstain,none,98,0.039,0.067
+ar,arab,incorrect,none,16,0.006,0.011
+ar,arab,incorrect+abstain,total,1473,0.584,1.0
+ar,control,correct,already correct,1048,0.354,
+ar,control,incorrect,hierarchy,7,0.002,0.004
+ar,control,incorrect,wikipedia,33,0.011,0.017
+ar,control,abstain,english name,505,0.171,0.264
+ar,control,incorrect,english name,400,0.135,0.209
+ar,control,abstain,description,124,0.042,0.065
+ar,control,incorrect,description,84,0.028,0.044
+ar,control,abstain,description (leaked field),117,0.04,0.061
+ar,control,incorrect,description (leaked field),76,0.026,0.04
+ar,control,abstain,more reasoning,28,0.009,0.015
+ar,control,incorrect,more reasoning,89,0.03,0.047
+ar,control,abstain,stronger or other model,164,0.055,0.086
+ar,control,incorrect,stronger or other model,111,0.038,0.058
+ar,control,abstain,none,120,0.041,0.063
+ar,control,incorrect,none,52,0.018,0.027
+ar,control,incorrect+abstain,total,1910,0.646,1.0

@@ -1,0 +1,65 @@
+qid,entity,region,lang,field,answer,wikidata_values,reason,evidence,human,note
+Q127998,Mahmoud Abbas,arab,ar,educated_at,جامعة القاهرة,Damascus University | Peoples' Friendship University of Russia,wikipedia,ثم التحق بجامعة القاهرة لدراسة القانون,y,
+Q73002,Extreme Championship Wrestling,control,en,instance_of,Professional wrestling promotion,business | media franchise,wikipedia,"was an American professional wrestling promotion that was based in Philadelphia, Pennsylvania",y,
+Q852223,Carthage University,arab,en,industry,Higher education,health care,wikipedia,يخضع لإشراف وزارة التعليم العالي والبحث العلمي والتكنولوجيا,y,
+Q249903,Bernard G. Weiss,control,ar,occupation,مؤلف أكاديمي,linguist,wikipedia,was a professor of languages and literature at the University of Utah. He published extensively,y,
+Q1113804,Comcast,control,en,industry,Cable television,telecommunications industry,wikipedia,the second-largest cable TV company by subscribers,y,
+Q17640214,Télédiffusion d'Algérie,arab,en,instance_of,Broadcasting infrastructure operator,business,wikipedia,المسؤولة عن تسيير أجهزة الإرسال الجزائرية,y,
+Q17640214,Télédiffusion d'Algérie,arab,ar,industry,البث الإذاعي,mass media,wikipedia,undertaking for the broadcasting of radio and television services in Algeria,y,
+Q1805085,Chapman University,control,ar,industry,بحث أكاديمي,higher education,wikipedia,هي جامعة بحثية خاصة في أورانج، كاليفورنيا,y,
+Q3302853,Maxwell Technologies,control,en,industry,Capacitors,electronics,wikipedia,Maxwell High Voltage Capacitor product line,y,
+Q2821444,Abdullah al-Qasemi,arab,en,educated_at,Cairo religious institutions (informal studies),Al-Azhar University,wikipedia,Al-Qasemi studied at the Al-Azhar University in Cairo in 1927,u,names no school (Al-Azhar is meant)
+Q127998,Mahmoud Abbas,arab,ar,occupation,دبلوماسي,politician | jurist,wikipedia,He has performed diplomatic duties,u,'performed diplomatic duties'; not his occupation
+Q432637,George Washington University,control,ar,industry,البحث العلمي,higher education,wikipedia,جامعة بحثية خاصة ذات ميثاق اتحادي,y,
+Q1258651,Dresser Industries,control,en,headquarters_location,"Dallas, Texas",Addison,wikipedia,"headquartered in Dallas, Texas, United States",y,
+Q794450,Azzedine Brahmi,arab,en,occupation,Long-distance runner,athletics competitor | middle-distance runner,wikipedia,is an Algerian long-distance runner who competed mostly over 3000 metres steeplechase,y,
+Q3284951,Mamdouh Damaty,arab,ar,occupation,دبلوماسي,Egyptologist | anthropologist | archaeologist,wikipedia,became Cultural Counselor and Head of the Educational Mission at the Embassy of Egypt in Berlin,u,cultural counsellor at an embassy; diplomat is loose
+Q210362,Joseph Nye,control,ar,position_held,أستاذ العلوم السياسية والعلاقات الدولية (جامعة هارفارد),Assistant Secretary of Defense for International Security Affairs,wikipedia,"University Distinguished Service Professor, emeritus.",y,
+Q234266,Abigail Fillmore,control,en,occupation,Teacher,politician,wikipedia,Powers began a career as a schoolteacher at the age of 16,y,
+Q311798,Gaafar Nimeiry,arab,en,position_held,Prime Minister of Sudan,chairperson of the Organisation of African Unity | President of Sudan,wikipedia,He appointed himself prime minister in October 1969,y,
+Q458467,Sudan University of Science and Technology,arab,ar,inception,1902,,wikipedia,يرجع تأسيس الجامعة عبر مدرسة الخرطوم الفنية ومدرسة التجارة 1902,y,
+Q1048851,Yeshiva University,control,ar,industry,دراسات دينية,higher education,wikipedia,Undergraduate programs include,u,"true of the university, but the quote does not show it"
+Q319515,Converse,control,en,industry,Fashion,shoe,wikipedia,The growth of Converse as a casual fashion accessory,y,
+Q214955,Ali Hassan al-Majid,arab,en,position_held,Head of the Iraqi Intelligence Service (roles within Ba'ath Party security apparatus),Minister of Interior of Iraq | Minister of Defense,wikipedia,"head of the Iraqi Intelligence Service, Iraqi secret police known as the Mukhabarat",y,
+Q973454,Libyan Investment Authority,arab,ar,industry,إدارة الأصول,sovereign wealth fund,wikipedia,The LIA oversees and manages investments in various areas,y,
+Q21463167,HashiCorp,control,ar,industry,برمجيات,IT infrastructure,wikipedia,هي شركة برمجيات أمريكية متخصصة في توفير أدوات ومنتجات,y,
+Q80070,Akiak,control,en,population,309,,wikipedia,"there were 309 people, 69 households, and 54 families residing in the city",y,
+Q17640214,Télédiffusion d'Algérie,arab,en,industry,Telecommunications,mass media,wikipedia,"TDA also offers internet, technical and satellite services.",y,
+Q293679,Alwaleed Bin Talal Bin Abdulaziz Al Saud,arab,ar,place_of_birth,الرياض، المملكة العربية السعودية,Jeddah,wikipedia,في الرياض، لأم لبنانية وأب سعودي,u,"Arabic Wikipedia says Riyadh, English Wikipedia and Wikidata say Jeddah"
+Q327247,ASICS,control,ar,instance_of,ماركة تجارية,multinational corporation | public company,wikipedia,The ASICS brand is included in World Aquatics' database of swimwear approved for competition.,y,
+Q1353248,New Mexico State University,control,en,instance_of,Research university,public university | land-grant university | public educational institution of the United States | open-access publisher,wikipedia,"public, land-grant, research university in University Park, New Mexico",y,
+Q19604446,Manaseer Group,arab,en,industry,Automotive,petroleum industry,wikipedia,The Company handles car parts and accessories.,y,
+Q3284951,Mamdouh Damaty,arab,ar,occupation,وزير آثار سابق,Egyptologist | anthropologist | archaeologist,wikipedia,وزير الآثار المصري السابق,y,
+Q65358,Gallup,control,ar,instance_of,مؤسسة أبحاث,business,wikipedia,Gallup repositioned itself as a research and management consulting company,y,
+Q1391731,FM Global,control,en,industry,Property insurance,insurance company,wikipedia,Highly Protected Risk (HPR) property insurance market sector,y,
+Q214955,Ali Hassan al-Majid,arab,en,position_held,Commander of security operations against Kurdish and Shia populations,Minister of Interior of Iraq | Minister of Defense,wikipedia,"the Iraqi government's campaigns against internal opposition forces, namely the Kurdish rebels of the north, and the Shia rebels of the south",y,
+Q57265,Omar al-Bashir,arab,ar,occupation,عسكري,politician,wikipedia,Sudanese former military officer,y,
+Q14043,Bernard Madoff,control,ar,occupation,مستثمر,stockbroker | financier | economist | banker | broker,wikipedia,"was an American financier, stock broker, and con artist",y,
+Q27326,Caroline Sunshine,control,en,occupation,Dancer,singer | television actor | film actor | actor,wikipedia,"dancing competitively with the South Coast Performing Arts studio in Tustin, California",y,
+Q4631,Mohamed Morsi,arab,en,position_held,Member of the People's Assembly (2000–2005),President of Egypt | Secretary General of the Non-Aligned Movement,wikipedia,He served as a Member of Parliament from 2000 to 2005,y,
+Q623893,Arab American University,arab,ar,instance_of,مؤسسة تعليمية,private university | law school,wikipedia,هي أول جامعة خاصة في فلسطين,y,
+Q869106,EA Sports,control,ar,instance_of,قسم/استوديو داخل شركة إلكترونيك آرتس,business,wikipedia,أحد أقسام شركة إلكترونيك آرتس,y,
+Q327247,ASICS,control,en,industry,Apparel,textile industry,wikipedia,"It manufactures athletic and lifestyle footwear, apparel and sports equipment",y,
+Q5436178,Farouk Shousha,arab,en,educated_at,Cairo University,Ain Shams University,wikipedia,تخرج في كلية دار العلوم جامعة القاهرة 1956م,y,
+Q7568730,Qena University,arab,ar,industry,البحث العلمي,education,wikipedia,مؤسسة بحثية موجهة لخدمة الطلاب,u,'research' as the industry of a university is loose
+Q432637,George Washington University,control,ar,instance_of,مؤسسة تعليمية,private university | research university | private not-for-profit educational institution | open-access publisher | undesirable foreign organization in Russia,wikipedia,جامعة بحثية خاصة ذات ميثاق اتحادي,y,
+Q544847,Qualcomm,control,en,founded_by,Andrew Cohen,Irwin M. Jacobs | Andrew Viterbi,wikipedia,"Other co-founders included Andrew Viterbi, Franklin Antonio, Adelia Coffman, Andrew Cohen, Klein Gilhousen, and Harvey White",y,
+Q110067,Mohamed Atta,arab,en,occupation,Pilot,engineer | building engineer,wikipedia,served as the hijacker-pilot of American Airlines Flight 11,u,hijacker-pilot; pilot was not his occupation
+Q61071558,M.H. Alshaya Co.,arab,ar,industry,توزيع,retail,wikipedia,Master Distributor,u,franchise retailer; 'distribution' is loose
+Q97334,Samuel Hirsch,control,ar,position_held,كاتب لصحف ومجلات,Chief Rabbi,wikipedia,He contributed to the early volumes of The Jewish Times (1869–1878).,u,wrote for a newspaper; not a position held
+Q344341,Activision Blizzard,control,en,instance_of,Video game developer and publisher,holding company | business,wikipedia,the company owns and operates additional subsidiary studios,y,
+Q605675,Mustafa Cerić,arab,en,position_held,President of the Islamic Community of Bosnia and Herzegovina,Grand Mufti,wikipedia,Cerić became head of the Islamic Community of Bosnia and Herzegovina in April 1993.,y,
+Q368711,Badr Hari,arab,ar,occupation,رياضي محترف,kickboxer | Thai boxer,wikipedia,is a Dutch-Moroccan former professional kickboxer and Muay Thai fighter,y,
+Q152433,Xerox,control,ar,industry,الطباعة وإدارة الوثائق,computer industry,wikipedia,Xerox focused on its document technology and document outsourcing business,y,
+Q1728622,"University of California, Merced",control,en,instance_of,Campus of the University of California,university | public educational institution of the United States | doctoral university: higher research activity | census-designated place in the United States,wikipedia,the tenth and newest campus of the University of California (UC) system,y,
+Q16856149,Eugénie Le Brun,arab,en,place_of_birth,France,Paris,wikipedia,Le Brun was born in France and raised in an upper-middle-class family.,n,country alone for a birthplace (Paris); too coarse
+Q334989,Tahar Ben Jelloun,arab,ar,occupation,أكاديمي,writer | poet | psychotherapist | novelist | painter | short story writer,wikipedia,After he was a professor of philosophy in Morocco,u,taught philosophy early on; 'academic' is loose
+Q45811,Martin J. Sherwin,control,ar,occupation,عسكري,historian | writer | university teacher,wikipedia,"briefly worked for the United States Navy, serving as an intelligence officer in Hawaii and Japan",u,brief navy service; not his occupation
+Q6825262,Metropolitan State University,control,en,instance_of,College,public university | public educational institution of the United States,wikipedia,"When Metropolitan State began, it was a college for working adults.",y,
+Q2033385,Saadeddine Othmani,arab,en,position_held,Secretary-General of the Justice and Development Party (PJD) (2017–2021),Member of the House of Representatives of Morocco | Member of the House of Representatives of Morocco | Prime Minister of Morocco | Representative of the Parliamentary Assembly of the Council of Europe | Minister of Foreign Affairs,wikipedia,became leader of the party once again in 2017,y,
+Q1970952,Benslimane,arab,ar,located_in_administrative_unit,الدار البيضاء-سطات,Ben Slimane Province,wikipedia,تنتمي إلى جهة الدار البيضاء - سطات,y,
+Q319515,Converse,control,ar,industry,المستلزمات الرياضية,shoe,wikipedia,diversified to include manufacturing sporting goods and industrial products,y,
+Q197716,Robert C. Baker,control,en,occupation,Food scientist,university teacher | inventor,wikipedia,"Robert Carl Baker (December 29, 1921 – March 13, 2006) was an American food scientist, professor, and inventor.",y,
+Q2917699,Tanta University,arab,en,instance_of,Educational institution,university,wikipedia,Tanta University (Arabic: جامعة طنطا) is an Egyptian university,y,
+Q2723670,Ain Shams University,arab,ar,industry,البحث العلمي,education,wikipedia,معهد الدراسات والبحوث البيئية,u,'research' as the industry of a university is loose
+Q152433,Xerox,control,ar,industry,التصنيع,computer industry,wikipedia,It manufactured photographic paper and equipment.,y,
