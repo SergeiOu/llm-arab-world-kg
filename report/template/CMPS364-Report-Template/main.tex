@@ -58,37 +58,41 @@
 
 % =====================================================================
 \begin{abstract}
-Large language models (LLMs) are increasingly used as a source of facts, yet most studies of their factual knowledge focus on English and on entities from Western countries. We ask what an LLM knows about people, cities and organizations of the Arab world, how reliable that knowledge is, and whether it depends on the language of the question. We query GPT-5 models for structured facts about 1,091 entities sampled from Wikidata (549 from 19 Arab countries, 542 from a USA control group, balanced by popularity), in English and in Arabic, turn the answers into knowledge graph triples, and verify every triple against Wikidata with a bilingual matcher and an LLM judge.
+Large language models (LLMs) are used as a source of facts, yet most studies of their factual knowledge focus on English and on Western entities. We ask what LLMs know about people, cities and organizations of the Arab world, how reliable that knowledge is, and how it depends on the language of the question. We query eleven models for structured facts about 1,090 Wikidata entities (548 from 19 Arab countries, 542 from a USA control group, balanced by popularity), in English and in Arabic, turn the answers into knowledge graph triples, and verify every triple.
 
-With English prompts, gpt-5-mini is as accurate on Arab entities as on American ones (66.8\% vs 65.7\%, difference $+1.1$ points, 95\% CI $[-1.6, 3.8]$), but abstains more on obscure Arab entities ($+14$ points). With Arabic prompts accuracy drops for both regions, much more for American entities (51.1\%) than for Arab ones (63.2\%): the model often fails to recognize an entity from its Arabic name even when it knows the facts in English. Accuracy rises with popularity, beats a majority-answer baseline (20.6\%) by a wide margin, and is predicted well by self-consistency (87\% for answers repeated in 5 of 5 samples). The resulting graph has 16,226 triples, and a one-hop expansion adds 150 new entities. A manual audit of 100 decisions finds 86\% agreement with the evaluator, with errors mostly in the conservative direction.
+Our first evaluation gave gpt-5-mini an accuracy of 66.8\% on Arab and 65.7\% on US entities with English prompts. The second half of this report asks why these scores were low, and states for every number the script and file it comes from. We measure four causes separately. (i)~The evaluator treated Wikidata as complete: also accepting coarser true answers from the Wikidata hierarchy and answers supported by the entity's own Wikipedia article raises the \emph{same answers} to 77.5\% and 76.5\%; a hand audit rates 78\% of these changes clearly right. (ii)~Minimal reasoning makes the model guess: at low reasoning effort wrong answers fall from 17\% to 3\% of the asked fields, but right answers do not increase in English. (iii)~Arabic names, above all transliterated US names, are not recognized. (iv)~The two models first tested are among the weakest of eleven. Accuracy also hid the language gap, because it ignores unanswered fields: when an empty answer counts as a miss, English prompts beat Arabic prompts by 11 to 30 points for nine models and by 5 points for the two Gemini models. With English prompts, no model shows a large deficit on Arab entities relative to the US control.
 \end{abstract}
 
 % =====================================================================
 \section{Introduction}
-LLMs answer factual questions fluently, and many users treat them as a search engine. This raises a practical question for the 450 million people of the Arab world: when an LLM is asked about a Lebanese poet, a Moroccan town or a Kuwaiti company, is the answer right? Prior work shows that LLM knowledge is uneven: it degrades for long-tail entities~\cite{kandpal2023longtail,mallen2023popqa,sun2024headtotail}, it differs across query languages~\cite{jiang2020xfactr,kassner2021mlama}, and models carry Western-centric cultural defaults even when prompted in Arabic~\cite{naous2024beer}. What has not been measured is how much factual knowledge about Arab entities a current model holds, how it compares with a matched non-Arab control, and whether asking in Arabic helps or hurts.
+LLMs answer factual questions fluently, and many users treat them as a search engine. This raises a practical question for the 450 million people of the Arab world: when an LLM is asked about a Lebanese poet, a Moroccan town or a Kuwaiti company, is the answer right? Prior work shows that LLM knowledge is uneven: it degrades for long-tail entities~\cite{kandpal2023longtail,mallen2023popqa,sun2024headtotail}, it differs across query languages~\cite{jiang2020xfactr,kassner2021mlama}, and models carry Western-centric cultural defaults even when prompted in Arabic~\cite{naous2024beer}. What has not been measured is how much factual knowledge about Arab entities current models hold, how it compares with a matched non-Arab control, and whether asking in Arabic helps or hurts.
 
-We approach this as knowledge graph construction from the model itself, in the spirit of GPTKB~\cite{hu2024gptkb}: we ask the model for structured facts about seed entities, store the answers as triples, and expand the graph by following entities the model mentions. Unlike GPTKB, which materializes a model's knowledge at scale without a reference, we keep the graph small enough to verify every triple against Wikidata~\cite{vrandecic2014wikidata}, which lets us measure accuracy, coverage and abstention, and compare regions, languages, popularity levels and model sizes.
+We approach this as knowledge graph construction from the model itself, in the spirit of GPTKB~\cite{hu2024gptkb}: we ask the model for structured facts about seed entities, store the answers as triples, and expand the graph by following entities the model mentions. Unlike GPTKB, which materializes a model's knowledge at scale without a reference, we keep the graph small enough to verify every triple, which lets us measure accuracy, coverage and abstention, and compare regions, languages, popularity levels and models.
+
+\textbf{Two parts.} The first part (Sections~\ref{sec:method} to~\ref{sec:first}) is the study as we designed it: two GPT-5 models, a prompt that gives only the entity's name, and Wikidata~\cite{vrandecic2014wikidata} as the only reference. Its headline was an accuracy of about 67\%. The second part (from Section~\ref{sec:why}) starts from the question \emph{why is that number so low?} We read the scored answers and a hand audit, formed four hypotheses, wrote down a forecast for each, ran one controlled experiment per hypothesis, and audited every new evaluation rule by hand. Because this part revises numbers we had already reported, we froze the original answers, gold facts and scores, we show each new number beside the old one, and we say in the text which script and which file every number comes from (Section~\ref{sec:prov}, Appendix~\ref{app:prov}). Appendix~\ref{app:path} gives the full step-by-step account, including the forecasts that turned out wrong.
 
 Our main contributions are:
 \begin{itemize}
   \item A balanced, bilingual probing set of 1,091 Wikidata entities (people, cities, organizations) from four Arab subregions and a USA control, stratified by popularity, with 8,743 gold facts over 19 relations.
-  \item A verification pipeline for open-form English and Arabic answers (normalization, fuzzy matching, place hierarchy, numeric tolerances, LLM judge) validated by a manual audit and by a retrieval upper bound.
-  \item An analysis of where knowledge fails: by region, subregion, popularity, relation, language and model size, with bootstrap confidence intervals, a majority baseline, self-consistency calibration and a cross-lingual consistency study.
-  \item A 16,226-triple knowledge graph with verification labels, a one-hop expansion, lists of candidate Arabic labels and new facts that Arabic Wikidata lacks, and a live demo that shows the model's graph for any entity next to Wikidata.
+  \item Answers from eleven models of seven families, with three prompt variants and up to three reasoning settings: 38 scored runs and 291,899 scored answers.
+  \item A three-level verification pipeline for open-form English and Arabic answers (Wikidata; Wikidata hierarchy; the entity's Wikipedia article with a quote check), each level calibrated or audited by hand.
+  \item A decomposition of a low headline score into evaluator error, guessing, name recognition, ambiguity and model strength, and a field-level score (right, wrong, empty) that makes the English--Arabic gap visible.
+  \item A 16,226-triple knowledge graph with verification labels and confidence, a voted multi-model graph, a one-hop expansion, and a live demo.
 \end{itemize}
 
 % =====================================================================
 \section{Related Work}
-\textbf{LLMs as knowledge bases.} LAMA~\cite{petroni2019lama} showed that masked language models answer cloze-style relational queries, which started a line of work probing parametric knowledge. Recent work extracts whole knowledge bases from LLMs: GPTKB~\cite{hu2024gptkb} recursively prompts GPT-4o-mini for triples about entities it names, producing a 100M-triple graph, and measures precision on samples. Pan et al.~\cite{pan2024unifying} survey ways to combine LLMs and knowledge graphs. We follow the GPTKB extraction idea but restrict it to a controlled sample so that every triple can be checked, and we focus on the regional and linguistic distribution of knowledge.
+\textbf{LLMs as knowledge bases.} LAMA~\cite{petroni2019lama} showed that masked language models answer cloze-style relational queries, which started a line of work probing parametric knowledge. GPTKB~\cite{hu2024gptkb} recursively prompts GPT-4o-mini for triples about entities it names, producing a 100M-triple graph, and measures precision on samples. Pan et al.~\cite{pan2024unifying} survey ways to combine LLMs and knowledge graphs. We follow the GPTKB extraction idea but restrict it to a controlled sample so that every triple can be checked.
 
-\textbf{Long-tail and popularity effects.} LLMs recall facts about popular entities far better than about rare ones: accuracy correlates with the number of pretraining documents about an entity~\cite{kandpal2023longtail} and with Wikipedia page views~\cite{mallen2023popqa}, and Head-to-Tail~\cite{sun2024headtotail} finds the same pattern for head, torso and tail entities of DBpedia. Since Arab entities are, on average, less represented on the English web, a naive Arab versus Western comparison confounds region with popularity. We therefore stratify by popularity (Wikipedia sitelinks) and compare within strata.
+\textbf{Long-tail and popularity effects.} LLMs recall facts about popular entities far better than about rare ones: accuracy correlates with the number of pretraining documents about an entity~\cite{kandpal2023longtail} and with Wikipedia page views~\cite{mallen2023popqa}, and Head-to-Tail~\cite{sun2024headtotail} finds the same for head, torso and tail entities. Since Arab entities are on average less represented on the English web, a naive Arab versus Western comparison confounds region with popularity. We therefore stratify by popularity (Wikipedia sitelinks).
 
-\textbf{Multilingual and Arabic knowledge.} X-FACTR~\cite{jiang2020xfactr} and mLAMA~\cite{kassner2021mlama} show that the same model recalls different facts depending on the query language, and that recall is lower in lower-resource languages. Naous et al.~\cite{naous2024beer} show that LLMs favor Western entities even in Arabic contexts, and ArabicMMLU~\cite{koto2024arabicmmlu} evaluates knowledge of Arabic school and cultural content. We combine these two axes: Arab versus non-Arab entities, each asked in English and in Arabic.
+\textbf{Multilingual and Arabic knowledge.} X-FACTR~\cite{jiang2020xfactr} and mLAMA~\cite{kassner2021mlama} show that the same model recalls different facts depending on the query language. Naous et al.~\cite{naous2024beer} show that LLMs favor Western entities even in Arabic contexts, and ArabicMMLU~\cite{koto2024arabicmmlu} evaluates knowledge of Arabic school and cultural content. We cross the two axes: Arab versus non-Arab entities, each asked in English and in Arabic.
 
-\textbf{Hallucination, confidence and retrieval.} LLM hallucination is well documented~\cite{ji2023hallucination}. Agreement among sampled answers is a strong signal of correctness~\cite{wang2023selfconsistency,manakul2023selfcheckgpt,kadavath2022know}, and retrieval augmentation reduces factual errors~\cite{lewis2020rag}. We use self-consistency as a confidence score for each triple, and retrieval from Wikidata as an upper bound. We also use an LLM as a judge~\cite{zheng2023judge}, but only for the narrow task of deciding whether two names denote the same entity.
+\textbf{Hallucination, confidence, retrieval and verification.} LLM hallucination is well documented~\cite{ji2023hallucination}. Agreement among sampled answers is a strong signal of correctness~\cite{wang2023selfconsistency,manakul2023selfcheckgpt,kadavath2022know}, and retrieval augmentation reduces factual errors~\cite{lewis2020rag}. A knowledge base used as a reference is itself incomplete, so a missing statement is not a false one~\cite{razniewski2016know}; FActScore~\cite{min2023factscore} therefore checks generated claims against the Wikipedia article of the entity with an LLM. Our second verification level follows that idea, and adds a mechanical check that the supporting quote is in the article. We also use an LLM as a judge~\cite{zheng2023judge}, only to decide whether two names denote the same entity, and we measure its error by language.
 
 % =====================================================================
 \section{Methodology}
+\label{sec:method}
 Figure~\ref{fig:pipeline} shows the pipeline. All steps are scripts in our repository, and every intermediate file is cached so that results can be reproduced without new API calls.
 
 \begin{figure}[t]
@@ -97,12 +101,12 @@ Figure~\ref{fig:pipeline} shows the pipeline. All steps are scripts in our repos
   box/.style={draw, rounded corners=2pt, text width=3.6cm, minimum height=0.66cm, fill=blue!6},
   side/.style={draw, rounded corners=2pt, text width=2.4cm, minimum height=0.66cm}]
 \node[box] (seed) {1. Seed sampling (Wikidata):\\region $\times$ type $\times$ popularity};
-\node[box, below=of seed] (prompt) {2. Prompting in EN and AR:\\name + type $\rightarrow$ JSON facts};
+\node[box, below=of seed] (prompt) {2. Prompting in EN and AR:\\name (+ variants) $\rightarrow$ JSON facts};
 \node[box, below=of prompt] (gold) {3. Gold facts + EN/AR labels\\from Wikidata};
-\node[box, below=of gold] (eval) {4. Verification: matching,\\tolerances, LLM judge};
+\node[box, below=of gold] (eval) {4. Verification, three levels:\\Wikidata, hierarchy, Wikipedia};
 \node[box, below=of eval] (kg) {5. Knowledge graph: triples\\+ status + confidence};
 \node[side, right=0.5cm of gold, fill=orange!8] (exp) {Expansion: link\\mentioned entities};
-\node[side, right=0.5cm of kg, fill=green!8] (an) {Analysis: baselines,\\CIs, consistency, RAG};
+\node[side, right=0.5cm of kg, fill=green!8] (an) {Analysis: ladders,\\CIs, audits, votes};
 \draw[-{Latex}] (seed) -- (prompt); \draw[-{Latex}] (prompt) -- (gold); \draw[-{Latex}] (gold) -- (eval); \draw[-{Latex}] (eval) -- (kg);
 \draw[-{Latex}] (eval.east) -| node[pos=0.75, right] {mentions} (exp.south);
 \draw[-{Latex}] (exp.north) |- node[pos=0.25, right] {hop 1} (prompt.east);
@@ -113,57 +117,68 @@ Figure~\ref{fig:pipeline} shows the pipeline. All steps are scripts in our repos
 \end{figure}
 
 \subsection{Data}
-\textbf{Regions.} The Arab group covers 19 countries in four subregions: Levant and Iraq (Lebanon, Syria, Jordan, Palestine, Iraq), Gulf and Yemen (Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Yemen), Egypt and Sudan, and the Maghreb (Morocco, Algeria, Tunisia, Libya, Mauritania). The control group is the United States, the most represented country on the web, which gives a reference point for how much the model knows about entities that should be easy.
+\textbf{Regions and types.} The Arab group covers 19 countries in four subregions: Levant and Iraq, Gulf and Yemen, Egypt and Sudan, and the Maghreb. The control group is the United States, the most represented country on the web. We use three entity types and 19 relations (Wikidata properties): \emph{people} (citizenship, birth year, birthplace, death year, place of death, occupation, educated at, position held), \emph{cities} (country, administrative unit, population, coordinates, inception) and \emph{organizations} (country, headquarters, inception, founded by, industry, instance of).
 
-\textbf{Entity types and relations.} We use three types and 19 relations (Wikidata properties): \emph{people} (citizenship P27, date of birth P569, place of birth P19, date of death P570, place of death P20, occupation P106, educated at P69, position held P39), \emph{cities} (country P17, administrative unit P131, population P1082, coordinates P625, inception P571) and \emph{organizations} (country P17, headquarters P159, inception P571, founded by P112, industry P452, instance of P31). People are linked to a region through citizenship, cities and organizations through their country.
+\textbf{Sampling} (\path{src/seeds.py}). We query the Wikidata SPARQL endpoint and keep entities that have both an English and an Arabic label. Popularity is the number of Wikipedia sitelinks, in three bins: low $[3,10)$, mid $[10,40)$ and high ($\geq 40$). Per subregion and bin we draw 25 people, 12 cities and 12 organizations, and the control group is sampled with the same per-bin totals (random seed 364). This gives 1,091 seeds (\path{data/seeds.jsonl}); one has none of our relations in Wikidata, leaving 1,090 scored entities (548 Arab, 542 US).
 
-\textbf{Sampling.} We query the Wikidata SPARQL endpoint per country (cities, organizations) or per subregion (people) and keep only entities that have both an English and an Arabic label, so that both prompt languages are possible. We measure popularity by the number of Wikipedia sitelinks and sample within three bins: low $[3,10)$, mid $[10,40)$ and high ($\geq 40$). Per subregion and bin we draw 25 people, 12 cities and 12 organizations, and the control group is sampled with the same per-bin totals (random seed 364). Some cells have fewer candidates than requested (e.g.\ only 9 high-popularity Arab organizations, and only 2 low-popularity US cities with an Arabic label), which gives 1,091 seeds: 549 Arab and 542 US. One Arab entity has none of our relations in Wikidata, leaving 1,090 scored entities.
-
-\textbf{Gold facts.} For every entity we download its statements for the 19 properties (non-deprecated ranks), giving 8,743 gold facts. For every entity value we also download its English and Arabic labels and aliases and its parent administrative units, so that answers in either language and at a coarser or finer place level can be matched. There is no train/validation/test split: nothing is trained, and the full sample is a test set. The evaluator rules were developed on English answers for a handful of entities and then frozen.
+\textbf{Gold facts} (\path{src/gold.py}). For every entity we download its statements for the 19 properties: 8,743 gold facts (\path{data/gold.jsonl}), plus English and Arabic labels and aliases of the 3,210 distinct values. Nothing is trained, so there is no train/validation/test split: the full sample is a test set.
 
 \subsection{Knowledge extraction}
-For each entity we send one prompt with the entity's label and type only (no description, to measure what the model knows from the name), and ask for a JSON object with one key per relation, each with a short hint of the expected format (year, list of names, ``lat, lon'' and so on). The prompt asks for \texttt{null} when the model does not know, which makes abstention explicit. The Arabic prompt is a translation of the English one, uses the entity's Arabic label, and asks for answers in Arabic. Each answer becomes one or more triples $(s, r, o)$ where $o$ is the model's string.
+\label{sec:extract}
+\textbf{Base prompt} (\path{src/prompts.py}, Appendix~\ref{app:prompt}). One prompt per entity gives the entity's label and type only, and asks for a JSON object with one key per relation and \texttt{null} for anything the model does not know. The Arabic prompt is a translation, uses the Arabic label, and asks for answers in Arabic. Each answer becomes one or more triples $(s, r, o)$.
 
-\subsection{Verification}
-Every triple receives one of four statuses: \emph{correct}, \emph{incorrect}, \emph{abstain} (Wikidata has a value but the model said \texttt{null}) and \emph{unverifiable} (the model gave a value but Wikidata has none, which is either a gap in Wikidata or a hallucination). Matching depends on the value kind:
-\begin{itemize}
-  \item \textbf{Entities} (places, schools, occupations, \ldots): both strings are normalized (case, punctuation, Arabic diacritics, alef/ya/taa marbuta variants, the article ``al'', Eastern Arabic digits) and compared with exact and fuzzy matching (RapidFuzz token ratio $\geq 90$) against all English and Arabic labels and aliases of every gold value. For place relations, a parent administrative unit also counts (``Ta'if, Saudi Arabia'' for a district of Ta'if). Pairs that do not match are sent to an LLM judge (gpt-5-mini), which picks the gold value the answer refers to, or none.
-  \item \textbf{Years} must be exact ($\pm 1$ for inception), \textbf{population} within 20\% of any reported value, and \textbf{coordinates} within 25 km.
-  \item Refusal sentences in either language (``unknown'', ``I don't know'') are treated as abstentions.
-\end{itemize}
+\textbf{Prompt variants.} Two variants test what the name alone hides. \emph{English name}: the Arabic prompt also gives the English label. \emph{Description}: the prompt adds the one-line English Wikidata description (``city in Butler County, Kansas, United States''), available for all but four seeds. A description gives some answers away, so for it we also report accuracy on \emph{safe fields}: we drop citizenship and occupation for people, country and administrative unit for cities, country, type and industry for organizations, and any other field whose gold value or year appears in the description (\texttt{leak\_pairs} in \path{src/ladder.py}).
 
-\textbf{Metrics.} With $C$, $I$ and $A$ the numbers of correct, incorrect and abstained items,
+\textbf{Reasoning effort.} The first study set the GPT-5 models to minimal reasoning, to measure recall rather than search. The second part varies it (minimal, low, medium).
+
+\subsection{Verification: three levels}
+\label{sec:verify}
+Every answer gets one status: \emph{correct}, \emph{incorrect}, \emph{abstain} (Wikidata has a value, the model said \texttt{null}) or \emph{unverifiable} (the model gave a value, Wikidata has none).
+
+\textbf{Level 1, Wikidata} (\path{src/evaluate.py}; the rules of the first study, never changed afterwards). Names are normalized (case, punctuation, Arabic diacritics and letter variants, the article, Eastern Arabic digits) and compared with exact and fuzzy matching against all English and Arabic labels and aliases of every gold value; for places the stored parent unit also counts. Pairs that do not match go to an LLM judge (gpt-5-mini) that picks the gold value the answer refers to, or none; its verdicts are cached in \path{data/judge_cache.json}. Years must be exact ($\pm1$ for inception), population within 20\%, coordinates within 25\,km.
+
+\textbf{Level 2, hierarchy} (\path{src/hier.py}, no API cost). An answer that level~1 marked incorrect becomes correct if it names a coarser true value: an administrative ancestor of the gold place (up to six levels, never the country alone), a superclass of the gold class (``university'' for ``private university''; at most two levels up, one for organization types), or the parent institution of the gold school (``Harvard University'' for ``Harvard Law School''). Only the full answer or its first comma-separated part may match, and only by exact normalized equality.
+
+\textbf{Level 3, Wikipedia} (\path{src/wiki.py}). Wikidata lists are incomplete: a person has more occupations than Wikidata records. For every answer still incorrect, a verifier model (Claude Haiku 5.5) reads the entity's own English and Arabic Wikipedia articles (first 16,000 and 8,000 characters) and returns \emph{supported}, \emph{contradicted} or \emph{not mentioned}, with a verbatim quote when supported. A supported verdict counts only if the quote is found in the article after whitespace and diacritics normalization; otherwise it is downgraded. Supported answers become correct. Verdicts are cached in \path{data/wp_verdicts.json}.
+
+Levels 2 and 3 can only change incorrect to correct; \path{src/ladder.py} stops with an error if any other status changes, if a row is lost, or if the level-1 numbers of the first study no longer reproduce. We write \emph{old} for level~1, \emph{+H} for level~2 and \emph{+W} for level~3.
+
+\subsection{Metrics}
+With $C$, $I$, $A$, $U$ the numbers of correct, incorrect, abstained and unverifiable answers,
 \begin{gather}
 \text{Acc} = \frac{C}{C+I}, \qquad \text{Abst} = \frac{A}{C+I+A+U}, \\
-\text{Cov} = \frac{|\{\text{gold facts matched}\}|}{|\{\text{gold facts}\}|},
+\text{Cov} = \frac{|\{\text{gold facts matched}\}|}{|\{\text{gold facts}\}|}.
 \end{gather}
-where $U$ counts unverifiable items. Accuracy is the precision of checkable answers (its complement, $I/(C+I)$, is the hallucination rate on verifiable facts), coverage is the recall of the knowledge graph against Wikidata, and abstention measures how often the model admits not knowing.
+Accuracy is the precision of checkable answers. It ignores abstentions, so a model that answers only what it is sure of scores high. To compare settings that abstain at different rates we add a field-level score (\texttt{field\_outcome} in \path{src/ladder.py}): every asked field that has a Wikidata value is \emph{right} (at least one given value is correct), \emph{empty} (the model abstained) or \emph{wrong}. The three shares sum to one, and an empty answer is a miss.
 
 \subsection{Confidence and graph expansion}
-\textbf{Self-consistency.} For the English prompt we draw five more samples per entity and score each triple by the number $k$ of samples that contain an agreeing answer (same matching rules), giving a confidence level $k/5$ without any reference data~\cite{wang2023selfconsistency,manakul2023selfcheckgpt}.
+For the English prompt we draw five more samples per entity and score each triple by the number of samples that repeat it~\cite{wang2023selfconsistency,manakul2023selfcheckgpt}. For expansion we collect the entities the model names as birthplace, headquarters, school or founder (1,753 mentions), sample 150 per region, link them with the Wikidata search API, and run the linked non-seed entities (63 Arab, 87 US) through the same pipeline.
 
-\textbf{One-hop expansion.} From the English answers we collect every entity the model names as a place of birth, headquarters, school or founder (1,753 mentions), sample 150 per region, and link them with the Wikidata search API. Linked entities that are not seeds, not countries and have both labels become hop-1 entities (63 Arab, 87 US), typed as person, city or organization from their Wikidata class, and go through extraction and verification like the seeds.
+\subsection{Where the numbers come from}
+\label{sec:prov}
+Every number in this report is the output of a script in \path{src/} applied to files in the repository; none was typed by hand from a model's chat output. Three rules make this checkable. \emph{Frozen baseline:} the seed list, gold facts, the answer files of the first study and its result tables are never modified; \path{tests/test_frozen.py} compares them with the commit of the progress report, and \path{tests/test_regression.py} re-scores the four original answer files offline and requires the published 66.8, 65.7, 63.2 and 51.1. \emph{Cached decisions:} every paid decision (model answer, judge verdict, Wikipedia verdict) is stored in the repository, so \path{python src/ladder.py} rebuilds all tables of the second part offline. \emph{One table per claim:} each paragraph below names the result file it reads, and Appendix~\ref{app:prov} lists, for every table and figure, the script, its inputs and the command. Numbers that are not a column of a result table are recomputed by \path{src/report_numbers.py} and written to \path{results/report_numbers.txt}.
 
 % =====================================================================
 \section{Experiments}
 \subsection{Experimental Setup}
-\textbf{Models.} The main model is OpenAI's gpt-5-mini~\cite{openai2025gpt5}; gpt-5-nano is the smaller model of the same family. Both are called through the API with JSON output mode and minimal reasoning effort (to measure recall rather than multi-step search), at the default sampling settings. The judge is gpt-5-mini. There is no training, so there are no optimizer or learning-rate hyperparameters; the evaluator thresholds (fuzzy score 90, 25 km, 20\%) were set on a few development entities before the main runs.
+\textbf{Models.} The first study used OpenAI's gpt-5-mini and gpt-5-nano~\cite{openai2025gpt5} through the OpenAI API. The second part added nine models through the OpenRouter API, with the identifiers of its public catalog: gpt-5, claude-haiku-5.5, claude-sonnet-5.5, gemini-3.8-flash, gemini-4-hydrogen, deepseek-v4.1-flash, qwen3.8-flash, llama-4-maverick and mistral-large-2512. Each model runs at the lowest reasoning setting it accepts, so that all are compared without deliberation; Gemini 4 Hydrogen still reasons at its lowest setting (about 385 tokens per answer). Settings and costs were fixed on 20-entity pilots (Appendix~\ref{app:path}). Because of cost, Claude Sonnet 5.5 and Gemini 4 Hydrogen were run on the first 300 entities only. A provider check (gpt-5-mini through OpenRouter on 100 entities) differs from the original run by $-6.3$ to $+4.5$ accuracy points across the four language and region cells, every interval containing zero.
 
-\textbf{Runs.} Two models $\times$ two languages over 1,090 entities, five extra English samples for gpt-5-mini, a retrieval run on 200 entities, and hop-1 runs in both languages, about 10,500 model calls plus 10,100 judge calls. Wikidata was queried in December 2026. The total API cost was about US\$3.
+\textbf{Runs and cost.} The second part has 38 scored answer files, the four of the first study and 34 new ones, with 33,146 model answers (\path{results/report_numbers.txt}, section~J). The first study cost about US\$3 (it also includes five resamples, a retrieval run and the expansion). The second part cost US\$21.99 on a key limited to US\$25: \$16.42 for model answers including the pilots, \$2.13 for the name judge and the verifier's calibration, \$3.25 for the Wikipedia verifier and \$0.19 for an experiment that was not completed (Appendix~\ref{app:budget}).
 
-\textbf{Statistics.} Confidence intervals are 95\% percentile bootstrap intervals over entities (1,000 resamples)~\cite{efron1994bootstrap}, because items of the same entity are correlated.
+\textbf{Statistics.} Confidence intervals are 95\% percentile bootstrap intervals over entities~\cite{efron1994bootstrap}, because answers about one entity are correlated. Differences between two settings on the same entities are paired (\texttt{boot\_paired} in \path{src/stats.py}); differences between regions resample each region separately (\texttt{boot\_diff}).
 
 \subsection{Baselines}
 \begin{itemize}
-  \item \textbf{Majority baseline.} For every relation, answer the most frequent Wikidata value among the \emph{other} entities of the same region and type (leave-one-out), for example ``Egypt'' or ``politician''. It needs no knowledge of the entity, so it measures how much accuracy guessing the typical value reaches.
-  \item \textbf{Smaller model} (gpt-5-nano): tests whether the knowledge is a matter of model size.
-  \item \textbf{Retrieval upper bound.} On 200 low and mid popularity entities (100 per region), the prompt is prefixed with the entity's Wikidata facts in English. This shows the ceiling of the pipeline when the model has the facts, and checks that the evaluator recognizes correct answers in both languages.
+  \item \textbf{Majority baseline} (\path{src/baseline.py}). For every relation, answer the most frequent Wikidata value among the other entities of the same region and type. It needs no knowledge of the entity.
+  \item \textbf{Smaller model} (gpt-5-nano).
+  \item \textbf{Retrieval upper bound} (\path{src/rag_eval.py}). On 200 low and mid popularity entities the prompt is prefixed with the entity's Wikidata facts.
 \end{itemize}
 
-\subsection{Results}
+\subsection{First study: name-only prompt, level-1 evaluator}
+\label{sec:first}
 \begin{table}[t]
 \centering
-\caption{Main results (gpt-5-mini unless stated). Acc = accuracy, Cov = coverage, Abst = abstention (\%). The majority baseline answers without the entity. The retrieval rows use a 200-entity low/mid popularity subset; ``no retr.'' is the same subset without context.}
+\caption{First study (gpt-5-mini unless stated), level-1 evaluator. Acc = accuracy, Cov = coverage, Abst = abstention (\%). The retrieval rows use a 200-entity subset; ``no retr.'' is the same subset without context.}
 \label{tab:main}
 \small
 \setlength{\tabcolsep}{3.0pt}
@@ -188,55 +203,416 @@ no retr. & AR & 53.6 & 25.9 & 38.3 & 40.8 & 20.1 & 30.4 \\
 \end{tabular}
 \end{table}
 
-\textbf{Overall.} Table~\ref{tab:main} gives the main results. gpt-5-mini answers 66--67\% of checkable English questions correctly for both regions and recovers 54--55\% of the Wikidata facts, far above the majority baseline (12.8\% and 27.3\%; 20.6\% overall). The baseline is weaker for Arab entities because their values are more diverse (19 countries versus one). The retrieval runs reach 97--100\% accuracy, so when the facts are in the context the model and the evaluator agree almost perfectly, and the errors in the closed-book runs are knowledge errors rather than formatting or matching artifacts.
+Table~\ref{tab:main} is the result of the first study. Its rows are read from \path{results/summary_region.csv} (written by \path{src/analyze.py} from the scored answers in \path{results/items.csv}), \path{results/baseline_items.csv} and \path{results/rag.csv}. gpt-5-mini answers 66--67\% of checkable English questions correctly for both regions and recovers 54--55\% of the Wikidata facts, far above the majority baseline (20.6\% overall).
 
-\textbf{Region.} Table~\ref{tab:ci} gives bootstrap intervals for the main differences. With English prompts, accuracy is the same for Arab and US entities ($+1.1$ points, CI includes 0) in every popularity bin, but the model abstains more on Arab entities ($+6.1$ points overall, $+14.0$ in the low bin). In other words, it knows less about obscure Arab entities but does not make more mistakes about them: it says so. With Arabic prompts the picture reverses: Arab entities are answered more accurately than US entities by 12.1 points (CI $[7.8, 16.2]$), in all three bins.
+\textbf{Region.} With English prompts, accuracy is the same for Arab and US entities ($+1.1$ points, 95\% CI $[-1.6, 3.8]$; \path{results/bootstrap.csv}, from \path{src/stats.py}) in every popularity bin, but the model abstains more on Arab entities ($+6.1$ points, $[3.4, 8.8]$; $+14.0$ in the low bin). With Arabic prompts, Arab entities are answered more accurately than US entities by 12.1 points ($[7.8, 16.2]$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/popularity.png}
+\caption{Accuracy and coverage of gpt-5-mini by popularity bin (Wikipedia sitelinks), region and prompt language (first study, level-1 evaluator; drawn by \texttt{src/analyze.py} from \texttt{results/summary\_region\_bin.csv}).}
+\label{fig:pop}
+\end{figure*}
+
+\textbf{Popularity, subregion, type.} Figure~\ref{fig:pop} shows the long-tail effect~\cite{kandpal2023longtail,mallen2023popqa}: English accuracy on Arab entities rises from 57.5\% (low) to 72.8\% (high) and coverage from 40.9\% to 62.0\%. By subregion (\path{results/summary_subregion.csv}), English accuracy runs from 63.0\% (Levant and Iraq) to 71.3\% (Maghreb); the samples are small (136--138 entities). By type (\path{results/summary_region_type.csv}), US cities are the weakest cell (57.1\% against 70.8\% for Arab cities); Section~\ref{sec:why} explains this. Appendix~\ref{app:extra} has accuracy by relation.
+
+\textbf{Confidence and expansion.} Answers that all five resamples repeat (49\% of checkable answers) are 86.9\% correct; answers that no resample repeats are 28.7\% correct (\path{results/consistency_calibration.csv}). Of the 300 sampled mentions, 83--85\% link to a Wikidata entity; the 150 hop-1 entities are more popular than the seeds and are answered better (72.5\% Arab, 79.6\% US in English; \path{results/hop1.csv}). The gpt-5-mini graph has 16,226 triples about 1,153 subjects (\path{results/kg_stats.txt}).
+
+\subsection{Why were the scores low?}
+\label{sec:why}
+An accuracy of 67\% on entities with a Wikipedia article in at least three languages seemed too low to be only missing knowledge. We looked for causes in what we already had: the 38,555 scored answers of the first study (\path{results/items.csv}) and our 100-item hand audit of the evaluator (\path{results/audit_sample.csv}). Four observations became four hypotheses.
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{The evaluator.} In the audit, 10 of 51 answers marked incorrect were in fact right and 6 more were unclear. 71\% of gpt-5-mini's English errors were in list-valued relations (occupation, education, positions, industry, type), where level~1 assumes that Wikidata lists every true value.
+\item \emph{Ambiguous names.} The US cities are mostly small towns that share a famous name: Trenton (population 662) is answered as Trenton, New Jersey; Elbing, Kansas as the Polish city.
+\item \emph{Arabic names.} With the Arabic prompt the model gives no answer at all for 28\% of Arab and 26\% of US entities (14\% and 9\% in English).
+\item \emph{Weak settings.} Only two small models, both at minimal reasoning.
+\end{enumerate}
+We wrote a forecast for each before running anything (Appendix~\ref{app:path}, Table~\ref{tab:forecast}) and tested them one at a time. All results below are computed by \path{src/ladder.py} over all 38 answer files.
+
+\textbf{(i) Evaluator.} Table~\ref{tab:eval} re-scores the \emph{same four answer files} of the first study at the three levels (\path{results/ladder_evaluator.csv}, columns \texttt{acc\_v1}, \texttt{acc\_h}, \texttt{acc\_v2}). The hierarchy changes 249 verdicts (185 superclass, 50 place ancestor, 14 parent school) and adds 0.4 to 1.6 points, less than our forecast of 2 to 4: a first version of the rules changed 337, but our review found false matches (``New York City'' matched the state) and we tightened them. Wikipedia changes 1,474 verdicts and adds 9 points in English and 4.5 to 6 in Arabic for gpt-5-mini (paired 95\% CI for English, Arab: $[8.2, 10.4]$). The changes sit exactly where Wikidata lists are incomplete: 72\% of the organization types marked incorrect become correct, 62\% of industries, 36\% of positions and 30\% of occupations, but only 4\% of schools, 3\% of birthplaces and none of the death years (\path{results/report_numbers.txt}, section~B). Before using the verifier we calibrated it on 40 entities (\path{results/wp_calibration.csv}): it confirmed 129 of 145 statements that Wikidata asserts, accepted 3 of 133 statements copied from other entities, and 132 of 134 of its quotes were in the article. Section~\ref{sec:audit} audits the changed verdicts by hand.
 
 \begin{table}[t]
 \centering
-\caption{Differences in percentage points with 95\% bootstrap CIs over entities (gpt-5-mini). Bold: CI excludes 0.}
-\label{tab:ci}
+\caption{The same answers at three evaluator levels (accuracy, \%). Old = Wikidata only, as in Table~\ref{tab:main}; +H adds the Wikidata hierarchy; +W adds support from the entity's Wikipedia article.}
+\label{tab:eval}
 \small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lllr}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllccc}
 \toprule
-\textbf{Comparison} & \textbf{Subset} & \textbf{Metric} & \textbf{Diff [CI]} \\
+\textbf{Model} & \textbf{Lang} & \textbf{Region} & Old & +H & +W \\
 \midrule
-Arab $-$ USA & EN, all & Acc & $+1.1$ [$-1.6$, $3.8$] \\
-Arab $-$ USA & EN, all & Abst & $\mathbf{+6.1}$ [$3.4$, $8.8$] \\
-Arab $-$ USA & EN, low pop. & Abst & $\mathbf{+14.0}$ [$6.9$, $21.5$] \\
-Arab $-$ USA & AR, all & Acc & $\mathbf{+12.1}$ [$7.8$, $16.2$] \\
-Arab $-$ USA & AR, mid pop. & Acc & $\mathbf{+19.6}$ [$12.6$, $26.6$] \\
-EN $-$ AR & Arab & Acc & $\mathbf{+3.6}$ [$0.4$, $7.2$] \\
-EN $-$ AR & USA & Acc & $\mathbf{+14.6}$ [$10.9$, $18.1$] \\
-EN $-$ AR & Arab & Abst & $\mathbf{-20.3}$ [$-24.7$, $-16.3$] \\
+gpt-5-mini & EN & Arab & 66.8 & 68.2 & 77.5 \\
+gpt-5-mini & EN & USA & 65.7 & 67.2 & 76.5 \\
+gpt-5-mini & AR & Arab & 63.2 & 63.7 & 69.7 \\
+gpt-5-mini & AR & USA & 51.1 & 51.5 & 56.0 \\
+gpt-5-nano & EN & Arab & 55.9 & 57.4 & 64.3 \\
+gpt-5-nano & EN & USA & 56.3 & 57.9 & 65.3 \\
+gpt-5-nano & AR & Arab & 52.4 & 52.8 & 57.2 \\
+gpt-5-nano & AR & USA & 30.4 & 31.2 & 33.6 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.86\textwidth]{figures/popularity.png}
-\caption{Accuracy and coverage of gpt-5-mini by popularity bin (Wikipedia sitelinks), region and prompt language.}
-\label{fig:pop}
-\end{figure*}
+\textbf{(ii) and (iii) Prompt.} We re-ran gpt-5-mini on all entities with the two prompt variants and compared each with the name-only run on the same entities (\path{results/ladder_prompt.csv}; paired differences at level +W). Giving the English name in the Arabic prompt raises accuracy by 9.5 points for Arab entities ($[6.8, 12.3]$) and 17.0 for US entities ($[14.0, 19.8]$), and the abstention rate falls from 29\% to 14\% and from 25\% to 9\%. Hypothesis (iii) holds, and it hurts US entities most, whose Arabic names are transliterations. The description in English adds 3.2 and 4.6 points over all fields, but on the safe fields the effect is $-2.0$ $[-4.7, 0.7]$ for Arab and $+2.5$ $[-0.1, 5.3]$ for US entities: most of the gain is the description giving the answer away. The ambiguity of hypothesis (ii) is real but narrow: it is the US cities. Their accuracy rises from 57.1\% to 87.3\% with the description (level~1), and from 49.3\% to 78.2\% on population, coordinates and founding year, which the description does not contain; Arab cities do not move (70.8\% to 71.2\%) (\path{results/report_numbers.txt}, section~D).
 
-\textbf{Popularity.} Figure~\ref{fig:pop} shows the long-tail effect~\cite{kandpal2023longtail,mallen2023popqa}: English accuracy on Arab entities rises from 57.5\% (low) to 72.8\% (high), and coverage from 40.9\% to 62.0\%. The Arabic-prompt curves are lower and steeper for US entities (35.9\% to 63.2\%), and coverage in Arabic is well below English coverage at every level, mainly because of abstentions.
-
-\textbf{Subregions.} With English prompts the Maghreb has the highest accuracy (71.3\%) and Levant and Iraq the lowest (63.0\%), with Gulf (67.9\%) and Egypt and Sudan (66.1\%) in between. With Arabic prompts the Gulf is best (72.9\%) and the Levant and Maghreb lowest (56.8\% and 57.1\%). The subregion samples are small (136--138 entities), so these differences are suggestive only.
-
-\textbf{Model size.} gpt-5-nano is 10 points less accurate in English and loses much more in Arabic: on US entities asked in Arabic it reaches only 30.4\%, close to the majority baseline. The smaller model abstains more and still makes more errors, so size improves both recall and calibration.
-
-\textbf{Entity types.} With English prompts, organizations are answered best (71.7\% Arab, 66.4\% US), then cities (70.8\% vs 57.1\%) and people (64.0\% vs 66.9\%). People are the only type where US entities lead, and US cities are the weakest cell.
-
-\textbf{Relations.} Table~\ref{tab:rel} breaks accuracy down by relation. Countries and citizenship are easy (85--99\% in English) but also easy to guess (the baseline gets 52--67\%). The hard relations are those that need entity-specific knowledge: founders (46--47\%), schools (30--42\%), places of birth (58\%), city inception years (30--35\%) and population (45--53\%). Arab headquarters and administrative units are answered better than American ones, possibly because the US sample contains many small towns and companies with several offices.
+\textbf{(iv) Reasoning.} We re-ran gpt-5-mini with low reasoning on all entities and with medium on 300 (Table~\ref{tab:steps}). This was the largest effect and our worst forecast (``a few points''): accuracy rises by 12 to 31 points at level~1. But accuracy is the wrong lens here. Counting answers (\path{results/report_numbers.txt}, section~C), for Arab entities in English the number of correct answers goes from 2,023 to 1,935, incorrect ones from 1,005 to 485, and abstentions from 437 to 900. With a little reasoning the model does not know more in English; it stops guessing. In Arabic it also knows more: correct answers about US entities rise from 1,409 to 2,182, because some reasoning is enough to work out who a transliterated name refers to. Medium adds nothing over low.
 
 \begin{table}[t]
 \centering
-\caption{Accuracy (\%) by relation for gpt-5-mini, and for the majority baseline (Maj, both regions).}
+\caption{gpt-5-mini under different settings. Accuracy at level +W by language and region, and share of asked fields answered right (R, both regions), all in \%. $^{*}$: first 300 entities. From \texttt{ladder\_evaluator.csv} and \texttt{ladder\_language.csv}.}
+\label{tab:steps}
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Acc EN}} & \multicolumn{2}{c}{\textbf{Acc AR}} & \multicolumn{2}{c}{\textbf{R}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Setting} & Arab & USA & Arab & USA & EN & AR \\
+\midrule
+Name only, minimal & 77.5 & 76.5 & 69.7 & 56.0 & 70.2 & 39.9 \\
++ English name & -- & -- & 79.1 & 73.0 & -- & 64.5 \\
++ description & 80.7 & 81.2 & 81.0 & 79.6 & 80.9 & 74.4 \\
+Reasoning low & 93.6 & 91.3 & 95.4 & 90.3 & 66.3 & 51.0 \\
+Reasoning medium$^{*}$ & 94.9 & 92.0 & 96.6 & 91.4 & 61.3 & 48.1 \\
+Low + description$^{*}$ & 95.2 & 95.2 & 97.0 & 96.1 & 74.5 & 71.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{(iv) Models.} Table~\ref{tab:models} gives the eleven models with the name-only prompt (\path{results/ladder_models.csv}). Model choice moves level-1 accuracy by 30 points in English (55.9\% to 86.0\% on Arab entities) and by 51 in Arabic on US entities. gpt-5-nano is the weakest of the eleven and gpt-5-mini is among the weakest four. The best model we could afford on all entities, Gemini 3.8 Flash, reaches 81.9\% and 80.9\% at level~1 and 92.0\% and 90.0\% at level +W in English.
+
+\begin{table*}[t]
+\centering
+\caption{Eleven models, name-only prompt, each at its lowest reasoning setting. Accuracy (\%) at the old level and at +W (old\,/\,+W), by prompt language and region; share of asked fields answered right at +W (R, \%), and the English minus Arabic difference in R with a paired 95\% CI. $^{*}$: first 300 entities. Sources: \texttt{results/ladder\_models.csv} and \texttt{results/ladder\_language.csv}.}
+\label{tab:models}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Accuracy, English prompt}} & \multicolumn{2}{c}{\textbf{Accuracy, Arabic prompt}} & \multicolumn{3}{c}{\textbf{Fields right (R)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+\textbf{Model} & Arab & USA & Arab & USA & EN & AR & EN $-$ AR [CI] \\
+\midrule
+gemini-4-hydrogen$^{*}$ & 86.0\,/\,95.9 & 82.1\,/\,90.4 & 86.5\,/\,95.2 & 81.8\,/\,87.5 & 87.8 & 82.9 & $+4.9$ [2.6, 7.4] \\
+gemini-3.8-flash & 81.9\,/\,92.0 & 80.9\,/\,90.0 & 82.6\,/\,90.4 & 80.1\,/\,84.9 & 90.6 & 86.0 & $+4.6$ [3.4, 5.9] \\
+claude-sonnet-5.5$^{*}$ & 76.0\,/\,89.3 & 71.4\,/\,84.0 & 78.9\,/\,88.8 & 76.0\,/\,83.7 & 74.6 & 62.1 & $+12.5$ [8.9, 16.1] \\
+gpt-5 & 74.4\,/\,87.2 & 75.6\,/\,87.9 & 75.1\,/\,85.3 & 73.6\,/\,81.1 & 78.6 & 67.5 & $+11.0$ [9.2, 13.1] \\
+mistral-large-2512 & 74.7\,/\,84.6 & 76.8\,/\,87.3 & 63.5\,/\,70.2 & 67.3\,/\,73.6 & 80.7 & 68.7 & $+12.0$ [10.3, 13.7] \\
+deepseek-v4.1-flash & 73.9\,/\,82.6 & 74.9\,/\,83.5 & 61.5\,/\,67.9 & 48.0\,/\,52.0 & 75.8 & 53.4 & $+22.4$ [20.3, 24.3] \\
+llama-4-maverick & 74.4\,/\,80.8 & 76.4\,/\,83.6 & 64.5\,/\,68.6 & 59.8\,/\,63.3 & 77.8 & 63.3 & $+14.4$ [12.6, 16.3] \\
+gpt-5-mini & 66.8\,/\,77.5 & 65.7\,/\,76.5 & 63.2\,/\,69.7 & 51.1\,/\,56.0 & 70.2 & 39.9 & $+30.3$ [28.2, 32.5] \\
+qwen3.8-flash & 64.8\,/\,73.1 & 65.3\,/\,73.7 & 62.1\,/\,69.2 & 50.0\,/\,54.4 & 62.1 & 41.0 & $+21.1$ [18.9, 23.1] \\
+claude-haiku-5.5 & 63.7\,/\,71.5 & 67.5\,/\,76.6 & 63.2\,/\,69.8 & 51.4\,/\,56.2 & 61.9 & 39.3 & $+22.6$ [20.6, 24.5] \\
+gpt-5-nano & 55.9\,/\,64.3 & 56.3\,/\,65.3 & 52.4\,/\,57.2 & 30.4\,/\,33.6 & 50.3 & 25.5 & $+24.8$ [22.4, 27.0] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Arab world against USA.} With English prompts the two regions stay close under every evaluator and model. For gpt-5-mini the accuracy difference is $+1.1$ points at level~1 and $+1.0$ at +W ($[-1.6, 3.5]$); in fields answered right, Arab entities are 3.8 points \emph{behind} ($[-7.4, 0.2]$), because the model leaves more of their fields empty. For Gemini 3.8 Flash the differences are $+2.0$ $[-0.2, 4.2]$ in accuracy and $+0.8$ $[-1.6, 3.2]$ in fields right (\path{results/report_numbers.txt}, section~I). No model shows a large deficit on Arab entities. The US sample contains many obscure small towns, so this is a statement about these two samples.
+
+\subsection{English against Arabic}
+\label{sec:lang}
+The accuracy columns of Table~\ref{tab:models} suggest that Arabic prompts cost little for strong models, and Table~\ref{tab:steps} even shows Arabic ahead of English at low reasoning (95.4\% against 93.6\%). This contradicted our expectation, and the expectation was right: accuracy is computed over answered fields only, and in Arabic the models answer fewer fields and mostly those of entities they recognize, an easier subset.
+
+The field-level score removes this effect. \path{src/ladder.py} pairs each English run with the Arabic run of the same model and setting, keeps the entities both cover, and computes the shares of right, wrong and empty fields and their difference with a paired bootstrap over entities (\path{results/ladder_language.csv}; last three columns of Table~\ref{tab:models}, Figure~\ref{fig:lang}). English is ahead for every model: by 11 to 30 points for nine of them, and by 5 points for the two Gemini models. For gpt-5-mini 70.2\% of the asked fields are right in English and 39.9\% in Arabic.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/language_gap.png}
+\caption{Share of asked fields answered right, wrong or left empty, at level +W, both regions together. (a) English and Arabic prompt for each model, name-only prompt. (b) gpt-5-mini under the settings of Table~\ref{tab:steps}. ``(300)'': first 300 entities. Drawn by \texttt{src/ladder\_figure.py} from \texttt{results/ladder\_language.csv}.}
+\label{fig:lang}
+\end{figure*}
+
+Three more facts from the same table describe the gap. It is larger for US than for Arab entities in every model (gpt-5-mini: 35.2 against 24.7 points). It is not only empty answers: of the fields gpt-5-mini gets right in English, the Arabic prompt gets 59\% right, 16\% wrong and leaves 25\% empty for Arab entities, and on the fields answered in both languages its accuracy is 89.8\% in English against 73.7\% in Arabic. And it is mostly name recognition: when the Arabic prompt also gives the English name, the gap of gpt-5-mini falls from 30.3 to 5.7 points, and with the description Gemini 3.8 Flash shows no gap (95.6\% against 95.2\%).
+
+Figure~\ref{fig:lang}(b) also corrects the reading of the reasoning experiment. Low reasoning cuts wrong answers from 17\% to 3\% of the asked fields in English, but right answers go from 70\% to 66\%: precision improves, knowledge does not. What raises the share of right answers is a prompt that identifies the entity (81\%) and a stronger model (91\% for Gemini 3.8 Flash).
+
+\subsection{Attribution and voted graph}
+\textbf{Attribution.} Table~\ref{tab:water} in Appendix~\ref{app:extra} assigns every (entity, field) that gpt-5-mini's first run did not get right to the first step that makes it right, in a fixed order (\texttt{attribute} in \path{src/ladder.py}; \path{results/waterfall.csv}). In Arabic the English name alone repairs 39\% and 47\% of the misses (Arab, US). In English, 39\% and 29\% are fields another model gets right, 15\% and 23\% are repaired by the description on fields it does not give away, and about 9\% are right under no step and no model.
+
+\textbf{Voted graph.} On the 300 entities that all eleven models answered, we keep a triple when at least $k$ models give it (\path{results/ladder_vote.csv}). At level +W, gpt-5-mini's own English graph has precision 75.3\% and coverage 55.6\%; the graph of triples that three or more models agree on has 84.3\% and 74.0\%, and five or more 90.1\% and 65.5\%. In Arabic, three or more gives 84.9\% and 66.4\% against 61.8\% and 30.1\% for gpt-5-mini alone. Agreement between models is a usable confidence signal, like agreement between samples.
+
+% =====================================================================
+\section{Analysis and Discussion}
+\subsection{Hand audits of the evaluator}
+\label{sec:audit}
+An evaluator that accepts more answers is only better if the answers it newly accepts are right. Table~\ref{tab:audit} gives three audits; counts are recomputed from the labelled files by \path{src/report_numbers.py} (section~E).
+
+\textbf{Level 1.} In the first study we checked 100 name decisions (\path{results/audit_sample.csv}). On the 93 we could decide, the evaluator agreed 86\% of the time, with 10 right answers marked incorrect against 3 wrong ones accepted.
+
+\textbf{Levels 2 and 3.} We drew 100 changed verdicts of gpt-5-mini balanced over the four reasons, and 64 more Wikipedia changes (\path{results/audit_v2_sample.csv}, \path{results/audit_v2_wikipedia_extra.csv}). Hierarchy changes are right in 61 of 64 cases. Of 100 Wikipedia changes, 78 are clearly right, 4 are wrong (a country accepted for a birthplace, ``Indiana County'' for ``Indian River County''), and 18 are supported by the article but stretch the relation (``research'' as the industry of a university; ``writer'' for a musician who wrote some columns). The +W column is therefore an upper reading. Counting only the clearly right changes (88\% in English, 68\% in Arabic) gives a lower reading for gpt-5-mini of 76.4\% and 75.4\% in English (Arab, USA) and 67.8\% and 54.6\% in Arabic (section~F). Between the two readings, the evaluator accounted for about 10 points of the missing accuracy in English and 3.5 to 6.5 in Arabic.
+
+\textbf{Name judge by language.} The judge decides 36\% of gpt-5-mini's correct name answers in Arabic but 22\% in English (section~G), so we audited 60 judge-accepted answers per language (\path{results/audit_judge_lang.csv}). It had accepted 12 wrong Arabic answers (20\%; ``rapper'' for a ra\"i singer, a wrong founder's name) against 1 wrong English one. Removing that share would lower gpt-5-mini's Arabic accuracy by about 3.5 points (63.2\% to 59.9\% for Arab entities, level~1) and its English accuracy by 0.2. We did not change the scores: every Arabic number in this report, including those of the first study, is slightly too high, and the true English--Arabic gap is a little larger than Table~\ref{tab:models} shows.
+
+\begin{table}[t]
+\centering
+\caption{Hand audits. Right, arguable and wrong refer to the evaluator's decision to accept the answer.}
+\label{tab:audit}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Decisions audited} & $n$ & Right & Arg. & Wrong \\
+\midrule
++H: place ancestor & 26 & 26 & 0 & 0 \\
++H: superclass & 31 & 29 & 1 & 1 \\
++H: parent school & 7 & 6 & 0 & 1 \\
++W: English answers & 50 & 44 & 4 & 2 \\
++W: Arabic answers & 50 & 34 & 14 & 2 \\
+\midrule
+Name judge, English & 60 & 58 & 1 & 1 \\
+Name judge, Arabic & 60 & 46 & 2 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What changed in our conclusions}
+Four statements of our progress report and first draft do not survive the second part, and we correct them here.
+\begin{itemize}
+\item We wrote that the retrieval run (97--100\% accuracy with Wikidata facts in the prompt) shows that closed-book errors are knowledge errors and not matching artifacts. It only shows that the evaluator recognizes Wikidata's own values. It cannot show what happens to true answers that Wikidata lacks, and those cost about 10 points.
+\item We wrote that the reported accuracies were slightly below the true values. For English they were about 10 points below.
+\item We chose minimal reasoning ``to measure recall''. It measured guessing as well: a sixth of the asked fields received a wrong answer that the same model withholds when allowed to reason briefly.
+\item We compared languages by accuracy. The comparison holds for the first study (Arabic was lower there too), but it understates the gap and can reverse it; the field-level score should be used.
+\end{itemize}
+What survives: popularity is the strongest predictor of knowledge, English accuracy is the same for the Arab world and the US control, the model abstains more on obscure Arab entities, and Arabic prompts hurt US entities most.
+
+\subsection{Model errors}
+The errors that remain after all steps fall into a few patterns (examples from gpt-5-mini, \path{results/items_v2.csv}). \emph{Plausible defaults:} famous capitals replace actual birthplaces (Hosni Mubarak ``born in Cairo''), the long-tail failure of prior work. \emph{Namesakes:} with only a name, the model describes Joseph Aoun the university president, not the Lebanese president; the description fixes this. \emph{Wrong identity in Arabic:} birth years of US people fall from 88\% correct in English to 37\% in Arabic (Table~\ref{tab:rel}). Dates do not depend on language, so this is not a matching problem: of the years the model gets right in English for US entities, a third become a different year in Arabic (1885 for someone the English prompt places in 1925). The model answers about someone else whose name transliterates the same way.
+
+\textbf{Candidate statements for Wikidata.} Of the answers of the first study that Wikidata cannot check at all, Wikipedia supports 1,767 and contradicts 208 (\path{results/report_numbers.txt}, section~A). With the 1,474 answers that Wikidata's lists lack but Wikipedia supports, these are candidate statements for Wikidata, each with a quote; all need a human check before any use.
+
+\subsection{Limitations}
+\textbf{Evaluation.} Level +W depends on an LLM verifier and is an upper reading; our lower reading rests on 100 audited changes. The audits of the second part (284 decisions) were labelled by our AI assistant with written criteria and have not yet been relabelled by a second person. Wikipedia is not independent of the models, which were trained on it, nor of Wikidata: ``supported by Wikipedia'' is the right test for an incomplete list, not proof of truth. Wikipedia evidence is richer for US entities and in English (the verifier's recall in calibration was 0.83 for Arab against 0.94 for US entities), so +W under-credits Arab entities and Arabic answers, while the name judge over-credits Arabic answers. The judge (gpt-5-mini) and the verifier (Claude Haiku 5.5) each belong to a family that is also evaluated. One judge verdict was entered by hand, because the provider's content filter refused that call.
+
+\textbf{Design.} The sample is small per cell and restricted to entities with Arabic labels; the USA is a single, very well-covered control with many small towns. Models were compared at their lowest reasoning setting, which is not the same thing for every model, and two models and two settings cover 300 entities only. The reasoning experiment was done on one model; a run on Gemini 3.8 Flash was started and not completed for lack of credit (Appendix~\ref{app:path}). The description prompt leaks answers, so only its safe-field numbers speak about knowledge.
+
+\subsection{Ethical considerations}
+All data are public Wikidata statements and Wikipedia text, but many entities are living people, and an LLM-generated graph can attach false facts to real names. We release the graph with its verification status and confidence, and we do not recommend adding unverified triples to Wikidata. Our results caution against two simple narratives. ``LLMs know less about the Arab world'' is not what we measure in English: the gap is in how often models answer, not in how often they are right. ``Arabic works as well as English'' is what accuracy alone would suggest for strong models, and it is wrong for nine of eleven: an Arabic speaker gets fewer answers, and the evaluation tools themselves are more lenient in Arabic.
+
+% =====================================================================
+\section{Conclusion}
+We built verified knowledge graphs of what eleven LLMs say about 1,090 Arab and US entities, in English and Arabic. The first measurement, 67\% accuracy for gpt-5-mini, was low for reasons we could separate: an evaluator that treated Wikidata as complete (about 10 points), a reasoning setting that made the model guess, Arabic names it did not recognize, US town names it confused, and a weak model. With these removed, the best affordable model answers 91\% of the asked fields right in English and 86\% in Arabic from the name alone. Three findings hold across all of this: with English prompts, models are as accurate about the Arab world as about the US control; English prompts beat Arabic prompts, by a wide margin for most models and a small one for the strongest; and a single accuracy number can hide both an evaluator's errors and a model's silence. Future work should relabel our audits with a second annotator, complete the reasoning experiment on a strong model, add a second control region and Arabic-centric models, and feed verified statements and Arabic labels back to Wikidata.
+
+% =====================================================================
+%  References
+% =====================================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% =====================================================================
+%  Appendices
+% =====================================================================
+\clearpage
+\onecolumn
+\appendix
+
+\section{Contribution Statement}
+\begin{itemize}
+  \item \textbf{Sergay Ounanian:} project design, data pipeline (sampling, prompting, verification), experiments and analysis of the first study, Methodology and Experiments sections.
+  \item \textbf{Kevork Basdajian:} evaluator audit of the first study (hand-labelling 100 decisions), baselines and bootstrap statistics, Related Work, Limitations and Ethics sections.
+  \item \textbf{Boghos Sherbetjian:} live demo, poster, code repository (README, requirements, reproduction check); second part of the study (diagnosis of the low scores, additional models, prompt and reasoning variants, evaluator levels 2 and 3, English--Arabic analysis).
+  \item All three members reviewed the full report and can present every part of the work.
+\end{itemize}
+
+\section{AI Use Statement}
+We used Claude (Anthropic) as a coding and writing assistant throughout the project: to write and debug the data collection, prompting, evaluation and analysis scripts, to run the experiments, to produce the figures, and to draft the text of this report and of the progress update. For the 100-item evaluator audit of the first study, Claude proposed a first pass of labels, which we then checked and corrected by hand. In the second part, Claude planned the experiments with us, wrote and reviewed the code, ran the experiments, and produced the labels of the three new audits (284 decisions, Table~\ref{tab:audit}) following written criteria; these labels have not yet been relabelled by a second person, which we state as a limitation. We reviewed the code, the results and the text, and we are responsible for the content.
+
+LLMs are also the subject and part of the method. The eleven models of Table~\ref{tab:models} are the subject of the study. gpt-5-mini is used inside the evaluation as the entity-matching judge, and Claude Haiku 5.5 as the Wikipedia verifier (Section~\ref{sec:verify}); both are also among the evaluated models.
+
+\section{Prompts}
+\label{app:prompt}
+English prompt for a person (system message: ``You answer factual questions from your own knowledge. Reply with a single JSON object only.''). The Arabic prompt is a translation, uses the Arabic label and asks for all values in Arabic. For the retrieval runs, the Wikidata facts are prepended.
+\begin{small}
+\begin{verbatim}
+Give facts about the person "<label>".
+Return a JSON object with exactly these keys:
+- "country_of_citizenship": list of countries
+- "date_of_birth": year (integer)
+- "place_of_birth": city/place
+- "date_of_death": year (integer), null if alive
+- "place_of_death": city/place, null if alive
+- "occupation": list
+- "educated_at": list of schools/universities
+- "position_held": list of positions/offices
+Use null (not a sentence) for anything you do not know, and do not guess wildly.
+Write all values in English.
+\end{verbatim}
+\end{small}
+Prompt variants change only how the entity is named in the first line (\path{src/prompts.py}):
+\begin{small}
+\begin{verbatim}
+name only     EN: "<English label>"          AR: "<Arabic label>"
+English name  EN: (same as name only)        AR: "<Arabic label> (<English label>)"
+description   EN: "<English label>" (<description>)
+              AR: "<Arabic label>" (<English label>, <description>)
+\end{verbatim}
+\end{small}
+The Wikipedia verifier receives the entity's name, the two article texts and a numbered list of at most 40 claims (relation and answer), and returns for each claim a verdict and, when supported, a quote copied from the article (\texttt{prompt} in \path{src/wiki.py}).
+
+\section{Where every number comes from}
+\label{app:prov}
+Table~\ref{tab:prov} maps each table and figure to the script that computes it, the files it reads and the file it writes. All commands run offline from a clone of the repository (Python 3.13, \texttt{pip install -r requirements.txt}); \path{results/items_v2.csv} is not committed because of its size and is rebuilt by the first command.
+
+\begin{table}[h!]
+\centering
+\caption{Provenance of the tables and figures.}
+\label{tab:prov}
+\small
+\begin{tabular}{p{2.5cm}p{4.1cm}p{4.7cm}p{4.0cm}}
+\toprule
+\textbf{Item} & \textbf{Computed by} & \textbf{Reads} & \textbf{Writes} \\
+\midrule
+Table~\ref{tab:main} & \path{src/evaluate.py}, \path{src/analyze.py}, \path{src/baseline.py}, \path{src/rag_eval.py} & the four answer files of the first study in \path{data/raw/}, \path{data/gold.jsonl}, \path{data/judge_cache.json} & \path{results/items.csv}, \path{results/summary_region.csv}, \path{results/rag.csv} \\
+Region intervals, Section~\ref{sec:first} & \path{src/stats.py} & \path{results/items.csv} & \path{results/bootstrap.csv} \\
+Figure~\ref{fig:pop} & \path{src/analyze.py} & \path{results/items.csv} & \path{figures/popularity.png} \\
+Tables~\ref{tab:eval}, \ref{tab:steps} (accuracy) & \path{src/ladder.py} (\texttt{evaluator\_table}) & all 38 files in \path{data/raw/}, \path{data/hier.json}, \path{data/wp_verdicts.json}, \path{data/judge_cache.json} & \path{results/items_v2.csv}, \path{results/ladder_evaluator.csv} \\
+Prompt differences, Section~\ref{sec:why} & \path{src/ladder.py} (\texttt{prompt\_table}) & \path{results/items_v2.csv} (in memory) & \path{results/ladder_prompt.csv} \\
+Table~\ref{tab:models} (accuracy) & \path{src/ladder.py} (\texttt{models\_table}) & same & \path{results/ladder_models.csv} \\
+Table~\ref{tab:models} (R, gap), Table~\ref{tab:steps} (R), Section~\ref{sec:lang} & \path{src/ladder.py} (\texttt{language\_table}) & same & \path{results/ladder_language.csv} \\
+Figure~\ref{fig:lang} & \path{src/ladder_figure.py} & \path{results/ladder_language.csv} & \path{figures/language_gap.png} \\
+Table~\ref{tab:water} & \path{src/ladder.py} (\texttt{waterfall}) & same as Table~\ref{tab:eval} & \path{results/waterfall.csv} \\
+Voted graph & \path{src/ladder.py} (\texttt{vote\_table}) & same & \path{results/ladder_vote.csv} \\
+Verifier calibration & \path{src/wiki.py} (\texttt{calibrate}) & Wikipedia articles, \path{data/gold.jsonl} & \path{results/wp_calibration.csv} \\
+Table~\ref{tab:audit} & \path{src/report_numbers.py} (section E) & the three hand-labelled audit files in \path{results/} & \path{results/report_numbers.txt} \\
+Counts and shares quoted in the text & \path{src/report_numbers.py} (sections A--J) & \path{results/items_v2.csv}, \path{results/ladder_evaluator.csv}, \path{data/wp_verdicts.json} & \path{results/report_numbers.txt} \\
+Cost & \path{src/budget.py} (reads the key's usage from the provider) & -- & \path{docs/budget_log.csv} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Commands:
+\begin{small}
+\begin{verbatim}
+python -m pytest tests -q        # first-study numbers reproduce, frozen files unchanged
+python src/ladder.py             # re-scores all 38 answer files; writes results/ladder_*.csv
+python src/report_numbers.py     # writes results/report_numbers.txt
+python src/ladder_figure.py      # draws Figure 3
+\end{verbatim}
+\end{small}
+\noindent\textbf{How a number is built, by example.} The 77.5 in Table~\ref{tab:eval} is obtained as follows. \path{src/extract.py} asked gpt-5-mini about each entity in English and stored the raw JSON answers in \path{data/raw/gpt-5-mini_en.jsonl}. \path{src/evaluate.py} split each answer into items, compared each item with the gold values of \path{data/gold.jsonl}, and asked the name judge about the pairs that did not match (verdicts in \path{data/judge_cache.json}): for the 548 Arab entities this gives 2,023 correct and 1,005 incorrect items, $2023/3028 = 66.8\%$. \path{src/hier.py} then finds, among the incorrect items, those that name an ancestor of a gold value in \path{data/hier.json}, and \path{src/wiki.py} looks up the remaining incorrect items in \path{data/wp_verdicts.json}; items found there as supported with a verified quote become correct. This moves 323 items from incorrect to correct, $2346/3028 = 77.5\%$. The denominators do not change, because abstentions and unverifiable answers are never touched. The interval on a difference such as $+9.3$ comes from resampling the 548 entities 1,000 times with the two levels kept paired.
+
+\section{How we got there, step by step}
+\label{app:path}
+This appendix records the path in the order we walked it, including what did not work. The working log, with the exact command, cost and verdict of every experiment, is \path{docs/IMPROVEMENT_LOG.md}.
+
+\textbf{1. Freezing the first study.} Before changing anything we wrote tests that re-score the four original answer files without network access and compare every published column, and tests that compare the protected files with the commit of the progress report. This turned ``the old numbers'' into something a later change could not silently move.
+
+\textbf{2. Diagnosis.} We read the scored answers of the first study by relation, by type and by language, and reread the hand audit. This gave the four hypotheses of Section~\ref{sec:why}; the share of errors in list-valued relations, for example, is 71\% in English and 60\% in Arabic.
+
+\textbf{3. Forecasts.} For each hypothesis we wrote what we expected before running the experiment (Table~\ref{tab:forecast}). Two of five forecasts missed, in opposite directions.
+
+\begin{table}[h!]
+\centering
+\caption{Forecasts written before the experiments, and outcomes.}
+\label{tab:forecast}
+\small
+\begin{tabular}{p{3.6cm}p{5.0cm}p{7.2cm}}
+\toprule
+\textbf{Step} & \textbf{Forecast} & \textbf{Outcome} \\
+\midrule
+Hierarchy (+H) & $+2$ to $+4$ points & $+0.4$ to $+1.6$: too optimistic; a place hierarchy matters less than incomplete lists \\
+Wikipedia (+W) & $+4$ to $+8$ points more & $+9$ in English, $+4.5$ to $+6$ in Arabic for gpt-5-mini \\
+Prompt variants & largest gain on US entities in Arabic and on US cities & confirmed: $+17$ points for US entities in Arabic, $+30$ on US cities; elsewhere the description mostly leaks \\
+Reasoning effort & a few points & $+12$ to $+31$ accuracy points: far too low, and of a different kind (fewer wrong answers, not more right ones) \\
+Stronger models & well above gpt-5-mini & confirmed: $+15$ to $+19$ in English for the Gemini models \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{4. Pilots.} Every candidate model answered 20 entities first. The pilots changed the plan in four ways. The Claude 5.5 models reason by default (about 380 tokens per answer for Haiku), so we switched reasoning off or to the lowest accepted level. Mistral Large 4 spent about 1,400 reasoning tokens per answer at every setting and 35 of 40 answers were cut off; we replaced it with mistral-large-2512. Gemini 4 Hydrogen would have cost about \$9 on all entities, so it was run on 300. And parallel runs failed with HTTP 402 until every call carried an output-token cap, because the provider reserves the maximum possible cost of each open call. Discarded pilot answers are kept in \path{data/pilot/} and are not scored.
+
+\textbf{5. Answers.} 30 new answer files were collected, then six more after the first tables: low reasoning on all entities (replacing the two 300-entity files), low reasoning with description, and Gemini 3.8 Flash with description. This leaves 34 new files. Each file was checked for one record per entity, no entity failed after retries, at most four unparsed answers, and none cut off.
+
+\textbf{6. Hierarchy rules.} The first version changed 337 verdicts. Reading the changes showed three kinds of false match: ``New York City'' matched to the state, the first part of ``University of California, Berkeley'' matched to the UC system, and generic superclasses of an organization's type. We tightened the rules (exact matches only, one superclass level for types, splits only at brackets for schools) and the count fell to 249.
+
+\textbf{7. Verifier calibration, then use.} The verifier was calibrated on 40 entities against thresholds fixed in advance (false support at most 3\%, quote check at least 95\%) and only then applied: 50,082 distinct claims, 2,472 calls. 11,579 claims were supported with a verified quote, 13,128 contradicted, 25,375 not mentioned; 142 ``supported'' verdicts were downgraded because the quote was not in the article (\path{results/report_numbers.txt}, section~H).
+
+\textbf{8. One refused judge call.} \path{src/ladder.py} refuses to produce tables while any name pair has no judge verdict (previously a failed call silently counted as incorrect). One pair was refused by the provider's content filter every time; we entered that single verdict by hand (``no match'', an Arabic answer meaning ``film industry'' against the gold values ``electronics industry'' and ``television'').
+
+\textbf{9. First summary, and its error.} Our first summary of the second part led with accuracy: 93.6\% for gpt-5-mini at low reasoning, with Arabic at 95.4\%. One of us objected that English should be well ahead of Arabic. Checking the committed data showed the objection was right and the summary misleading: accuracy ignored the fields left empty. We added the field-level score, the paired English--Arabic table and Figure~\ref{fig:lang}. The same check showed that low reasoning does not raise the share of right answers in English, which changed how we describe that experiment.
+
+\textbf{10. Judge audit.} Since the judge decides a larger share of Arabic answers, we audited it by language. It is far more lenient in Arabic: 12 wrong acceptances in 60 against 1 (Table~\ref{tab:audit}). We report the bias and did not rescore, because the same judge produced the numbers of the first study.
+
+\textbf{11. An experiment we could not finish.} We wanted to test reasoning on the best affordable model. For Gemini 3.8 Flash the ``low'' setting produces no reasoning tokens at all, so it tests nothing; ``medium'' does (about 410 tokens per answer). The medium run stopped at 53 of 300 entities when the provider account ran out of credit. Its answers are in \path{data/pilot/} and are not scored.
+
+\section{Budget}
+\label{app:budget}
+Spending was read from the provider key after every step (\path{src/budget.py}, \path{docs/budget_log.csv}).
+\begin{table}[h!]
+\centering
+\caption{Cost of the second part (US\$, OpenRouter key limited to \$25).}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Step} & \textbf{Cost} \\
+\midrule
+Pilots and 30 answer files & 12.84 \\
+Verifier calibration and name judge for those files (27,122 pairs) & 1.98 \\
+Refused judge call, retries & 0.02 \\
+Six further answer files & 3.58 \\
+Name judge for those files (1,933 pairs) & 0.13 \\
+Wikipedia verifier, all passes & 3.25 \\
+Gemini 3.8 Flash reasoning pilots and the stopped run & 0.19 \\
+\midrule
+Total & 21.99 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Additional tables and figures}
+\label{app:extra}
+\begin{table}[h!]
+\centering
+\caption{gpt-5-mini settings at both evaluator levels (accuracy \%, old\,/\,+W). $^{*}$: first 300 entities. From \texttt{results/ladder\_evaluator.csv}.}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Setting} & EN, Arab & EN, USA & AR, Arab & AR, USA \\
+\midrule
+Name only, minimal reasoning & 66.8\,/\,77.5 & 65.7\,/\,76.5 & 63.2\,/\,69.7 & 51.1\,/\,56.0 \\
++ English name in the Arabic prompt & -- & -- & 70.6\,/\,79.1 & 65.8\,/\,73.0 \\
++ description & 69.7\,/\,80.7 & 70.9\,/\,81.2 & 73.1\,/\,81.0 & 71.8\,/\,79.6 \\
+Reasoning low & 80.0\,/\,93.6 & 77.5\,/\,91.3 & 85.6\,/\,95.4 & 82.2\,/\,90.3 \\
+Reasoning medium$^{*}$ & 79.7\,/\,94.9 & 77.1\,/\,92.0 & 86.8\,/\,96.6 & 81.4\,/\,91.4 \\
+Reasoning low + description$^{*}$ & 81.4\,/\,95.2 & 83.2\,/\,95.2 & 87.5\,/\,97.0 & 85.8\,/\,96.1 \\
+\midrule
+gemini-3.8-flash + description & 83.9\,/\,94.0 & 86.5\,/\,95.9 & 86.9\,/\,94.9 & 91.6\,/\,96.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Fields gpt-5-mini did not get right in the first study, by the first step that makes them right (\% of such fields; first row: their number). ``Leaked'': the description contains the answer. A field with several values counts as right if one value is right, so the evaluator steps look smaller here than in Table~\ref{tab:eval}.}
+\label{tab:water}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{English}} & \multicolumn{2}{c}{\textbf{Arabic}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{First step that fixes it} & Arab & USA & Arab & USA \\
+\midrule
+Fields not right ($n$) & 866 & 901 & 1,473 & 1,910 \\
+\midrule
+Hierarchy (+H) & 1.0 & 1.1 & 0.4 & 0.4 \\
+Wikipedia (+W) & 6.2 & 6.8 & 2.9 & 1.7 \\
+English name & -- & -- & 39.1 & 47.3 \\
+Description, safe field & 14.8 & 23.1 & 7.6 & 10.9 \\
+Description, leaked & 25.0 & 24.8 & 13.3 & 10.1 \\
+More reasoning & 4.6 & 6.8 & 2.2 & 6.2 \\
+Another model & 38.6 & 28.5 & 26.7 & 14.4 \\
+No step, no model & 9.7 & 8.9 & 7.8 & 9.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{First study: accuracy (\%) by relation for gpt-5-mini, and for the majority baseline (Maj, both regions), level-1 evaluator. From \texttt{results/summary\_field.csv}.}
 \label{tab:rel}
 \small
-\setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{llccccc}
 \toprule
  & & \multicolumn{2}{c}{\textbf{EN}} & \multicolumn{2}{c}{\textbf{AR}} & \\
@@ -268,115 +644,12 @@ EN $-$ AR & Arab & Abst & $\mathbf{-20.3}$ [$-24.7$, $-16.3$] \\
 \end{tabular}
 \end{table}
 
-\textbf{Self-consistency.} Figure~\ref{fig:cons} shows that agreement across samples predicts correctness. Answers that all five resamples repeat (49\% of checkable answers) are 86.9\% correct; answers that no resample repeats are 28.7\% correct. Keeping only 5/5 triples would thus raise the precision of the graph from 66\% to 87\% at half the size.
-
-\begin{figure}[t]
+\begin{figure}[h!]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/consistency.png}
-\caption{Accuracy of English gpt-5-mini answers by the number of five resamples that repeat them.}
+\includegraphics[width=0.42\textwidth]{figures/consistency.png}\hfill
+\includegraphics[width=0.55\textwidth]{figures/kg_example.png}
+\caption{Left: accuracy of English gpt-5-mini answers by the number of five resamples that repeat them (first study). Right: a fragment of the extracted graph; edge colour is the verification status and the number in brackets is self-consistency. Amman was named as the place of birth and became a hop-1 entity.}
 \label{fig:cons}
 \end{figure}
-
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.78\textwidth]{figures/kg_example.png}
-\caption{A fragment of the extracted graph (English prompt, gpt-5-mini). Edge colour is the verification status and the number in brackets is self-consistency (resamples out of 5 that repeat the answer). Amman was named as the place of birth and became a hop-1 entity. The UC Berkeley professorship is true but absent from Wikidata, so it is ``unverifiable''.}
-\label{fig:kg}
-\end{figure*}
-
-\textbf{Graph expansion.} Of the 300 sampled mentions, 83.3\% (Arab) and 84.7\% (US) link to a Wikidata entity. The 150 hop-1 entities are more popular than the seeds (60 are high-popularity cities such as Riyadh or Miami), and their accuracy is correspondingly higher (Table~\ref{tab:hop}). The final graph has 16,226 triples about 1,153 subjects from gpt-5-mini, of which 6,901 have an object linked to a Wikidata item; each triple carries its status and, for English seeds, its consistency score (Figure~\ref{fig:kg}).
-
-\begin{table}[t]
-\centering
-\caption{Seeds versus hop-1 entities (gpt-5-mini): number of entities and accuracy (\%).}
-\label{tab:hop}
-\small
-\begin{tabular}{llcccc}
-\toprule
- & & \multicolumn{2}{c}{\textbf{Seeds}} & \multicolumn{2}{c}{\textbf{Hop 1}} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-\textbf{Region} & \textbf{Lang} & $n$ & Acc & $n$ & Acc \\
-\midrule
-Arab & EN & 548 & 66.8 & 63 & 72.5 \\
-Arab & AR & 548 & 63.2 & 63 & 74.8 \\
-USA & EN & 542 & 65.7 & 87 & 79.6 \\
-USA & AR & 542 & 51.1 & 87 & 68.4 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-% =====================================================================
-\section{Analysis and Discussion}
-\subsection{Error analysis}
-\textbf{Evaluator audit.} We manually checked 100 entity-valued decisions (stratified by region, language and status). On the 93 items we could decide, the evaluator agrees with us 86\% of the time. Its errors are mostly conservative: 10 answers marked incorrect are in fact right, against 3 false positives. The false negatives are true facts missing from Wikidata (``Secretary-General of the PJD'' for Saadeddine Othmani, ``Mayor of Portsmouth'' for Charles M.\ Dale), answers at a different level of detail (``financial services'' for a bank, ``university'' for ``private university''), and one wrong Wikidata value. The false positives come from lenient matching (``Somerset County, Pennsylvania'' accepted through the state name) and a judge that accepted a hedged answer. The reported accuracies are therefore close to, and slightly below, the true values.
-
-\textbf{Model errors.} The remaining errors fall into a few patterns. (i) \emph{Ambiguous names}: with only a name, the model sometimes describes a namesake, for example Joseph Aoun the Northeastern University linguist instead of the Lebanese president, or Pembroke in Malta instead of the US town. (ii) \emph{Plausible defaults}: famous capitals replace actual birthplaces (Hosni Mubarak ``born in Cairo'', King Faisal ``died in Ta'if''), which is the long-tail failure seen in prior work. (iii) \emph{Granularity}: ``Rif Dimashq Governorate'' where Wikidata records a subdistrict. (iv) \emph{Collective founders}: for Arab organizations the model often names a group (``Jordanian government'', ``Saudi shareholders''); 14 of the 20 descriptions of this kind that could not be linked come from Arab entities. For US organizations, the unlinked founders are instead specific personal names with no Wikidata item (13 of 14), mostly executives who did not found the company (Stephen Herrod for VMware, Matthew Glotzbach for Vimeo), a typical hallucination, and occasionally real co-founders that Wikidata lacks (Steve Fredette for Toast).
-
-\textbf{Why Arabic prompts hurt US entities.} Dates do not depend on language, so the drop for US birth years from 88\% (English) to 37\% (Arabic) cannot be a matching problem. When we restrict to facts the model gets right in English, it reproduces only 47\% of them in Arabic for Arab entities and 37\% of the years for US entities, and 32\% of those US years become wrong values. Inspection shows that the Arabic answers are often years of a different person or period (1885 for someone the English prompt correctly places in 1925): the model fails to identify which American is meant by the Arabic transliteration and answers about someone else. For Arab entities the Arabic label is the native name, so the gap is small. The knowledge is there; access to it depends on the script of the name.
-
-\subsection{Ablations}
-\begin{itemize}
-  \item \textbf{Language}: switching from English to Arabic costs 3.6 points of accuracy for Arab entities and 14.6 for US entities, and raises abstention by about 20 points for both (Table~\ref{tab:ci}).
-  \item \textbf{Model size}: gpt-5-nano loses 5--21 points of accuracy against gpt-5-mini (Table~\ref{tab:main}); the drop is largest in Arabic.
-  \item \textbf{Retrieval}: adding Wikidata facts to the prompt removes almost all errors and abstentions (Table~\ref{tab:main}), so retrieval is the fix when the source exists.
-  \item \textbf{Easy relations}: removing country and citizenship (which the baseline often guesses) leaves English accuracy at 62.0\% (Arab) and 61.4\% (US), so the regional parity is not driven by easy relations.
-\end{itemize}
-
-\subsection{What the model can add to Wikidata}
-Arabic Wikidata is the weaker resource for US entities: 17.4\% of the values in US gold facts have no Arabic label, against 3.7\% for Arab facts. Matched Arabic answers provide candidate Arabic labels for 27 of these values. Of the 1,365 English answers Wikidata cannot verify, 322 are repeated in all five samples; these are candidate new facts (e.g.\ the headquarters of a Syrian university), to be checked by a human before any use.
-
-\subsection{Limitations}
-Wikidata is incomplete and sometimes wrong, so ``incorrect'' partly measures Wikidata coverage, as the audit confirms. Our sample is small per cell (as few as 9 entities), restricted to entities with Arabic labels, and the USA is a single, very well-covered control; a European or South Asian control would show whether the patterns are specific to the Arab world. Popularity is measured by sitelinks, which reflect Wikipedia rather than the model's training data. We test two models from one provider, with one prompt per language and no description to disambiguate names. The LLM judge comes from the same family as the tested model, and the audit covers only 100 items. Expansion was one hop on a 300-mention sample because of Wikidata rate limits.
-
-\subsection{Ethical considerations}
-All data are public Wikidata statements, but many entities are living people, and an LLM-generated graph can attach false facts to real names (wrong citizenship, invented positions). We therefore release the graph with its verification status and confidence, and we do not recommend adding unverified triples to Wikidata. Our results also caution against a simple ``LLMs know less about the Arab world'' narrative: the gap in English is in recall rather than accuracy, and the larger risk for Arabic speakers is the language of the query. Finally, choosing what counts as ``the Arab world'' and grouping countries into subregions involves judgment; we follow the Arab League membership minus the Comoros, Djibouti and Somalia.
-
-% =====================================================================
-\section{Conclusion}
-We built a verified knowledge graph of what GPT-5 models say about 1,091 Arab and US entities, in English and Arabic. In English, gpt-5-mini is as accurate about the Arab world as about the US, but knows less about obscure Arab entities and says so more often. In Arabic, accuracy falls, and falls much more for US entities, because the model often cannot resolve a transliterated name. Popularity is the strongest predictor of knowledge, self-consistency is a useful free confidence score, and retrieval from Wikidata closes most of the gap. Future work should add more models (including Arabic-centric ones such as Jais), more control regions, descriptions to disambiguate names, deeper expansion, and a larger human audit, and should feed verified new facts and Arabic labels back to Wikidata.
-
-% =====================================================================
-%  References
-% =====================================================================
-\bibliographystyle{plainnat}
-\bibliography{references}
-
-% =====================================================================
-%  Appendices
-% =====================================================================
-\clearpage
-\onecolumn
-\appendix
-
-\section{Contribution Statement}
-\begin{itemize}
-  \item \textbf{Sergay Ounanian:} project design, data pipeline (sampling, prompting, verification), experiments and analysis, Methodology and Experiments sections.
-  \item \textbf{Kevork Basdajian:} evaluator audit (hand-labelling 100 decisions), baselines and bootstrap statistics, Related Work, Limitations and Ethics sections.
-  \item \textbf{Boghos Sherbetjian:} live demo, poster, code repository (README, requirements, reproduction check).
-  \item All three members reviewed the full report and can present every part of the work.
-\end{itemize}
-
-\section{AI Use Statement}
-We used Claude (Anthropic) as a coding and writing assistant throughout the project: to write and debug the data collection, prompting, evaluation and analysis scripts, to run the experiments, to produce the figures, to draft the text of this report and the progress update, and to propose a first pass of labels for the 100-item evaluator audit, which we then checked and corrected by hand. We reviewed the code, the results and the text, and we are responsible for the content. The OpenAI models gpt-5-mini and gpt-5-nano are the subject of the study, and gpt-5-mini is also used inside the evaluation pipeline as an entity-matching judge, as described in Section~3.
-
-\section{Prompt}
-English prompt for a person (system message: ``You answer factual questions from your own knowledge. Reply with a single JSON object only.''). The Arabic prompt is a translation, uses the Arabic label and asks for all values in Arabic. For the retrieval runs, the Wikidata facts are prepended.
-\begin{small}
-\begin{verbatim}
-Give facts about the person "<label>".
-Return a JSON object with exactly these keys:
-- "country_of_citizenship": list of countries
-- "date_of_birth": year (integer)
-- "place_of_birth": city/place
-- "date_of_death": year (integer), null if alive
-- "place_of_death": city/place, null if alive
-- "occupation": list
-- "educated_at": list of schools/universities
-- "position_held": list of positions/offices
-Use null (not a sentence) for anything you do not know, and do not guess wildly.
-Write all values in English.
-\end{verbatim}
-\end{small}
 
 \end{document}

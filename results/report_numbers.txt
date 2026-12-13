@@ -1,0 +1,138 @@
+== A. evaluator changes by reason
+                  baseline runs  all runs
+reason                                   
+wikipedia_new              1767     14270
+wikipedia                  1474     13936
+wikipedia_contra            208      1388
+class_super                 185      1342
+place_ancestor               50       521
+part_of                      14       125
+
+== B. Wikipedia changes by field (gpt-5-mini en + ar)
+                                incorrect_before  flipped  share
+field                                                           
+occupation                                   848      252   0.30
+industry                                     407      251   0.62
+instance_of                                  198      143   0.72
+position_held                                279      101   0.36
+founded_by                                   185       30   0.16
+located_in_administrative_unit               267       27   0.10
+inception                                    170       27   0.16
+country_of_citizenship                       158       25   0.16
+educated_at                                  544       23   0.04
+place_of_birth                               422       11   0.03
+headquarters_location                         77        7   0.09
+date_of_birth                                264        7   0.03
+place_of_death                               171        6   0.04
+population                                   105        4   0.04
+country                                       85        4   0.05
+coordinates                                  138        0   0.00
+date_of_death                                 93        0   0.00
+
+== C. answer counts (status), minimal vs low reasoning
+status                                correct  incorrect  abstain
+run                          region                              
+gpt-5-mini_en                arab        2023       1005      437
+                             control     2732       1428      289
+openai_gpt-5-mini_en_eff-low arab        1935        485      900
+                             control     2766        804      776
+gpt-5-mini_ar                arab        1293        754     1006
+                             control     1409       1350     1058
+openai_gpt-5-mini_ar_eff-low arab        1430        240     1314
+                             control     2182        473     1188
+
+== D. city accuracy (v1, v2, v2 on fields the description does not contain)
+                                                     acc_v1  acc_v2  acc_v2_safe
+run                                         region                              
+gpt-5-mini_en                               arab      0.708   0.746        0.590
+                                            control   0.571   0.592        0.493
+openai_gpt-5-mini_en_desc                   arab      0.712   0.771        0.584
+                                            control   0.873   0.894        0.782
+openai_gpt-5-mini_en_eff-low                arab      0.855   0.931        0.896
+                                            control   0.752   0.776        0.701
+google_gemini-3.8-flash_en_eff-minimal      arab      0.856   0.912        0.877
+                                            control   0.650   0.668        0.630
+google_gemini-3.8-flash_en_desc_eff-minimal arab      0.888   0.943        0.901
+                                            control   0.971   0.993        0.984
+
+== E1. audit_v2_sample: reason x human
+human           n  u   y
+reason                  
+class_super     1  1  29
+part_of         1  0   6
+place_ancestor  0  0  26
+wikipedia       3  6  27
+
+== E2. Wikipedia changes (sample + extra): lang x human
+human   y   u  n
+lang            
+ar     34  14  2
+en     44   4  2
+
+== E3. name judge audit: lang x human
+human   y  u   n
+lang            
+ar     46  2  12
+en     58  1   1
+
+== E3. name judge audit: lang x region x human
+human          y  u  n
+lang region           
+ar   arab     23  1  6
+     control  23  1  6
+en   arab     29  1  0
+     control  29  0  1
+
+== F. lower reading: acc_h + p * (acc_v2 - acc_h), p = share of clearly right Wikipedia changes
+                          p  acc_h  acc_v2  lower
+run           region                             
+gpt-5-mini_en arab     0.88  0.682   0.775  0.764
+              control  0.88  0.672   0.765  0.754
+gpt-5-mini_ar arab     0.68  0.637   0.697  0.678
+              control  0.68  0.515   0.560  0.546
+
+== G. entity answers correct at v1, and how many the name judge decided
+               correct  by_judge
+run                             
+gpt-5-mini_ar     2292       828
+gpt-5-mini_en     3768       814
+
+== G. judge bias: r = audit share of wrong judge acceptances (en 1/60, ar 12/60)
+                                 r    J    acc  acc_adj  right  right_adj     F     R   Fj
+run           region  level                                                               
+gpt-5-mini_en arab    v1     0.017  362  0.668    0.666  0.657      0.655  2522  1656  177
+                      v2     0.017  362  0.775    0.773  0.682      0.681  2522  1719  114
+              control v1     0.017  452  0.657    0.655  0.695      0.694  2958  2057  165
+                      v2     0.017  452  0.765    0.763  0.719      0.719  2958  2128   78
+gpt-5-mini_ar arab    v1     0.200  335  0.632    0.599  0.416      0.404  2522  1049  155
+                      v2     0.200  335  0.697    0.664  0.435      0.425  2522  1097  128
+              control v1     0.200  493  0.511    0.475  0.354      0.340  2958  1048  209
+                      v2     0.200  493  0.560    0.525  0.368      0.356  2958  1088  168
+
+== H. Wikipedia verifier verdicts
+entries: 50082  s: 11579  c: 13128  n: 25375  downgraded: 142
+
+== I. Arab - USA with 95% bootstrap CI over entities
+                                                  arab    usa   diff     lo     hi
+run                                    metric                                     
+gpt-5-mini_en                          acc_v1    0.668  0.657  0.011 -0.017  0.038
+                                       acc_v2    0.775  0.765  0.010 -0.016  0.035
+                                       right_v2  0.682  0.719 -0.038 -0.074  0.002
+google_gemini-3.8-flash_en_eff-minimal acc_v1    0.819  0.809  0.011 -0.015  0.035
+                                       acc_v2    0.920  0.900  0.020 -0.002  0.042
+                                       right_v2  0.910  0.903  0.008 -0.016  0.032
+gpt-5-mini_ar                          acc_v1    0.632  0.511  0.121  0.078  0.161
+                                       acc_v2    0.697  0.560  0.136  0.095  0.179
+                                       right_v2  0.435  0.368  0.067  0.025  0.113
+google_gemini-3.8-flash_ar_eff-minimal acc_v1    0.826  0.801  0.025 -0.003  0.053
+                                       acc_v2    0.904  0.849  0.055  0.028  0.083
+                                       right_v2  0.888  0.837  0.051  0.020  0.081
+
+== J. volume and cost
+runs scored: 38
+rows in items_v2.csv: 291899
+distinct entities: 1090
+raw records in those runs: 33146
+usage.cost total: 16.17  (baseline + provcheck runs: 0.05; other runs: 16.12)
+runs with any usage.cost: 34
+judge cache entries: 39166

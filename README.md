@@ -27,6 +27,7 @@ prompt language, entity popularity and model size.
 | 13. Coarser true answers from the Wikidata hierarchy (place ancestors, superclasses, parent schools) | `src/hier.py` | `data/hier.json` |
 | 14. Wikipedia as second evidence (article text, one verdict and quote per claim) | `src/wiki.py` | `data/wp_verdicts.json`, `results/wp_calibration.csv` |
 | 15. All runs at three evaluator levels; prompt, reasoning, model, vote and English-vs-Arabic comparisons (empty answers counted as misses); attribution of the baseline's misses | `src/ladder.py` | `results/ladder_*.csv`, `results/waterfall.csv`, `results/audit_v2_*.csv`, `results/audit_judge_lang.csv` |
+| 16. Numbers quoted in the report that are not a column of a result table; the English-vs-Arabic figure | `src/report_numbers.py`, `src/ladder_figure.py` | `results/report_numbers.txt`, `figures/language_gap.png` |
 | Demo | `app/demo.py` | Streamlit app |
 
 Why the baseline scores were low and what raised them, with every experiment, cost and caveat: [docs/IMPROVEMENT_LOG.md](docs/IMPROVEMENT_LOG.md).
@@ -79,6 +80,8 @@ python src/models_eval.py            # scores every data/raw/<model>_<lang>.json
 # score improvement (docs/IMPROVEMENT_LOG.md); the first two commands are offline
 python -m pytest tests -q            # baseline reproduces, frozen files unchanged, unit tests
 python src/ladder.py                 # scores every run in data/raw at three evaluator levels, writes results/ladder_*.csv and waterfall.csv
+python src/report_numbers.py         # offline: writes results/report_numbers.txt (needs results/items_v2.csv from the line above)
+python src/ladder_figure.py          # offline: draws figures/language_gap.png
 python src/extract.py --model openai/gpt-5-mini --lang en --name desc --effort low --max-tokens 6000   # new options: description prompt, reasoning effort, token and cost caps
 python src/hier.py build             # Wikidata ancestors of the gold values (slow, cached)
 python src/wiki.py fetch && python src/wiki.py calibrate 40   # Wikipedia articles, then the verifier's calibration (must pass before use)
