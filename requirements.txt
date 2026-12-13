@@ -7,3 +7,4 @@ rapidfuzz==3.14.7
 matplotlib==3.11.2
 streamlit==1.68.0
 pyvis==0.3.2
+pytest==9.2.0
