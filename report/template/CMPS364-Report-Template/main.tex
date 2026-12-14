@@ -69,13 +69,13 @@ LLMs answer factual questions fluently, and many users treat them as a search en
 
 We approach this as knowledge graph construction from the model itself, in the spirit of GPTKB~\cite{hu2024gptkb}: we ask the model for structured facts about seed entities, store the answers as triples, and expand the graph by following entities the model mentions. Unlike GPTKB, which materializes a model's knowledge at scale without a reference, we keep the graph small enough to verify every triple, which lets us measure accuracy, coverage and abstention, and compare regions, languages, popularity levels and models.
 
-\textbf{Two parts.} The first part (Sections~\ref{sec:method} to~\ref{sec:first}) is the study as we designed it: two GPT-5 models, a prompt that gives only the entity's name, and Wikidata~\cite{vrandecic2014wikidata} as the only reference. Its headline was an accuracy of about 67\%. The second part (from Section~\ref{sec:why}) starts from the question \emph{why is that number so low?} We read the scored answers and a hand audit, formed four hypotheses, wrote down a forecast for each, ran one controlled experiment per hypothesis, and audited every new evaluation rule by hand. Because this part revises numbers we had already reported, we froze the original answers, gold facts and scores, we show each new number beside the old one, and we say in the text which script and which file every number comes from (Section~\ref{sec:prov}, Appendix~\ref{app:prov}). Appendix~\ref{app:path} gives the full step-by-step account, including the forecasts that turned out wrong.
+\textbf{Two parts.} The first part (Sections~\ref{sec:method} to~\ref{sec:first}) is the study as we designed it: two GPT-5 models, a prompt that gives only the entity's name, and Wikidata~\cite{vrandecic2014wikidata} as the only reference. Its headline was an accuracy of about 67\%. The second part (from Section~\ref{sec:why}) starts from the question \emph{why is that number so low?} We read the scored answers and a hand audit, formed four hypotheses, wrote down a forecast for each, ran one controlled experiment per hypothesis, and audited the resulting verdicts. Because this part revises numbers we had already reported, we froze the original answers, gold facts and scores, we show each new number beside the old one, and we say in the text which script and which file every number comes from (Section~\ref{sec:prov}, Appendix~\ref{app:prov}). Appendix~\ref{app:path} gives the full step-by-step account, including the forecasts that turned out wrong.
 
 Our main contributions are:
 \begin{itemize}
   \item A balanced, bilingual probing set of 1,091 Wikidata entities (people, cities, organizations) from four Arab subregions and a USA control, stratified by popularity, with 8,743 gold facts over 19 relations.
   \item Answers from eleven models of seven families, with three prompt variants and up to three reasoning settings: 38 scored runs and 291,899 scored answers.
-  \item A three-level verification pipeline for open-form English and Arabic answers (Wikidata; Wikidata hierarchy; the entity's Wikipedia article with a quote check), each level calibrated or audited by hand.
+  \item A three-level verification pipeline for open-form English and Arabic answers (Wikidata; Wikidata hierarchy; the entity's Wikipedia article with a quote check), with calibration and audits described in Section~\ref{sec:audit}.
   \item A decomposition of a low headline score into evaluator error, guessing, name recognition, ambiguity and model strength, and a field-level score (right, wrong, empty) that makes the English--Arabic gap visible.
   \item A 16,226-triple knowledge graph with verification labels and confidence, a voted multi-model graph, a one-hop expansion, and a live demo.
 \end{itemize}
@@ -163,7 +163,7 @@ Every number in this report is the output of a script in \path{src/} applied to 
 \subsection{Experimental Setup}
 \textbf{Models.} The first study used OpenAI's gpt-5-mini and gpt-5-nano~\cite{openai2025gpt5} through the OpenAI API. The second part added nine models through the OpenRouter API, with the identifiers of its public catalog: gpt-5, claude-haiku-5.5, claude-sonnet-5.5, gemini-3.8-flash, gemini-4-hydrogen, deepseek-v4.1-flash, qwen3.8-flash, llama-4-maverick and mistral-large-2512. Each model runs at the lowest reasoning setting it accepts, so that all are compared without deliberation; Gemini 4 Hydrogen still reasons at its lowest setting (about 385 tokens per answer). Settings and costs were fixed on 20-entity pilots (Appendix~\ref{app:path}). Because of cost, Claude Sonnet 5.5 and Gemini 4 Hydrogen were run on the first 300 entities only. A provider check (gpt-5-mini through OpenRouter on 100 entities) differs from the original run by $-6.3$ to $+4.5$ accuracy points across the four language and region cells, every interval containing zero.
 
-\textbf{Runs and cost.} The second part has 38 scored answer files, the four of the first study and 34 new ones, with 33,146 model answers (\path{results/report_numbers.txt}, section~J). The first study cost about US\$3 (it also includes five resamples, a retrieval run and the expansion). The second part cost US\$21.99 on a key limited to US\$25: \$16.42 for model answers including the pilots, \$2.13 for the name judge and the verifier's calibration, \$3.25 for the Wikipedia verifier and \$0.19 for an experiment that was not completed (Appendix~\ref{app:budget}).
+\textbf{Runs and cost.} The second part has 38 scored answer files, the four of the first study and 34 new ones, with 33,146 model answers (\path{results/report_numbers.txt}, section~J). The first study cost about US\$3 (it also includes five resamples, a retrieval run and the expansion). The second part cost US\$21.99 on a key limited to US\$25: \$16.42 for model answers including the pilots, \$2.13 for the name judge and the verifier's calibration, \$3.25 for the Wikipedia verifier and \$0.19 for an experiment that was not completed (\path{docs/budget_log.csv}).
 
 \textbf{Statistics.} Confidence intervals are 95\% percentile bootstrap intervals over entities~\cite{efron1994bootstrap}, because answers about one entity are correlated. Differences between two settings on the same entities are paired (\texttt{boot\_paired} in \path{src/stats.py}); differences between regions resample each region separately (\texttt{boot\_diff}).
 
@@ -230,7 +230,7 @@ An accuracy of 67\% on entities with a Wikipedia article in at least three langu
 \end{enumerate}
 We wrote a forecast for each before running anything (Appendix~\ref{app:path}, Table~\ref{tab:forecast}) and tested them one at a time. All results below are computed by \path{src/ladder.py} over all 38 answer files.
 
-\textbf{(i) Evaluator.} Table~\ref{tab:eval} re-scores the \emph{same four answer files} of the first study at the three levels (\path{results/ladder_evaluator.csv}, columns \texttt{acc\_v1}, \texttt{acc\_h}, \texttt{acc\_v2}). The hierarchy changes 249 verdicts (185 superclass, 50 place ancestor, 14 parent school) and adds 0.4 to 1.6 points, less than our forecast of 2 to 4: a first version of the rules changed 337, but our review found false matches (``New York City'' matched the state) and we tightened them. Wikipedia changes 1,474 verdicts and adds 9 points in English and 4.5 to 6 in Arabic for gpt-5-mini (paired 95\% CI for English, Arab: $[8.2, 10.4]$). The changes sit exactly where Wikidata lists are incomplete: 72\% of the organization types marked incorrect become correct, 62\% of industries, 36\% of positions and 30\% of occupations, but only 4\% of schools, 3\% of birthplaces and none of the death years (\path{results/report_numbers.txt}, section~B). Before using the verifier we calibrated it on 40 entities (\path{results/wp_calibration.csv}): it confirmed 129 of 145 statements that Wikidata asserts, accepted 3 of 133 statements copied from other entities, and 132 of 134 of its quotes were in the article. Section~\ref{sec:audit} audits the changed verdicts by hand.
+\textbf{(i) Evaluator.} Table~\ref{tab:eval} re-scores the \emph{same four answer files} of the first study at the three levels (\path{results/ladder_evaluator.csv}, columns \texttt{acc\_v1}, \texttt{acc\_h}, \texttt{acc\_v2}). The hierarchy changes 249 verdicts (185 superclass, 50 place ancestor, 14 parent school) and adds 0.4 to 1.6 points, less than our forecast of 2 to 4: a first version of the rules changed 337, but our review found false matches (``New York City'' matched the state) and we tightened them. Wikipedia changes 1,474 verdicts and adds 9 points in English and 4.5 to 6 in Arabic for gpt-5-mini (paired 95\% CI for English, Arab: $[8.2, 10.4]$). The changes sit exactly where Wikidata lists are incomplete: 72\% of the organization types marked incorrect become correct, 62\% of industries, 36\% of positions and 30\% of occupations, but only 4\% of schools, 3\% of birthplaces and none of the death years (\path{results/report_numbers.txt}, section~B). Before using the verifier we calibrated it on 40 entities (\path{results/wp_calibration.csv}): it confirmed 129 of 145 statements that Wikidata asserts, accepted 3 of 133 statements copied from other entities, and 132 of 134 of its quotes were in the article. Section~\ref{sec:audit} reports the audits of the changed verdicts.
 
 \begin{table}[t]
 \centering
@@ -410,15 +410,18 @@ We built verified knowledge graphs of what eleven LLMs say about 1,090 Arab and 
 \section{Contribution Statement}
 \begin{itemize}
   \item \textbf{Sergay Ounanian:} project design, data pipeline (sampling, prompting, verification), experiments and analysis of the first study, Methodology and Experiments sections.
-  \item \textbf{Kevork Basdajian:} evaluator audit of the first study (hand-labelling 100 decisions), baselines and bootstrap statistics, Related Work, Limitations and Ethics sections.
-  \item \textbf{Boghos Sherbetjian:} live demo, poster, code repository (README, requirements, reproduction check). He made the improvements to the pipeline and the code that form the second part of the study, on two branches of the repository. Branch \texttt{more-models-voted-graph}: extraction through several providers, the prompt that adds the English name, the voted multi-model graph, and settings read from a local configuration file. Branch \texttt{score-improvement}: tests that freeze the first study, the diagnosis of the low scores, the description prompt and reasoning settings with cost tracking, the 34 new runs on eleven models, evaluator levels 2 and 3 (Wikidata hierarchy, Wikipedia verifier), the tables and attribution of \path{src/ladder.py}, the field-level score and the English--Arabic analysis, the three new audits, and the scripts that trace the report's numbers.
+  \item \textbf{Kevork Basdajian:} first-study evaluator audit work, baselines and bootstrap statistics, Related Work, Limitations and Ethics sections.
+  \item \textbf{Boghos Sherbetjian:} live demo, poster, and repository documentation and reproduction checks. Developed the follow-up experimental pipeline, including multi-provider extraction, prompt and reasoning comparisons, model voting, expanded verification, evaluator audits, and reproducible result tables.
   \item All three members reviewed the full report and can present every part of the work.
 \end{itemize}
 
 \section{AI Use Statement}
-We used Claude (Anthropic) as a coding and writing assistant throughout the project: to write and debug the data collection, prompting, evaluation and analysis scripts, to run the experiments, to produce the figures, and to draft the text of this report and of the progress update. For the 100-item evaluator audit of the first study, Claude proposed a first pass of labels, which we then checked and corrected by hand. In the second part, Claude planned the experiments with us, wrote and reviewed the code, ran the experiments, and produced the labels of the three new audits (284 decisions, Table~\ref{tab:audit}) following written criteria; these labels have not yet been relabelled by a second person, which we state as a limitation. We reviewed the code, the results and the text, and we are responsible for the content.
 
-LLMs are also the subject and part of the method. The eleven models of Table~\ref{tab:models} are the subject of the study. gpt-5-mini is used inside the evaluation as the entity-matching judge, and Claude Haiku 5.5 as the Wikipedia verifier (Section~\ref{sec:verify}); both are also among the evaluated models.
+Our team designed the study, chose the comparisons and evaluation criteria, and interpreted the results. Team members led the experimental runs, using Claude (Anthropic) to assist with planning, writing and debugging scripts, executing runs, and preparing figures. We also used Claude to help draft the progress update and final report. We take responsibility for the analysis and the submitted text.
+
+For the initial 100-decision evaluator audit, Claude proposed labels that team members checked and corrected by hand. For the 284 follow-up decisions, Claude assigned labels using written criteria. These follow-up labels had yet to receive independent human review at submission.
+
+GPT-5 mini also served as the entity-matching judge, and Claude Haiku 5.5 as the Wikipedia evidence verifier (Section~\ref{sec:verify}). Both were among the evaluated models.
 
 \section{Prompts}
 \label{app:prompt}
@@ -474,7 +477,7 @@ Figure~\ref{fig:lang} & \path{src/ladder_figure.py} & \path{results/ladder_langu
 Table~\ref{tab:water} & \path{src/ladder.py} (\texttt{waterfall}) & same as Table~\ref{tab:eval} & \path{results/waterfall.csv} \\
 Voted graph & \path{src/ladder.py} (\texttt{vote\_table}) & same & \path{results/ladder_vote.csv} \\
 Verifier calibration & \path{src/wiki.py} (\texttt{calibrate}) & Wikipedia articles, \path{data/gold.jsonl} & \path{results/wp_calibration.csv} \\
-Table~\ref{tab:audit} & \path{src/report_numbers.py} (section E) & the three hand-labelled audit files in \path{results/} & \path{results/report_numbers.txt} \\
+Table~\ref{tab:audit} & \path{src/report_numbers.py} (section E) & the three follow-up audit files labelled by Claude in \path{results/} & \path{results/report_numbers.txt} \\
 Counts and shares quoted in the text & \path{src/report_numbers.py} (sections A--J) & \path{results/items_v2.csv}, \path{results/ladder_evaluator.csv}, \path{data/wp_verdicts.json} & \path{results/report_numbers.txt} \\
 Cost & \path{src/budget.py} (reads the key's usage from the provider) & -- & \path{docs/budget_log.csv} \\
 \bottomrule
@@ -494,13 +497,7 @@ python src/ladder_figure.py      # draws Figure 3
 
 \section{How we got there, step by step}
 \label{app:path}
-This appendix records the path in the order we walked it, including what did not work. The pipeline and code changes of the second part were made by Boghos Sherbetjian on the branches \texttt{more-models-voted-graph} and \texttt{score-improvement} of the repository; the commit history of the two branches follows the steps below. The working log, with the exact command, cost and verdict of every experiment, is \path{docs/IMPROVEMENT_LOG.md}.
-
-\textbf{1. Freezing the first study.} Before changing anything we wrote tests that re-score the four original answer files without network access and compare every published column, and tests that compare the protected files with the commit of the progress report. This turned ``the old numbers'' into something a later change could not silently move.
-
-\textbf{2. Diagnosis.} We read the scored answers of the first study by relation, by type and by language, and reread the hand audit. This gave the four hypotheses of Section~\ref{sec:why}; the share of errors in list-valued relations, for example, is 71\% in English and 60\% in Arabic.
-
-\textbf{3. Forecasts.} For each hypothesis we wrote what we expected before running the experiment (Table~\ref{tab:forecast}). Two of five forecasts missed, in opposite directions.
+This appendix records the forecasts, evaluation decisions, and incomplete run. The full experimental log is in \path{docs/IMPROVEMENT_LOG.md}.
 
 \begin{table}[h!]
 \centering
@@ -520,45 +517,9 @@ Stronger models & well above gpt-5-mini & confirmed: $+15$ to $+19$ in English f
 \end{tabular}
 \end{table}
 
-\textbf{4. Pilots.} Every candidate model answered 20 entities first. The pilots changed the plan in four ways. The Claude 5.5 models reason by default (about 380 tokens per answer for Haiku), so we switched reasoning off or to the lowest accepted level. Mistral Large 4 spent about 1,400 reasoning tokens per answer at every setting and 35 of 40 answers were cut off; we replaced it with mistral-large-2512. Gemini 4 Hydrogen would have cost about \$9 on all entities, so it was run on 300. And parallel runs failed with HTTP 402 until every call carried an output-token cap, because the provider reserves the maximum possible cost of each open call. Discarded pilot answers are kept in \path{data/pilot/} and are not scored.
+The pilots determined the reasoning settings, output limits, and sample sizes. We tightened the hierarchy rules after finding false matches and calibrated the Wikipedia verifier before scoring. The language analysis counts blank fields as misses because accuracy among attempted answers can improve when a model abstains more often.
 
-\textbf{5. Answers.} 30 new answer files were collected, then six more after the first tables: low reasoning on all entities (replacing the two 300-entity files), low reasoning with description, and Gemini 3.8 Flash with description. This leaves 34 new files. Each file was checked for one record per entity, no entity failed after retries, at most four unparsed answers, and none cut off.
-
-\textbf{6. Hierarchy rules.} The first version changed 337 verdicts. Reading the changes showed three kinds of false match: ``New York City'' matched to the state, the first part of ``University of California, Berkeley'' matched to the UC system, and generic superclasses of an organization's type. We tightened the rules (exact matches only, one superclass level for types, splits only at brackets for schools) and the count fell to 249.
-
-\textbf{7. Verifier calibration, then use.} The verifier was calibrated on 40 entities against thresholds fixed in advance (false support at most 3\%, quote check at least 95\%) and only then applied: 50,082 distinct claims, 2,472 calls. 11,579 claims were supported with a verified quote, 13,128 contradicted, 25,375 not mentioned; 142 ``supported'' verdicts were downgraded because the quote was not in the article (\path{results/report_numbers.txt}, section~H).
-
-\textbf{8. One refused judge call.} \path{src/ladder.py} refuses to produce tables while any name pair has no judge verdict (previously a failed call silently counted as incorrect). One pair was refused by the provider's content filter every time; we entered that single verdict by hand (``no match'', an Arabic answer meaning ``film industry'' against the gold values ``electronics industry'' and ``television'').
-
-\textbf{9. First summary, and its error.} Our first summary of the second part led with accuracy: 93.6\% for gpt-5-mini at low reasoning, with Arabic at 95.4\%. One of us objected that English should be well ahead of Arabic. Checking the committed data showed the objection was right and the summary misleading: accuracy ignored the fields left empty. We added the field-level score, the paired English--Arabic table and Figure~\ref{fig:lang}. The same check showed that low reasoning does not raise the share of right answers in English, which changed how we describe that experiment.
-
-\textbf{10. Judge audit.} Since the judge decides a larger share of Arabic answers, we audited it by language. It is far more lenient in Arabic: 12 wrong acceptances in 60 against 1 (Table~\ref{tab:audit}). We report the bias and did not rescore, because the same judge produced the numbers of the first study.
-
-\textbf{11. An experiment we could not finish.} We wanted to test reasoning on the best affordable model. For Gemini 3.8 Flash the ``low'' setting produces no reasoning tokens at all, so it tests nothing; ``medium'' does (about 410 tokens per answer). The medium run stopped at 53 of 300 entities when the provider account ran out of credit. Its answers are in \path{data/pilot/} and are not scored.
-
-\section{Budget}
-\label{app:budget}
-Spending was read from the provider key after every step (\path{src/budget.py}, \path{docs/budget_log.csv}).
-\begin{table}[h!]
-\centering
-\caption{Cost of the second part (US\$, OpenRouter key limited to \$25).}
-\small
-\begin{tabular}{lr}
-\toprule
-\textbf{Step} & \textbf{Cost} \\
-\midrule
-Pilots and 30 answer files & 12.84 \\
-Verifier calibration and name judge for those files (27,122 pairs) & 1.98 \\
-Refused judge call, retries & 0.02 \\
-Six further answer files & 3.58 \\
-Name judge for those files (1,933 pairs) & 0.13 \\
-Wikipedia verifier, all passes & 3.25 \\
-Gemini 3.8 Flash reasoning pilots and the stopped run & 0.19 \\
-\midrule
-Total & 21.99 \\
-\bottomrule
-\end{tabular}
-\end{table}
+The Gemini 3.8 Flash medium-reasoning run stopped at 53 of 300 entities when the provider account ran out of credit. Its unscored outputs are in \path{data/pilot/}. The itemized cost log is in \path{docs/budget_log.csv}.
 
 \section{Additional tables and figures}
 \label{app:extra}

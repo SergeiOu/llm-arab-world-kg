@@ -1,6 +1,6 @@
 # What Do LLMs Know About the Arab World?
 
-Code for the CMPS 364 report. Repository: https://github.com/SergeiOu/llm-arab-world-kg. Team briefing: [BRIEFING.md](BRIEFING.md).
+Code for the CMPS 364 report. Repository: https://github.com/SergeiOu/llm-arab-world-kg.
 
 CMPS 364 (AUB) course project, Project 11. We extract what a large language model "knows" about people,
 cities and organizations from the Arab world, turn its answers into knowledge-graph triples, and compare them
@@ -38,14 +38,24 @@ Relations asked (Wikidata property in brackets):
 - cities: country (P17), administrative unit (P131), population (P1082), coordinates (P625), inception (P571)
 - organizations: country (P17), headquarters (P159), inception (P571), founded by (P112), industry (P452), type (P31)
 
-## Reproducing the results
+## Reproducing the report from saved runs
 
-Python 3.13. The seed list, raw model answers, Wikidata facts and LLM-judge decisions used in the report are
-committed in `data/`, so every step from 4 on re-runs offline with no API cost (the judge reads `data/judge_cache.json`).
+Use Python 3.13. The repository includes the model answers, Wikidata facts, and cached evaluator decisions. After installing the dependencies, these commands use those files without model API credentials:
+
+```bash
+python -m pip install -r requirements.txt
+python src/ladder.py
+python src/report_numbers.py
+python src/ladder_figure.py
+```
+
+The commands regenerate the follow-up tables in `results/`, the numbers in `results/report_numbers.txt`, and the language comparison figure in `figures/`.
+
+## Regenerating data and running additional experiments
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env                 # put your key in .env (never committed); only needed for steps 2, 4 (new judge calls), 7, 9 and the live demo; ~US$3 in total
+cp .env.example .env                 # configure locally for fresh API calls; never commit your key
 
 # data and model answers (already in data/, re-run only to regenerate)
 python src/seeds.py                  # slow: Wikidata rate limits (cached in data/cache)
